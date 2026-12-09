@@ -10,6 +10,8 @@ const locales = /** @type {Array<Locale>} */ (['en']);
 
 /** @type {NextConfig} */
 const config = {
+  /** Compression is handled by the traefik ingress, which also supports brotli and zstd. */
+  compress: false,
   eslint: {
     dirs: [process.cwd()],
     ignoreDuringBuilds: true,
