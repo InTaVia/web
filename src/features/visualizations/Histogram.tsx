@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import type { Bin } from '@intavia/api-client';
 import { axisBottom, axisLeft, brushX, scaleLinear, select, zoom } from 'd3';
+import type { JSX } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
 import { useVisualisationDimensions } from '@/features/visualizations/use-visualization-dimensions';

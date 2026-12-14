@@ -12,7 +12,7 @@ import {
   zoomIdentity,
 } from 'd3';
 import { useRouter } from 'next/router';
-import type { MouseEvent } from 'react';
+import type { JSX, MouseEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
 import { useHoverState } from '@/app/context/hover.context';

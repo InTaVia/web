@@ -1,6 +1,6 @@
 import type { EntityKind } from '@intavia/api-client';
 import { cn } from '@intavia/ui';
-import type { ComponentPropsWithoutRef, ElementRef, FC } from 'react';
+import type { ComponentPropsWithoutRef, ElementRef, FC, JSX } from 'react';
 import { forwardRef } from 'react';
 
 import {

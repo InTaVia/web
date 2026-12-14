@@ -1,8 +1,9 @@
 import { DocumentTextIcon } from '@heroicons/react/outline';
+import type { ImportData } from '@intavia/data-import';
 import { importData, readJsonFile } from '@intavia/data-import';
-import type { ImportData } from '@intavia/data-import/dist/import-data';
 import { FileInput, FileInputTrigger, ToastAction, useToast } from '@intavia/ui';
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
@@ -42,7 +43,7 @@ export function LoadData(props: LoadDataProps): JSX.Element {
         action: (
           <ToastAction altText="Try again">
             <Link key={'storytelling-creator'} href={'/storycreator'}>
-              <a>Go to {t(['common', 'app-bar', 'story-creator'])}</a>
+              Go to {t(['common', 'app-bar', 'story-creator'])}
             </Link>
           </ToastAction>
         ),

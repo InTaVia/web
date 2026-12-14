@@ -9,6 +9,7 @@ import {
 } from '@intavia/ui';
 import { FilePlus2Icon, Trash2Icon } from 'lucide-react';
 import { nanoid } from 'nanoid';
+import type { JSX } from 'react';
 import { useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';

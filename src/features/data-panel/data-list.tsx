@@ -1,7 +1,7 @@
 import type { Entity, Event } from '@intavia/api-client';
 import { isEntityKind } from '@intavia/api-client';
 import { groupBy } from '@stefanprobst/group-by';
-import type { ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 import { Fragment, useMemo } from 'react';
 
 export interface GroupData {

@@ -4,6 +4,7 @@ import { Billboard, Edges, Line, Plane, Text, useCursor } from '@react-three/dre
 import { extent } from 'd3';
 import type { FeatureCollection, LineString } from 'geojson';
 import rangeInclusive from 'range-inclusive';
+import type { JSX } from 'react';
 import { Fragment, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useMap } from 'react-map-gl/maplibre';
 import { Canvas } from 'react-three-map/maplibre';

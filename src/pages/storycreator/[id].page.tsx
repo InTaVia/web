@@ -2,8 +2,8 @@ import { Button } from '@intavia/ui';
 import { PageMetadata } from '@stefanprobst/next-page-metadata';
 import { Allotment } from 'allotment';
 import { useRouter } from 'next/router';
+import type { JSX } from 'react';
 import { Fragment, useEffect, useState } from 'react';
-import ReactResizeDetector from 'react-resize-detector';
 
 import { PageContext } from '@/app/context/page.context';
 import { useI18n } from '@/app/i18n/use-i18n';
@@ -11,6 +11,7 @@ import { withDictionaries } from '@/app/i18n/with-dictionaries';
 import { usePageTitleTemplate } from '@/app/metadata/use-page-title-template';
 import { useParams } from '@/app/route/use-params';
 import { useAppDispatch, useAppSelector } from '@/app/store';
+import { ResizeDetector } from '@/components/resize-detector';
 import { DataPanel } from '@/features/data-panel/data-panel';
 import { StoryCenterPane } from '@/features/storycreator/story-center-pane';
 import { createSlide, selectStories } from '@/features/storycreator/storycreator.slice';
@@ -154,7 +155,7 @@ function StoryScreen(): JSX.Element | null {
                   }}
                 />
                 <div className="overflow-hidden overflow-y-scroll">
-                  <ReactResizeDetector handleWidth handleHeight>
+                  <ResizeDetector handleWidth handleHeight>
                     {({ width, height, targetRef }) => {
                       return (
                         <StoryFlow
@@ -167,7 +168,7 @@ function StoryScreen(): JSX.Element | null {
                         />
                       );
                     }}
-                  </ReactResizeDetector>
+                  </ResizeDetector>
                 </div>
                 <div className="flex justify-center border-t border-intavia-neutral-200 p-2">
                   <Button

@@ -2,7 +2,7 @@ import { cn } from '@intavia/ui';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import type { LinkProps } from 'next/link';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 import { useSearchEntities } from '@/components/search/use-search-entities';
@@ -134,7 +134,7 @@ function PaginationLink(props: PaginationLinkProps): JSX.Element {
       shallow={shallow}
       {...attrs}
     >
-      <a>{children}</a>
+      {children}
     </Link>
   );
 }

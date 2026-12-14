@@ -1,5 +1,5 @@
 import { cn } from '@intavia/ui';
-import type { ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 

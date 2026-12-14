@@ -1,6 +1,7 @@
 import type { Entity } from '@intavia/api-client';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@intavia/ui';
 import { AlertTriangleIcon, CheckIcon, ChevronsRightIcon } from 'lucide-react';
+import type { JSX } from 'react';
 
 interface EntityQualityIndicatorProps {
   entity: Entity;

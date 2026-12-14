@@ -1,5 +1,6 @@
 import type { Entity, Event, EventEntityRelation } from '@intavia/api-client';
 import type { FeatureCollection, Point, Position } from 'geojson';
+import type { JSX } from 'react';
 import { Fragment, useEffect } from 'react';
 import { useMap } from 'react-map-gl/maplibre';
 

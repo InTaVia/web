@@ -1,4 +1,5 @@
 import type { Entity, EntityEventRelation, Event } from '@intavia/api-client';
+import type { JSX } from 'react';
 
 import { usePathname } from '@/app/route/use-pathname';
 import { useAppSelector } from '@/app/store';

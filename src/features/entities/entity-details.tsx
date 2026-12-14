@@ -1,5 +1,6 @@
 import type { Entity } from '@intavia/api-client';
 import { cn } from '@intavia/ui';
+import type { JSX } from 'react';
 import { useRef } from 'react';
 import { Marker } from 'react-map-gl/maplibre';
 

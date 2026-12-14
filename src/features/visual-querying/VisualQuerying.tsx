@@ -6,7 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@intavia/ui';
-import type { ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 import { useRef, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '@/app/store';

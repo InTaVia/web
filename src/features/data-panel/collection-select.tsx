@@ -1,4 +1,5 @@
 import { Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@intavia/ui';
+import type { JSX } from 'react';
 
 import type { Collection } from '@/app/store/intavia-collections.slice';
 import { FormField } from '@/components/form-field';

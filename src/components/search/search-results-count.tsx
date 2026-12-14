@@ -1,3 +1,5 @@
+import type { JSX } from 'react';
+
 import { useSearchEntitiesResults } from '@/components/search/use-search-entities-results';
 
 export function SearchResultsCount(): JSX.Element {

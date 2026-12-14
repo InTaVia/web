@@ -1,4 +1,5 @@
 import { Button, Popover, PopoverCloseButton, PopoverContent, PopoverTrigger } from '@intavia/ui';
+import type { JSX } from 'react';
 
 import type { PanelLayout } from '@/features/ui/analyse-page-toolbar/layout-popover';
 import { layoutOptions, storyLayout } from '@/features/ui/analyse-page-toolbar/layout-popover';

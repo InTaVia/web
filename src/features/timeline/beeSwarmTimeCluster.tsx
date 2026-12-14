@@ -1,8 +1,8 @@
-import type { Event } from '@intavia/api-client/dist/models';
+import type { Event } from '@intavia/api-client';
 import { extent, scaleTime } from 'd3';
 // @ts-expect-error Missing types
 import { beeswarm } from 'd3-beeswarm';
-import type { LegacyRef, MouseEvent } from 'react';
+import type { JSX, LegacyRef, MouseEvent } from 'react';
 import { forwardRef, useMemo, useState } from 'react';
 
 import { useHoverState } from '@/app/context/hover.context';

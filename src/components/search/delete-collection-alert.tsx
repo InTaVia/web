@@ -7,6 +7,7 @@ import {
   AlertDialogTitle,
   Button,
 } from '@intavia/ui';
+import type { JSX } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 

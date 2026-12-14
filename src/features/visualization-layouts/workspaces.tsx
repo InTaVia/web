@@ -3,7 +3,7 @@ import {
   XIcon as CloseWorkspaceIcon,
 } from '@heroicons/react/outline';
 import { Dialog, IconButton, Tabs, TabsContent, TabsList, TabsTrigger } from '@intavia/ui';
-import type { MouseEvent } from 'react';
+import type { JSX, MouseEvent } from 'react';
 import { Fragment, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '@/app/store';

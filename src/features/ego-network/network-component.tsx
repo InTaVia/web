@@ -1,6 +1,7 @@
 import type { Entity, Event } from '@intavia/api-client';
 import { LoadingIndicator } from '@intavia/ui';
 import type { SimulationNodeDatum } from 'd3-force';
+import type { JSX } from 'react';
 import { useEffect } from 'react';
 
 import { useAppDispatch } from '@/app/store';

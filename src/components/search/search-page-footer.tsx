@@ -1,3 +1,5 @@
+import type { JSX } from 'react';
+
 import { SearchResultsCount } from '@/components/search/search-results-count';
 import { SearchResultsPagination } from '@/components/search/search-results-pagination';
 

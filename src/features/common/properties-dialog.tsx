@@ -15,6 +15,7 @@ import {
   SelectValue,
   Switch,
 } from '@intavia/ui';
+import type { JSX } from 'react';
 import { useState } from 'react';
 
 import type { ComponentProperty } from '@/features/common/component-property';

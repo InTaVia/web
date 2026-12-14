@@ -41,7 +41,7 @@ import {
 } from '@intavia/ui';
 import { keyBy } from '@stefanprobst/key-by';
 import { nanoid } from 'nanoid';
-import type { ChangeEvent, ReactNode } from 'react';
+import type { ChangeEvent, JSX, ReactNode } from 'react';
 import { Fragment, useId, useMemo, useState } from 'react';
 import { useField } from 'react-final-form';
 import { useFieldArray } from 'react-final-form-arrays';

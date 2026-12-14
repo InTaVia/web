@@ -1,5 +1,6 @@
 import type { EmptyObject, Entity, Event } from '@intavia/api-client';
 import type { Feature, FeatureCollection, Point } from 'geojson';
+import type { JSX } from 'react';
 import { useEffect, useMemo } from 'react';
 import { type LayerProps, Layer, Source, useMap } from 'react-map-gl/maplibre';
 

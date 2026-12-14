@@ -11,6 +11,7 @@ import {
   TabsList,
   TabsTrigger,
 } from '@intavia/ui';
+import type { JSX } from 'react';
 import { useField, useForm } from 'react-final-form';
 
 import { useI18n } from '@/app/i18n/use-i18n';

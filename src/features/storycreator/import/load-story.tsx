@@ -1,5 +1,6 @@
 import { ArrowUpIcon } from '@heroicons/react/outline';
 import { FileInput, FileInputTrigger, useToast } from '@intavia/ui';
+import type { JSX } from 'react';
 
 interface LoadStoryProps {
   onStoryImport: (data: Record<string, any>) => void;

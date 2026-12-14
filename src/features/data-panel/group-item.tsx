@@ -1,6 +1,6 @@
 import { PlusSmIcon } from '@heroicons/react/outline';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, IconButton } from '@intavia/ui';
-import type { MouseEvent, ReactNode } from 'react';
+import type { JSX, MouseEvent, ReactNode } from 'react';
 import { useState } from 'react';
 
 import { useAppDispatch } from '@/app/store';

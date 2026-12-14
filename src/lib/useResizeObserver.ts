@@ -3,7 +3,7 @@ import { useCallback, useLayoutEffect, useState } from 'react';
 
 // TODO: remove
 export function useResizeObserverDeprecated(
-  ref: RefObject<HTMLElement>,
+  ref: RefObject<HTMLElement | null>,
   callback?: (entry: DOMRectReadOnly) => void,
 ): [number, number] {
   const [width, setWidth] = useState(0);

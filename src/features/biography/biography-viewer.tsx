@@ -1,6 +1,7 @@
 import type { Biography } from '@intavia/api-client';
 import { LoadingIndicator } from '@intavia/ui';
 import parse from 'html-react-parser';
+import type { JSX } from 'react';
 import { useId } from 'react';
 
 import { useBiographies } from '@/features/biography/use-biographies';
