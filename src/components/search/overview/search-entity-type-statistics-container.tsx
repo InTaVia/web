@@ -1,4 +1,5 @@
 import { LoadingIndicator } from '@intavia/ui';
+import type { JSX } from 'react';
 
 import { useSearchEntityTypeStatisticsQuery } from '@/api/intavia.service';
 import { BarChart } from '@/components/search/overview/bar-chart';

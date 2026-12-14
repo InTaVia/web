@@ -2,7 +2,7 @@ import '~/node_modules/react-grid-layout/css/styles.css';
 import '~/node_modules/react-resizable/css/styles.css';
 
 import { Button,  Textarea } from '@intavia/ui';
-import type { FormEvent } from 'react';
+import type { FormEvent, JSX } from 'react';
 import { createRef } from 'react';
 
 import { useAppDispatch } from '@/app/store';

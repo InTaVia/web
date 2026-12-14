@@ -1,4 +1,5 @@
 import { PageMetadata } from '@stefanprobst/next-page-metadata';
+import type { JSX } from 'react';
 import { Fragment } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';

@@ -1,3 +1,5 @@
+import type { JSX } from 'react';
+
 import type { LayoutButtonProps } from '@/features/ui/analyse-page-toolbar/layout-popover';
 import LayoutPopover from '@/features/ui/analyse-page-toolbar/layout-popover';
 import { PaneToggle } from '@/features/ui/analyse-page-toolbar/PaneToggle';

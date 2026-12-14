@@ -12,10 +12,6 @@ const locales = /** @type {Array<Locale>} */ (['en']);
 const config = {
   /** Compression is handled by the traefik ingress, which also supports brotli and zstd. */
   compress: false,
-  eslint: {
-    dirs: [process.cwd()],
-    ignoreDuringBuilds: true,
-  },
   headers() {
     const headers = [
       {
@@ -59,9 +55,22 @@ const config = {
   pageExtensions: ['page.tsx', 'api.ts'],
   reactStrictMode: true,
   output: 'standalone',
+  /** Bundle instead of externalizing on the server, so the `mapbox-gl` alias applies (`react-three-map` imports `react-map-gl`). */
+  transpilePackages: ['react-map-gl', 'react-three-map'],
+  turbopack: {
+    root: import.meta.dirname,
+    resolveAlias: {
+      'mapbox-gl': 'maplibre-gl',
+    },
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
+  /**
+   * Production builds use webpack (`next build --webpack`): with Turbopack, the standalone output
+   * misses chunks of the built-in `_not-found` page, which turns every 404 into a 500.
+   * `next dev` uses Turbopack. Keep in sync with the `turbopack` option.
+   */
   webpack(/** @type {WebpackConfig} */ config) {
     /* eslint-disable no-param-reassign */
     config.experiments = config.experiments ?? {};

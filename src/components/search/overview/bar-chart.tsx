@@ -1,6 +1,7 @@
 import type { EntityKind, EntityTypeStatisticsSearch } from '@intavia/api-client';
 import { useToast } from '@intavia/ui';
 import { axisBottom, axisLeft, format, scaleBand, scaleLinear, select } from 'd3';
+import type { JSX } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';

@@ -1,3 +1,5 @@
+import type { JSX } from 'react';
+
 import { Tooltip } from '@/features/common/tooltip/tooltip';
 
 export function TooltipProvider(): JSX.Element {

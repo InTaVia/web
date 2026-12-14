@@ -10,6 +10,7 @@ import { I18nProvider } from '@stefanprobst/next-i18n';
 import { PageMetadata } from '@stefanprobst/next-page-metadata';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
+import type { JSX } from 'react';
 import { Fragment } from 'react';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';

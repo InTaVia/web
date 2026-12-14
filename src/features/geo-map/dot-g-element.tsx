@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { type MouseEvent, useContext } from 'react';
 
 import { useHoverState } from '@/app/context/hover.context';

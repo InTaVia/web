@@ -2,6 +2,7 @@ import { DownloadIcon } from '@heroicons/react/outline';
 import { CloudUploadIcon } from '@heroicons/react/solid';
 import { IconButton } from '@intavia/ui';
 import { PlayIcon, Settings2Icon } from 'lucide-react';
+import type { JSX } from 'react';
 import { useMemo } from 'react';
 
 import SlideLayoutButton from '@/features/storycreator/slide-layout-popover';

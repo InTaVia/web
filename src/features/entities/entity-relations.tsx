@@ -1,7 +1,7 @@
 import type { Entity, Event } from '@intavia/api-client';
 import { cn } from '@intavia/ui';
 import NextLink from 'next/link';
-import type { MouseEvent } from 'react';
+import type { JSX, MouseEvent } from 'react';
 import { useMemo } from 'react';
 
 import { useHoverState } from '@/app/context/hover.context';

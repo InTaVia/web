@@ -1,7 +1,7 @@
 import { TrashIcon } from '@heroicons/react/outline';
 import type { Entity, Event } from '@intavia/api-client';
 import { Button, IconButton, Label } from '@intavia/ui';
-import type { MouseEvent } from 'react';
+import type { JSX, MouseEvent } from 'react';
 import { useMemo, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '@/app/store';

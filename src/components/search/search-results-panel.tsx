@@ -1,3 +1,5 @@
+import type { JSX } from 'react';
+
 import { useAppSelector } from '@/app/store';
 import { CollectionProvider } from '@/components/search/collection.context';
 import { CollectionToolbar } from '@/components/search/collection-toolbar';

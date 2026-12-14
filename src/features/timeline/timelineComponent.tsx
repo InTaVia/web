@@ -1,6 +1,7 @@
 import { MinusSmIcon, PlusSmIcon } from '@heroicons/react/solid';
 import type { Entity, Event } from '@intavia/api-client';
 import { IconButton } from '@intavia/ui';
+import type { JSX } from 'react';
 import { useState } from 'react';
 
 import type { ComponentProperty } from '@/features/common/component-property';

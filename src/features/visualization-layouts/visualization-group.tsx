@@ -1,5 +1,6 @@
 import type { Entity, Event } from '@intavia/api-client';
 import { Allotment } from 'allotment';
+import type { JSX } from 'react';
 import { Fragment } from 'react';
 
 import type { Visualization } from '@/features/common/visualization.slice';

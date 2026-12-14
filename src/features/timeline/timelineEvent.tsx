@@ -1,7 +1,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-import type { EntityRelationRole, Event } from '@intavia/api-client/dist/models';
-import type { MouseEvent } from 'react';
+import type { EntityRelationRole, Event } from '@intavia/api-client';
+import type { JSX, MouseEvent } from 'react';
 import { forwardRef, useMemo, useState } from 'react';
 
 import { useHoverState } from '@/app/context/hover.context';

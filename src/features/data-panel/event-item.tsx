@@ -1,7 +1,7 @@
 import { PlusSmIcon, TrashIcon } from '@heroicons/react/outline';
 import type { Entity, Event } from '@intavia/api-client';
 import { cn, Collapsible, CollapsibleContent, CollapsibleTrigger, IconButton } from '@intavia/ui';
-import type { DragEvent, MouseEvent, ReactNode } from 'react';
+import type { DragEvent, JSX, MouseEvent, ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 
 import { useHoverState } from '@/app/context/hover.context';

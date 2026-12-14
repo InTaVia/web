@@ -1,4 +1,5 @@
 import NextDocument, { Head, Html, Main, NextScript } from 'next/document';
+import type { JSX } from 'react';
 
 export default class Document extends NextDocument {
   render(): JSX.Element {

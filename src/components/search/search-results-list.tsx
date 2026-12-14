@@ -1,4 +1,5 @@
 import { cn, LoadingIndicator } from '@intavia/ui';
+import type { JSX } from 'react';
 
 import { NothingFoundMessage } from '@/components/nothing-found-message';
 import { SearchResult } from '@/components/search/search-result';

@@ -2,6 +2,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 
 import type { AxisScale } from 'd3';
 import { axisBottom, axisLeft, select, timeFormat } from 'd3';
+import type { JSX } from 'react';
 import { useEffect, useRef } from 'react';
 
 interface TimelineAxisProps {

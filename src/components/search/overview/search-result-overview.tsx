@@ -1,3 +1,5 @@
+import type { JSX } from 'react';
+
 import { SearchEntityTypeStatisticsContainer } from '@/components/search/overview/search-entity-type-statistics-container';
 
 export function SearchResultOverview(): JSX.Element {

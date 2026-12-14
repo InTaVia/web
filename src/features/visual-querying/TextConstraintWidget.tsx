@@ -1,5 +1,5 @@
 import { Input } from '@intavia/ui';
-import type { ChangeEvent } from 'react';
+import type { ChangeEvent, JSX } from 'react';
 
 import { useAppDispatch } from '@/app/store';
 import type { PersonNameConstraint } from '@/features/visual-querying/constraints.types';

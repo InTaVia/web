@@ -1,4 +1,5 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@intavia/ui';
+import type { JSX } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 import { useAppSelector } from '@/app/store';

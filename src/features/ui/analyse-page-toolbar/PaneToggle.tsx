@@ -1,5 +1,6 @@
 import { Button } from '@intavia/ui';
 import { ChevronFirstIcon } from 'lucide-react';
+import type { JSX } from 'react';
 
 import { useAppDispatch, useAppSelector } from '@/app/store';
 import type { ComponentName, PaneOrientation } from '@/features/ui/ui.slice';

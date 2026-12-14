@@ -16,6 +16,7 @@ import {
   useToast,
 } from '@intavia/ui';
 import { ChevronsRightIcon } from 'lucide-react';
+import type { JSX } from 'react';
 import { useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';

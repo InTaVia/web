@@ -14,6 +14,7 @@ import {
 } from '@intavia/ui';
 import { FilePlus2Icon, PlayIcon, Settings2Icon } from 'lucide-react';
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
@@ -259,11 +260,17 @@ export function StoryOverview(): JSX.Element {
 
           return (
             <div className="overview-table-row contents" key={`${story.id}storyOverviewListEntry`}>
-              <Link href={{ pathname: `/storycreator/${story.id}` }}>
-                <a className="underline decoration-solid hover:font-bold">{story.id}</a>
+              <Link
+                href={{ pathname: `/storycreator/${story.id}` }}
+                className="underline decoration-solid hover:font-bold"
+              >
+                {story.id}
               </Link>
-              <Link href={{ pathname: `/storycreator/${story.id}` }}>
-                <a className="underline decoration-solid hover:font-bold">{name}</a>
+              <Link
+                href={{ pathname: `/storycreator/${story.id}` }}
+                className="underline decoration-solid hover:font-bold"
+              >
+                {name}
               </Link>
               <div>{story.properties.subtitle?.value}</div>
               <div>{story.properties.author?.value}</div>

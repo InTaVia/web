@@ -11,6 +11,7 @@ import {
   UserIcon as PersonIcon,
   VideoCameraIcon,
 } from '@heroicons/react/outline';
+import type { JSX } from 'react';
 
 import styles from '@/features/ui/ui.module.css';
 

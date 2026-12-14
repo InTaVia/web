@@ -1,5 +1,6 @@
 import { ArrowUpIcon } from '@heroicons/react/outline';
 import { FileInput, FileInputTrigger, useToast } from '@intavia/ui';
+import type { JSX } from 'react';
 import { Fragment, useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';

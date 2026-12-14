@@ -1,7 +1,7 @@
 import { XIcon } from '@heroicons/react/solid';
 import type { Entity, Event } from '@intavia/api-client';
 import { Settings2Icon } from 'lucide-react';
-import type { DragEvent } from 'react';
+import type { DragEvent, JSX } from 'react';
 
 import { useAppDispatch, useAppSelector } from '@/app/store';
 import type { DataTransferData } from '@/features/common/data-transfer.types';

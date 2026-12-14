@@ -3,6 +3,7 @@ import { IconButton } from '@intavia/ui';
 import { Edit2Icon, PlusIcon } from 'lucide-react';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
+import type { JSX } from 'react';
 import { type MouseEvent } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';

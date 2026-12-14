@@ -1,6 +1,7 @@
 import type { Bin } from '@intavia/api-client';
 import { LoadingIndicator } from '@intavia/ui';
 import { axisBottom, axisLeft, scaleLinear, select } from 'd3';
+import type { JSX } from 'react';
 import { useEffect, useRef } from 'react';
 
 import {

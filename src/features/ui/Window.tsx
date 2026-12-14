@@ -1,6 +1,6 @@
 import { DuplicateIcon, XIcon } from '@heroicons/react/outline';
 import { AdjustmentsIcon } from '@heroicons/react/solid';
-import type { ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 
 export interface WindowProps {
   children?: ReactNode;

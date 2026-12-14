@@ -3,6 +3,7 @@ import 'react-resizable/css/styles.css';
 
 import { TrashIcon } from '@heroicons/react/solid';
 import { Button, CheckBox, IconButton, Input } from '@intavia/ui';
+import type { JSX } from 'react';
 import { useState } from 'react';
 
 import type { StoryAnswerList, StoryQuizAnswer } from '@/features/storycreator/contentPane.slice';

@@ -11,6 +11,7 @@ import {
   useToast,
 } from '@intavia/ui';
 import { FilePlus2Icon, ListIcon, PieChartIcon, PlusIcon } from 'lucide-react';
+import type { JSX } from 'react';
 import { useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '@/app/store';

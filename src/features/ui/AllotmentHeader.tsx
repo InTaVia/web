@@ -1,4 +1,5 @@
 import { ChevronUpIcon } from '@heroicons/react/solid';
+import type { JSX } from 'react';
 
 export interface AllotmentHeaderProps {
   title?: string;

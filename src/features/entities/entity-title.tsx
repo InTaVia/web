@@ -2,6 +2,7 @@ import { type Entity } from '@intavia/api-client';
 import { Button, cn, Dialog, IconButton, useToast } from '@intavia/ui';
 import { Edit2Icon, PlusIcon, Share2Icon } from 'lucide-react';
 import { useRouter } from 'next/router';
+import type { JSX } from 'react';
 import { useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';

@@ -1,5 +1,6 @@
 import type { MediaResource } from '@intavia/api-client';
 import { LoadingIndicator } from '@intavia/ui';
+import type { JSX } from 'react';
 
 import { useHoverState } from '@/app/context/hover.context';
 import EntityTooltipContent from '@/features/common/tooltip/entity-tooltip-content';

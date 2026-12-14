@@ -1,4 +1,5 @@
 import { Button, Popover, PopoverCloseButton, PopoverContent, PopoverTrigger } from '@intavia/ui';
+import type { JSX } from 'react';
 
 export interface LayoutOptionData {
   key: string;

@@ -2,6 +2,8 @@ import { AdjustmentsIcon } from '@heroicons/react/outline';
 import { ChevronRightIcon, XIcon } from '@heroicons/react/solid';
 import {
   Button,
+  buttonVariants,
+  cn,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
@@ -10,6 +12,7 @@ import {
   Switch,
 } from '@intavia/ui';
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
@@ -109,15 +112,15 @@ export function CollectionPanel(props: CollectionPanelProps): JSX.Element {
   if (collectionsCount === 0) {
     return (
       <div className="p-3">
-        <Link href={{ pathname: '/search' }}>
-          <Button
-            className="flex w-full place-content-center gap-2"
-            type="button"
-            variant="outline"
-          >
-            Please create a collection
-            <ChevronRightIcon className="h-5 w-5 shrink-0" />
-          </Button>
+        <Link
+          href={{ pathname: '/search' }}
+          className={cn(
+            buttonVariants({ variant: 'outline' }),
+            'flex w-full place-content-center gap-2',
+          )}
+        >
+          Please create a collection
+          <ChevronRightIcon className="h-5 w-5 shrink-0" />
         </Link>
       </div>
     );
@@ -135,15 +138,15 @@ export function CollectionPanel(props: CollectionPanelProps): JSX.Element {
             {t(['common', 'collections', 'empty-collection'])}
           </NothingFoundMessage>
           <div className="p-3">
-            <Link href={{ pathname: '/search' }}>
-              <Button
-                className="flex w-full place-content-center gap-2"
-                type="button"
-                variant="outline"
-              >
-                Please add entities to the collection
-                <ChevronRightIcon className="h-5 w-5 shrink-0" />
-              </Button>
+            <Link
+              href={{ pathname: '/search' }}
+              className={cn(
+                buttonVariants({ variant: 'outline' }),
+                'flex w-full place-content-center gap-2',
+              )}
+            >
+              Please add entities to the collection
+              <ChevronRightIcon className="h-5 w-5 shrink-0" />
             </Link>
           </div>
         </div>

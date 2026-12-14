@@ -1,4 +1,6 @@
 /* eslint-disable no-case-declarations */
+import type { JSX } from 'react';
+
 import type { Constraint } from '@/features/visual-querying/constraints.types';
 import type { Origin } from '@/features/visual-querying/Origin';
 import type { RingDims } from '@/features/visual-querying/ringSegmentUtils';
