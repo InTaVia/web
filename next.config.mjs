@@ -70,9 +70,6 @@ const config = {
    */
   webpack(/** @type {WebpackConfig} */ config) {
     /* eslint-disable no-param-reassign */
-    config.experiments = config.experiments ?? {};
-    config.experiments.topLevelAwait = true;
-
     config.resolve = config.resolve ?? {};
     config.resolve.alias = {
       ...config.resolve.alias,
