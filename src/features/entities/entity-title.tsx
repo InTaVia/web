@@ -85,7 +85,7 @@ export function EntityTitle(props: EntityTitleProps): JSX.Element {
           </Button>
           <IconButton
             variant="outline"
-            label="t(['common', 'search', 'edit-item'])"
+            label={t(['common', 'search', 'edit-item'])}
             onClick={() => {
               void router.push(`/entities/${entity.id}/edit`);
             }}

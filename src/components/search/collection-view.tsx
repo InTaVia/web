@@ -140,7 +140,7 @@ function CollectionEntity(props: CollectionEntityProps): JSX.Element | null {
         <IconButton
           className="h-7 w-7 p-1"
           variant="outline"
-          label="t(['common', 'search', 'edit-item'])"
+          label={t(['common', 'search', 'edit-item'])}
           onClick={onEditItem}
           title={t(['common', 'search', 'edit-item'])}
         >
@@ -149,7 +149,7 @@ function CollectionEntity(props: CollectionEntityProps): JSX.Element | null {
         <IconButton
           className="h-7 w-7 p-1"
           variant="outline"
-          label="t(['common', 'collections', 'remove-item'])"
+          label={t(['common', 'collections', 'remove-item'])}
           onClick={onRemoveItem}
           title={t(['common', 'collections', 'remove-item'])}
         >
