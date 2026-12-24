@@ -89,3 +89,18 @@ for (const [mode, getClusters] of Object.entries(clusters)) {
     await expect(getClusters(markers)).not.toHaveCount(0);
   });
 }
+
+test('edits and removes a visualization', async ({ page }) => {
+  await createVisualization(page, /new timeline/i);
+  const workspace = page.getByRole('tabpanel', { name: 'Workspace' });
+
+  await workspace.getByRole('button', { name: 'Edit', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('textbox').first().fill('My timeline');
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(workspace.getByText('My timeline', { exact: true })).toBeVisible();
+
+  await workspace.getByRole('button', { name: 'Remove', exact: true }).click();
+  await expect(workspace.getByText('My timeline', { exact: true })).toHaveCount(0);
+  await expect(workspace.getByRole('button', { name: /new timeline/i })).toBeVisible();
+});
