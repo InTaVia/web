@@ -239,7 +239,7 @@ function EntityKindFilter(): JSX.Element {
   const id = useId();
 
   const label = t(['common', 'entity', 'kind']);
-  const placeholder = 'Select entity kind';
+  const placeholder = 'Any';
 
   const kinds: Record<EntityKind, InternationalizedLabel> = {
     'cultural-heritage-object': {

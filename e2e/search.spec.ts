@@ -59,3 +59,22 @@ test('edits an entity', async ({ page }) => {
   await expect(page).toHaveURL(/\/entities\/[^/]+$/);
   await expect(page.getByText('Edited label').first()).toBeVisible();
 });
+
+test('filters search results by entity kind', async ({ page }) => {
+  await page.goto(searchUrl);
+  await page.getByRole('button', { name: 'Advanced Search' }).click();
+
+  const kind = page.getByRole('combobox', { name: 'Entity type' });
+  await expect(kind).toHaveText('Any');
+  await kind.click();
+  await page.getByRole('option', { name: 'Persons' }).click();
+  await expect(kind).toHaveText('Persons');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page).toHaveURL(/kind=person/);
+
+  await kind.click();
+  await page.getByRole('option', { name: 'Any' }).click();
+  await expect(kind).toHaveText('Any');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page).not.toHaveURL(/kind=person/);
+});
