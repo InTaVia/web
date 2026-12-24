@@ -63,9 +63,6 @@ const config = {
       'mapbox-gl': 'maplibre-gl',
     },
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   /**
    * Production builds use webpack (`next build --webpack`): with Turbopack, the standalone output
    * misses chunks of the built-in `_not-found` page, which turns every 404 into a 500.

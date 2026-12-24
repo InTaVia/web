@@ -8,7 +8,7 @@ import type { SlideContent, StoryTitle } from '@/features/storycreator/contentPa
 interface StoryTitleSlideProps {
   element: StoryTitle;
   editable?: boolean;
-  handleSaveComponent: (element: SlideContent | Visualization) => void;
+  handleSaveComponent?: (element: SlideContent | Visualization) => void;
 }
 
 export function StoryTitleSlide(props: StoryTitleSlideProps) {
@@ -23,7 +23,7 @@ export function StoryTitleSlide(props: StoryTitleSlideProps) {
       ...element,
       properties: { ...newProperties, [property]: changedProperty },
     };
-    handleSaveComponent(newElement as SlideContent);
+    handleSaveComponent?.(newElement as SlideContent);
   };
 
   return (

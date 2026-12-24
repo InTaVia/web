@@ -1,20 +1,23 @@
 import type { Feature } from 'geojson';
 import get from 'lodash.get';
+import type { GeoJSONSource } from 'maplibre-gl';
 import type { JSX, MouseEvent } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { useMap } from 'react-map-gl/maplibre';
 
 import { useHoverState } from '@/app/context/hover.context';
+import type { KindColor } from '@/features/common/visualization.config';
+import type { ClusterProperties } from '@/features/geo-map/geo-map-cluster-marker-layer';
 
-interface DonutChartProps<T> {
+interface DonutChartProps {
   clusterByProperty: string;
   clusterId: number;
-  clusterProperties: T;
-  clusterColors: Record<string, Record<string, string>>;
+  clusterProperties: ClusterProperties;
+  clusterColors: Record<string, KindColor>;
   sourceId: string;
 }
 
-export function DonutChart<T>(props: DonutChartProps<T>): JSX.Element {
+export function DonutChart(props: DonutChartProps): JSX.Element {
   const { clusterByProperty, clusterColors, clusterId, clusterProperties, sourceId } = props;
 
   const [clusterFeatures, setClusterFeatures] = useState<Array<Feature>>([]);
@@ -27,8 +30,8 @@ export function DonutChart<T>(props: DonutChartProps<T>): JSX.Element {
   useEffect(() => {
     const source = map?.getSource(sourceId);
     if (source?.type === 'geojson') {
-      source.getClusterLeaves(clusterId, Infinity, 0, (error, features) => {
-        setClusterFeatures(features);
+      (source as GeoJSONSource).getClusterLeaves(clusterId, Infinity, 0, (error, features) => {
+        setClusterFeatures(features ?? []);
       });
     }
 
@@ -44,7 +47,7 @@ export function DonutChart<T>(props: DonutChartProps<T>): JSX.Element {
     const segments: Array<{
       start: number;
       end: number;
-      color: Record<string, string>;
+      color: KindColor;
       value: any;
     }> = [];
     let total = 0;
@@ -55,7 +58,7 @@ export function DonutChart<T>(props: DonutChartProps<T>): JSX.Element {
       })
       .sort()
       .forEach((key) => {
-        const count = clusterProperties[key];
+        const count = clusterProperties[key]!;
         const color = clusterColors[key] ?? clusterColors.default!;
 
         segments.push({ start: total, end: total + count, color, value: key });
@@ -132,21 +135,21 @@ export function DonutChart<T>(props: DonutChartProps<T>): JSX.Element {
   );
 }
 
-interface DonutSegmentProps<T> {
+interface DonutSegmentProps {
   clusterByProperty: string;
   clusterId: number;
   start: number;
   end: number;
   r: number;
   r0: number;
-  color: Record<string, string>;
+  color: KindColor;
   value: any;
   sourceId: string;
   clusterHovered: boolean;
   segmentFeatureIds: Array<string>;
 }
 
-export function DonutSegment<T>(props: DonutSegmentProps<T>): JSX.Element {
+export function DonutSegment(props: DonutSegmentProps): JSX.Element {
   const {
     clusterByProperty,
     start,

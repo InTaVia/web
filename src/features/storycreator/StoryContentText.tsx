@@ -19,6 +19,8 @@ export function StoryContentText(props: StoryContentTextProps) {
     return selectContentByID(state, i_content.parentPane, i_content.id);
   });
 
+  if (content?.properties == null) return null;
+
   return (
     <div style={{ height: '100%' }}>
       <div
@@ -35,7 +37,7 @@ export function StoryContentText(props: StoryContentTextProps) {
           <p className={`mb-1 text-xl`} style={{ fontFamily: 'Libre Baskerville' }}>
             <EditableText
               key={`${content.properties.id}Editable`}
-              content={content!.properties!.title!.value}
+              content={content.properties.title!.value}
               dataPlaceholder={'Title'}
               setContent={(text) => {
                 dispatch(
@@ -51,7 +53,7 @@ export function StoryContentText(props: StoryContentTextProps) {
           <p style={{ fontFamily: "'Source Sans Pro', sans-serif" }}>
             <EditableText
               key={`${content.properties.id}Editable`}
-              content={content!.properties!.text!.value}
+              content={content.properties.text!.value}
               dataPlaceholder={'Text'}
               setContent={(text) => {
                 dispatch(

@@ -9,6 +9,7 @@ import type { JSX } from 'react';
 import { useMemo, useRef, useState } from 'react';
 
 import { usePathname } from '@/app/route/use-pathname';
+import type { KindColor } from '@/features/common/visualization.config';
 import { TimelineAxis } from '@/features/timeline/timelineAxis';
 import { TimelineEntity } from '@/features/timeline/timelineEntity';
 import { getTranslatedLabel } from '@/lib/get-translated-label';
@@ -76,6 +77,8 @@ interface LaneEntry {
   events: Array<Event>;
   yIndex: number;
 }
+
+export type TimelineColor = Pick<KindColor, 'dark' | 'main'>;
 
 export type TimelineType = 'default' | 'dual' | 'mass' | 'single';
 
@@ -146,10 +149,10 @@ export function Timeline(props: TimelineProps): JSX.Element {
 
   const { plotableEntities, unPlottableEntities, plotableEvents, unTimeableEvents } =
     useMemo(() => {
-      const tmpPlotableEntities = {};
-      const tmpUnPlottableEntities = {};
-      const tmpPlotableEvents = {};
-      const tmpUnTimeableEvents = {};
+      const tmpPlotableEntities: Record<Entity['id'], Entity> = {};
+      const tmpUnPlottableEntities: Record<Entity['id'], Entity> = {};
+      const tmpPlotableEvents: Record<Event['id'], Event> = {};
+      const tmpUnTimeableEvents: Record<Event['id'], Event> = {};
       Object.values(entities).forEach((entry) => {
         if (entry.relations === undefined) {
           tmpUnPlottableEntities[entry.id] = entry;
@@ -162,7 +165,7 @@ export function Timeline(props: TimelineProps): JSX.Element {
             .filter((eventId) => {
               return eventId in events;
             })) {
-            const event = { ...events[eventId] };
+            const event = { ...events[eventId]! };
             if (event.startDate === undefined && event.endDate === undefined) {
               tmpUnTimeableEvents[event.id] = event;
             } else if (event.startDate !== undefined && event.endDate === undefined) {
@@ -172,18 +175,18 @@ export function Timeline(props: TimelineProps): JSX.Element {
             }
 
             if (
-              isNaN(new Date(event.startDate).getTime()) ||
-              isNaN(new Date(event.endDate).getTime())
+              isNaN(new Date(event.startDate!).getTime()) ||
+              isNaN(new Date(event.endDate!).getTime())
             ) {
               tmpUnTimeableEvents[event.id] = event;
             }
 
-            if (event.startDate?.toString().length <= 4) {
-              event.startDate = event.startDate?.toString() + '-01-01';
+            if (event.startDate != null && event.startDate.toString().length <= 4) {
+              event.startDate = event.startDate.toString() + '-01-01';
             }
 
-            if (event.endDate?.toString().length <= 4) {
-              event.endDate = event.endDate?.toString() + '-01-01';
+            if (event.endDate != null && event.endDate.toString().length <= 4) {
+              event.endDate = event.endDate.toString() + '-01-01';
             }
 
             tmpPlotableEvents[event.id] = event;
@@ -257,7 +260,7 @@ export function Timeline(props: TimelineProps): JSX.Element {
   const pickedEvents = useMemo(() => {
     const tmpPickedEvents = {} as Record<Entity['id'], Array<Event>>;
 
-    (Object.values(plotableEntities) as Array<Entity>).forEach((entity) => {
+    Object.values(plotableEntities).forEach((entity) => {
       const entityEvents = Object.values(
         pick(
           plotableEvents,
@@ -275,9 +278,9 @@ export function Timeline(props: TimelineProps): JSX.Element {
   }, [plotableEntities, plotableEvents]);
 
   const sortedData = useMemo(() => {
-    return (Object.values(plotableEntities) as Array<Entity>).sort((a: Entity, b: Entity) => {
-      const entityAExtent = getTemporalExtent([pickedEvents[a.id]]);
-      const entityBExtent = getTemporalExtent([pickedEvents[b.id]]);
+    return Object.values(plotableEntities).sort((a: Entity, b: Entity) => {
+      const entityAExtent = getTemporalExtent([pickedEvents[a.id]!]);
+      const entityBExtent = getTemporalExtent([pickedEvents[b.id]!]);
 
       if (sortEntities) {
         return new Date(entityAExtent[0]).getTime() - new Date(entityBExtent[0]).getTime();
@@ -386,11 +389,11 @@ export function Timeline(props: TimelineProps): JSX.Element {
         {lanes.map((entry: LaneEntry, index: number) => {
           const Events = Object.fromEntries(
             entry.events
-              .map((event: Event) => {
-                return [event.id, event];
+              .filter((event) => {
+                return !(event.id in unTimeableEvents);
               })
-              .filter((keyValue) => {
-                return !Object.keys(unTimeableEvents).includes(keyValue[0]);
+              .map((event) => {
+                return [event.id, event];
               }),
           );
           return (
@@ -413,7 +416,7 @@ export function Timeline(props: TimelineProps): JSX.Element {
               fontSize={fontSize}
               onToggleHighlight={onToggleHighlight}
               highlightedByVis={highlightedByVis}
-              color={index < 10 ? schemePaired[index] : '#AAA'}
+              color={index < 10 ? schemePaired[index]! : '#AAA'}
             />
           );
         })}
@@ -438,7 +441,7 @@ export function Timeline(props: TimelineProps): JSX.Element {
 
 export default Timeline; */
 
-export function parseExtendedISO(dateStr) {
+export function parseExtendedISO(dateStr: string) {
   const matchString = /^([+-]?\d{1,6})(-(\d{2}))?(-(\d{2}))?$/;
 
   // test start date
@@ -447,9 +450,9 @@ export function parseExtendedISO(dateStr) {
 
   const [, yearStr, , monthStr, , dayStr] = matches;
 
-  const year = parseInt(yearStr, 10);
-  const month = parseInt(monthStr ?? 1, 10) - 1; // JS months are 0–11
-  const day = parseInt(dayStr ?? 1, 10);
+  const year = parseInt(yearStr!, 10);
+  const month = parseInt(monthStr ?? '1', 10) - 1; // JS months are 0–11
+  const day = parseInt(dayStr ?? '1', 10);
 
   const parsedDate = new Date(year, month, day);
 
@@ -466,6 +469,10 @@ export function parseExtendedISO(dateStr) {
   }
 
   return parsedDate;
+}
+
+export function getMidDate([start, end]: [Date, Date]): Date {
+  return new Date((start.getTime() + end.getTime()) / 2);
 }
 
 export function getTemporalExtent(data: Array<Array<Event>>): [Date, Date] {

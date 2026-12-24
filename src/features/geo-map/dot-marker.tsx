@@ -5,13 +5,13 @@ import { useMemo } from 'react';
 import { Marker } from 'react-map-gl/maplibre';
 
 import { useHoverState } from '@/app/context/hover.context';
-import { highlight } from '@/features/common/visualization.config';
+import { type KindColor, highlight } from '@/features/common/visualization.config';
 import { DotGElement } from '@/features/geo-map/dot-g-element';
 
 interface DotMarkerProps {
   highlightedByVis: never | { entities: Array<Entity['id']>; events: Array<Event['id']> };
   coordinates: Position;
-  color: Record<string, string>;
+  color: Pick<KindColor, 'dark' | 'main'>;
   onToggleSelection?: (ids: Array<string>) => void;
   /** @default 12 */
   size?: number;
@@ -33,7 +33,7 @@ export function DotMarker(props: DotMarkerProps): JSX.Element {
     strokeWidth = 1,
   } = props;
 
-  const [lng, lat] = coordinates;
+  const [lng, lat] = coordinates as [number, number];
   // const id = feature.id;
   // const pageContext = useContext(PageContext);
   const { hovered } = useHoverState();

@@ -7,7 +7,7 @@ import { getData } from '@/lib/get-data';
 
 type UseEntitiesResult =
   | {
-      data: Map<Entity['id'], Entity> | undefined;
+      data: Map<Entity['id'], Entity>;
       status: 'error' | 'pending';
     }
   | {

@@ -1,3 +1,8 @@
 import { createContext } from 'react';
 
-export const PageContext = createContext({});
+interface PageContextValue {
+  page?: 'story-creator' | 'visual-analytics-studio';
+  storyId?: string;
+}
+
+export const PageContext = createContext<PageContextValue>({});

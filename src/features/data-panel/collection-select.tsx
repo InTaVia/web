@@ -20,7 +20,7 @@ export function CollectionSelect(props: CollectionSelectProps): JSX.Element {
   return (
     <FormField>
       <Label htmlFor="collection">Collection:</Label>
-      <Select name="collection" value={currentCollection} onValueChange={onChange}>
+      <Select name="collection" value={currentCollection ?? ''} onValueChange={onChange}>
         <SelectTrigger>
           <SelectValue placeholder="Select a collection" />
         </SelectTrigger>

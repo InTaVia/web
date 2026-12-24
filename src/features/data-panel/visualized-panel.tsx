@@ -40,9 +40,9 @@ export function VisualizedPanel(props: VisualizedPanelProps): JSX.Element {
 
     selectedVisualizations.forEach((visualizationId) => {
       const visualization = visualizations[visualizationId];
-      // console.log(visualization);
-      entityIds.push(...visualization?.entityIds);
-      eventIds.push(...visualization?.eventIds);
+      if (visualization == null) return;
+      entityIds.push(...visualization.entityIds);
+      eventIds.push(...visualization.eventIds);
     });
     return { entityIds: unique(entityIds), eventIds: unique(eventIds) };
   }, [selectedVisualizations, visualizations]);

@@ -1,7 +1,7 @@
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
 
-import type { Biography, Entity, Event } from '@intavia/api-client';
+import type { Biography, Entity, Event, MediaResource, Place } from '@intavia/api-client';
 import {
   Button,
   Dialog,
@@ -13,7 +13,6 @@ import {
 import { toJpeg } from 'html-to-image';
 import type { JSX } from 'react';
 import { useRef, useState } from 'react';
-import type { StringLiteral } from 'typescript';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 import { useAppDispatch, useAppSelector } from '@/app/store';
@@ -140,7 +139,7 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
       });
   };
 
-  const addContentPane = (slotId: StringLiteral, contentToAddType: string | undefined) => {
+  const addContentPane = (slotId: ContentSlotId, contentToAddType: string | undefined) => {
     if (selectedSlide === null) {
       return;
     }
@@ -195,7 +194,7 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
     type: string,
     i_layoutItem: any,
     i_targetPane: string | undefined,
-    entity: Entity | null,
+    entityId?: Entity['id'],
   ) => {
     const layoutItem = i_layoutItem;
 
@@ -220,12 +219,12 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
       counter++;
     }
 
-    const properties = {};
-    if (type === 'entity' && entity != null) {
+    const properties: { link?: string; title?: string } = {};
+    if (type === 'entity' && entityId != null) {
       newType = 'Image';
-      const ent = allEntities[entity];
+      const ent = allEntities[entityId];
       if (ent != null) {
-        if (ent.media != null && ent.media.length > 0) {
+        if (ent.media?.[0] != null) {
           const med = allMedia[ent.media[0]];
           if (med != null) {
             properties['link'] = med['url'];
@@ -474,16 +473,17 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
       for (const contID of Object.values(slide.contentPaneSlots)) {
         if (contID != null) {
           const contents = (allContentPanes[contID] as ContentPane).contents;
-          const newContents = {};
+          const newContents: ContentPane['contents'] = {};
           for (const contKey of Object.keys(contents)) {
             const cont = contents[contKey] as SlideContent;
             if (cont.type === 'PDF') {
-              if (cont.properties.link.value.endsWith('.pdf')) {
+              const link: string = cont.properties?.link?.value ?? '';
+              if (link.endsWith('.pdf')) {
                 // in case the image is a pdf
                 const windowHeight = window.innerHeight;
                 const height = windowHeight * 0.9;
 
-                const newContent = {
+                const newContent: SlideContent = {
                   ...cont,
                   type: 'HTML',
                   properties: {
@@ -492,7 +492,7 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
                       id: 'text',
                       editable: true,
                       label: 'Content',
-                      value: `<embed src='${cont.properties.link.value}' style='width: 100%; height: ${height}px;'/>`,
+                      value: `<embed src='${link}' style='width: 100%; height: ${height}px;'/>`,
                       sort: 0,
                     },
                   },
@@ -525,29 +525,29 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
     );
 
     const linkedEvents = storyEntityIds.flatMap((entityId: Entity['id']) => {
-      return allEntities[entityId]?.relations.map((relation) => {
+      return (allEntities[entityId]?.relations ?? []).map((relation) => {
         return relation.event;
       });
     });
 
-    const entityIdsInCollections = [];
-    const eventIdsInCollections = [];
+    const entityIdsInCollections: Array<Entity['id']> = [];
+    const eventIdsInCollections: Array<Event['id']> = [];
 
     const storyCollections = Object.fromEntries(
       Object.keys(collections)
         .filter((key) => {
           return (
-            collections[key].entities.filter((value) => {
+            collections[key]!.entities.filter((value) => {
               return storyEntityIds.includes(value);
             }).length > 0 ||
-            collections[key].events.filter((value) => {
+            collections[key]!.events.filter((value) => {
               return storyEventIds.includes(value);
             }).length > 0
           );
         })
         .map((key) => {
-          entityIdsInCollections.push(...collections[key].entities);
-          eventIdsInCollections.push(...collections[key].events);
+          entityIdsInCollections.push(...collections[key]!.entities);
+          eventIdsInCollections.push(...collections[key]!.events);
           return [key, collections[key] as Collection];
         }),
     );
@@ -603,18 +603,22 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
 
     const storyBiographies: Record<Biography['id'], Biography> = Object.fromEntries(
       Object.values(storyEntities)
-        .filter((e) => {
-          return e.biographies != null;
-        })
         .flatMap((e) => {
-          return e.biographies.map((bio) => {
-            return [bio, biographies[bio]];
-          });
+          return e.biographies ?? [];
+        })
+        .map((bio) => {
+          return [bio, biographies[bio]!];
         }),
     );
 
-    const storyVocabulary = {};
-    const storyEventLocations = {};
+    const storyVocabulary: Record<
+      string,
+      ReturnType<typeof getEventKindPropertiesById> | string | undefined
+    > = {};
+    const storyEventLocations: Record<
+      Event['id'],
+      Array<{ geometry: Place['geometry']; label: string }>
+    > = {};
 
     for (const event of Object.values(storyEvents) as Array<Event>) {
       // event.kind
@@ -627,22 +631,12 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
         }
 
         // related event might be a place
-        if (allEntities[rel.entity] != null && allEntities[rel.entity]?.kind === 'place') {
-          if (allEntities[rel.entity].geometry != null) {
-            if (event.id in storyEventLocations) {
-              storyEventLocations[event.id].push({
-                geometry: allEntities[rel.entity].geometry,
-                label: allEntities[rel.entity]?.label.default,
-              });
-            } else {
-              storyEventLocations[event.id] = [
-                {
-                  geometry: allEntities[rel.entity].geometry,
-                  label: allEntities[rel.entity]?.label.default,
-                },
-              ];
-            }
-          }
+        const relatedEntity = allEntities[rel.entity];
+        if (relatedEntity?.kind === 'place' && relatedEntity.geometry != null) {
+          (storyEventLocations[event.id] ??= []).push({
+            geometry: relatedEntity.geometry,
+            label: relatedEntity.label.default,
+          });
         }
       }
     }

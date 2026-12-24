@@ -1,41 +1,54 @@
-import type { Feature } from 'geojson';
+import type { Feature, Point } from 'geojson';
 
-import type { ClusterMarker, DotMarker } from '@/features/geo-map/geo-map-cluster-marker-layer';
+import type {
+  ClusterMarker,
+  ClusterProperties,
+  DotMarker,
+  SerializedPointProperties,
+} from '@/features/geo-map/geo-map-cluster-marker-layer';
 
 interface CreateClusterMarkersParams {
   features: Array<Feature>;
 }
 
-export function createClusterMarkers(params: CreateClusterMarkersParams): any {
+interface CreateClusterMarkersResult {
+  _clusterMarkers: Array<ClusterMarker>;
+  _dotMarkers: Array<DotMarker>;
+}
+
+export function createClusterMarkers(
+  params: CreateClusterMarkersParams,
+): CreateClusterMarkersResult {
   const { features } = params;
 
-  const _clusterMarkers: Record<string, ClusterMarker<T>> = {};
-  const _dotMarkers: Record<string, DotMarker<T>> = {};
+  const _clusterMarkers: Record<string, ClusterMarker> = {};
+  const _dotMarkers: Record<string, DotMarker> = {};
 
   features.forEach((feature) => {
     const properties = feature.properties;
 
     if (properties == null) return;
 
-    const coordinates = feature.geometry.coordinates;
+    const coordinates = (feature.geometry as Point).coordinates;
 
     if (properties['cluster'] == null) {
       const dotMarkerId = JSON.parse(properties.event).id;
       _dotMarkers[dotMarkerId] = {
         id: dotMarkerId,
         coordinates,
-        properties,
-        feature,
+        feature: feature as Feature<Point, SerializedPointProperties>,
       };
       return;
     }
 
     const clusterMarkerId = properties['cluster_id'];
 
+    const [longitude, latitude] = coordinates as [number, number];
+
     const clusterMarker = {
       id: clusterMarkerId,
-      coordinates: { longitude: coordinates[0], latitude: coordinates[1] },
-      properties,
+      coordinates: { longitude, latitude },
+      properties: properties as ClusterProperties,
     };
     _clusterMarkers[clusterMarkerId] = clusterMarker;
   });

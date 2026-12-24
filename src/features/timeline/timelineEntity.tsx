@@ -5,7 +5,6 @@ import { type ScaleBand, color } from 'd3';
 import { useRouter } from 'next/router';
 import type { JSX, MouseEvent } from 'react';
 import { useContext, useMemo, useRef, useState } from 'react';
-import { StringMappingType } from 'typescript';
 
 import { useHoverState } from '@/app/context/hover.context';
 import { PageContext } from '@/app/context/page.context';
@@ -15,7 +14,9 @@ import {
   temporalColorScales,
 } from '@/features/common/visualization.config';
 import {
+  type TimelineColor,
   type TimelineType,
+  getMidDate,
   getTemporalExtent,
   TimelineColors as colors,
 } from '@/features/timeline/timeline';
@@ -136,9 +137,8 @@ export function TimelineEntity(props: TimelineEntityProps): JSX.Element {
         const eventExtent = getTemporalExtent([[entry]]);
         const otherEventExtent = getTemporalExtent([[otherEntry]]);
 
-        const midDate1 = new Date(eventExtent[0].getTime() + eventExtent[1].getTime()) / 2;
-        const midDate2 =
-          new Date(otherEventExtent[0].getTime() + otherEventExtent[1].getTime()) / 2;
+        const midDate1 = getMidDate(eventExtent);
+        const midDate2 = getMidDate(otherEventExtent);
 
         const noOverlap =
           timeScale(midDate1) + diameter / 2 < timeScale(midDate2) - diameter / 2 ||
@@ -196,7 +196,7 @@ export function TimelineEntity(props: TimelineEntityProps): JSX.Element {
     }
   };
 
-  const [colors, background] = useMemo(() => {
+  const [colors, background] = useMemo((): [TimelineColor, TimelineColor] => {
     if (colorBy === 'time') {
       return [
         {},
@@ -286,7 +286,7 @@ export function TimelineEntity(props: TimelineEntityProps): JSX.Element {
               return events[eventId]!.startDate != null || events[eventId]!.endDate != null;
             })
             .map((eventId) => {
-              const event = events[eventId];
+              const event = events[eventId]!;
               return (
                 <TimelineEvent
                   id={`${event.id}`}
@@ -305,7 +305,7 @@ export function TimelineEntity(props: TimelineEntityProps): JSX.Element {
                   midOffset={midOffset}
                   event={event}
                   timeColorScale={colorBy === 'time' ? timeColorScale : null}
-                  roles={event?.relations
+                  roles={event.relations
                     .filter((rel: EventEntityRelation) => {
                       return rel.entity === entity.id;
                     })
@@ -323,7 +323,7 @@ export function TimelineEntity(props: TimelineEntityProps): JSX.Element {
                   fontSize={fontSize}
                   highlightedByVis={highlightedByVis}
                   onClick={() => {
-                    onClickEvent(event!.id);
+                    onClickEvent(event.id);
                   }}
                 />
               );

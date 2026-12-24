@@ -1,4 +1,3 @@
-import type { EmptyObject } from '@intavia/api-client';
 import { lineString as turfLineString } from '@turf/helpers';
 import turfLength from '@turf/length';
 import { scaleLinear } from 'd3-scale';
@@ -6,14 +5,17 @@ import type { Feature, FeatureCollection, LineString } from 'geojson';
 import type { JSX } from 'react';
 import { type LayerProps, Layer, Source } from 'react-map-gl/maplibre';
 
-import type { SpaceTime } from '@/features/geo-map/lib/use-line-string-feature-collection';
+import type {
+  LineFeatureProperties,
+  SpaceTime,
+} from '@/features/geo-map/lib/use-line-string-feature-collection';
 import { getTemporalExtent } from '@/features/timeline/timeline';
 import { colorScale, timeScale } from '@/lib/temporal-coloring';
 
-export interface GeoMapLineLayerProps<T extends EmptyObject = EmptyObject> {
+export interface GeoMapLineLayerProps {
   id: string;
-  data: FeatureCollection<LineString, T>;
-  onChangeHover?: (feature: Feature<LineString, T> | null) => void;
+  data: FeatureCollection<LineString, LineFeatureProperties>;
+  onChangeHover?: (feature: Feature<LineString, LineFeatureProperties> | null) => void;
   colorBy: 'entity-identity' | 'event-kind' | 'time';
   entityIdentities: Record<string, any>;
 }
@@ -21,9 +23,7 @@ export interface GeoMapLineLayerProps<T extends EmptyObject = EmptyObject> {
 /**
  * GeoJSON line layer for geo-visualisation.
  */
-export function GeoMapLineLayer<T extends EmptyObject = EmptyObject>(
-  props: GeoMapLineLayerProps<T>,
-): JSX.Element {
+export function GeoMapLineLayer(props: GeoMapLineLayerProps): JSX.Element {
   const { id, data, colorBy, entityIdentities } = props;
 
   return (

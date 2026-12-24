@@ -1,4 +1,4 @@
-import type { Entity, Event } from '@intavia/api-client';
+import type { Entity, EntityKind, Event } from '@intavia/api-client';
 import { cn } from '@intavia/ui';
 import { schemePaired } from 'd3-scale-chromatic';
 import type { JSX, MouseEvent } from 'react';
@@ -20,9 +20,10 @@ import {
 import { getTranslatedLabel } from '@/lib/get-translated-label';
 
 interface VisualizationLegendProps {
-  events: Record<Event['id'], Event>;
+  events: Array<Event> | Record<Event['id'], Event>;
   entities: Record<Entity['id'], Entity>;
-  colorBy: 'entity-identity' | 'event-kind' | 'time';
+  /** @default 'event-kind' */
+  colorBy?: 'entity-identity' | 'event-kind' | 'time';
   entitySorting?: Array<Entity['id']>;
 }
 
@@ -31,7 +32,7 @@ export function VisualizationLegend(props: VisualizationLegendProps): JSX.Elemen
 
   const { updateHover } = useHoverState();
 
-  const [hover, setHover] = useState(null);
+  const [hover, setHover] = useState<string | null>(null);
 
   const vocabularies = useAppSelector(selectVocabularyEntries);
   const storedEntities = useAppSelector(selectEntities);
@@ -43,7 +44,7 @@ export function VisualizationLegend(props: VisualizationLegendProps): JSX.Elemen
       Object.values(events).map((event: Event) => {
         const translatedEventKind =
           event.kind in vocabularies
-            ? getTranslatedLabel(vocabularies[event.kind].label)
+            ? getTranslatedLabel(vocabularies[event.kind]!.label)
             : event.kind;
 
         if (translatedEventKind in groupedEvents) {
@@ -79,11 +80,9 @@ export function VisualizationLegend(props: VisualizationLegendProps): JSX.Elemen
         const transEventKind = getEventKindPropertiesById(eventKind);
         if (eventKind in groupedEvents) {
           eventPerEventKind[transEventKind.label] = [
-            ...(eventPerEventKind[transEventKind.label] != null
-              ? eventPerEventKind[transEventKind.label]
-              : []),
-            ...groupedEvents[eventKind],
-          ] as Array<Event['id']>;
+            ...(eventPerEventKind[transEventKind.label] ?? []),
+            ...groupedEvents[eventKind]!,
+          ];
         }
         return transEventKind;
       }),
@@ -112,7 +111,7 @@ export function VisualizationLegend(props: VisualizationLegendProps): JSX.Elemen
         <div className="flex flex-col">
           {entitySorting?.slice(0, 10).map((entityId, index) => {
             if (entityId in storedEntities) {
-              const entityKind = storedEntities[entityId]?.kind;
+              const entityKind = storedEntities[entityId]!.kind;
               const entityKindProperties = getEntityKindPropertiesByKind(entityKind);
               return (
                 <div
@@ -150,7 +149,7 @@ export function VisualizationLegend(props: VisualizationLegendProps): JSX.Elemen
             }
           })}
 
-          {entitySorting?.length > 10 && (
+          {entitySorting != null && entitySorting.length > 10 && (
             <div
               key={`entityKindOthers`}
               className="flex items-center gap-1"
@@ -158,7 +157,6 @@ export function VisualizationLegend(props: VisualizationLegendProps): JSX.Elemen
               opacity: hover != null ? (hover === entityId ? '100%' : '50%') : '100%',
             }} */
               onMouseEnter={(e: MouseEvent<HTMLDivElement>) => {
-                entitySorting.slice(10);
                 updateHover({
                   entities: entitySorting.slice(10),
                   events: [],
@@ -218,7 +216,7 @@ export function VisualizationLegend(props: VisualizationLegendProps): JSX.Elemen
               </div>
             );
           })}
-          {Object.keys(groupedEntities).map((entityKind) => {
+          {(Object.keys(groupedEntities) as Array<EntityKind>).map((entityKind) => {
             const entityKindProperties = getEntityKindPropertiesByKind(entityKind);
             return (
               <div
@@ -230,7 +228,7 @@ export function VisualizationLegend(props: VisualizationLegendProps): JSX.Elemen
                 onMouseEnter={(e: MouseEvent<HTMLDivElement>) => {
                   setHover(entityKind);
                   updateHover({
-                    entities: groupedEntities[entityKind],
+                    entities: groupedEntities[entityKind]!,
                     events: [],
                     clientRect: {
                       left: e.clientX,

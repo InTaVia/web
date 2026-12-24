@@ -14,7 +14,9 @@ import type {
   AnswerList,
   SlideContent,
   StoryImage,
+  StoryPDF,
   StoryTitle,
+  StoryVideoAudio as StoryVideoAudioContent,
 } from '@/features/storycreator/contentPane.slice';
 import {
   editSlideContentProperty,
@@ -35,7 +37,7 @@ interface StoryContentPaneProps {
   setEditElement?: (element: SlideContent) => void;
   onDrop?: (i_layout: any, i_layoutItem: any, event: any, targetPane: any) => void;
   onContentPaneWizard?: (i_layout: any, type: string, i_targetPane: any) => void;
-  handleSaveComponent: (element: SlideContent | Visualization) => void;
+  handleSaveComponent?: (element: SlideContent | Visualization) => void;
   singleContent?: boolean;
 }
 
@@ -75,10 +77,7 @@ export function StoryContentPane(props: StoryContentPaneProps) {
     switch (element.type) {
       case 'Text':
         return (
-          <StoryContentText
-            key={`${contentPane.id}-${element.id}-${element.parentPane}`}
-            i_content={element}
-          />
+          <StoryContentText key={`${id}-${element.id}-${element.parentPane}`} i_content={element} />
         );
       case 'HTML':
         return (
@@ -195,7 +194,7 @@ export function StoryContentPane(props: StoryContentPaneProps) {
                 {element.properties!.title!.value !== '' && (
                   <p className="mb-1 text-xl" style={{ fontFamily: 'Libre Baskerville' }}>
                     <EditableText
-                      key={`${element.properties.id}Editable`}
+                      key={`${element.properties!.id}Editable`}
                       content={`${element.properties!.title!.value}`}
                       setContent={(text) => {
                         dispatch(
@@ -212,7 +211,7 @@ export function StoryContentPane(props: StoryContentPaneProps) {
                 {element.properties!.text!.value !== '' && (
                   <p style={{ fontFamily: "'Source Sans Pro', sans-serif" }}>
                     <EditableText
-                      key={`${element.properties.id}Editable`}
+                      key={`${element.properties!.id}Editable`}
                       content={`${element.properties!.text!.value}`}
                       setContent={(text) => {
                         dispatch(
@@ -252,7 +251,7 @@ export function StoryContentPane(props: StoryContentPaneProps) {
           </div>
         );
       case 'Video/Audio':
-        return <StoryVideoAudio content={element} />;
+        return <StoryVideoAudio content={element as StoryVideoAudioContent} />;
       default:
         return [];
     }

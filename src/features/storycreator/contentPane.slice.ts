@@ -153,7 +153,7 @@ export class StoryTextObject implements StoryText {
   parentPane: string;
 }
 
-export class StoryHTMLObject implements StoryText {
+export class StoryHTMLObject implements StoryHTML {
   type: 'HTML' = 'HTML';
   id: string;
   layout: { x: number; y: number; w: number; h: number };
@@ -180,7 +180,7 @@ export class StoryHTMLObject implements StoryText {
   parentPane: string;
 }
 
-export class Story3DObject implements StoryText {
+export class Story3DObject implements Story3D {
   type: '3D' = '3D';
   id: string;
   layout: { x: number; y: number; w: number; h: number };
@@ -387,11 +387,11 @@ export const contentPaneSlice = createSlice({
       const id = action.payload.id;
       const newId = action.payload.newId;
       const oldContentPane = state[id];
-      const newContents = {};
+      const newContents: ContentPane['contents'] = {};
 
       for (const oldContentKey of Object.keys(oldContentPane!.contents)) {
         newContents[oldContentKey] = {
-          ...oldContentPane!.contents[oldContentKey],
+          ...oldContentPane!.contents[oldContentKey]!,
           parentPane: newId,
         };
       }
@@ -499,7 +499,7 @@ export const contentPaneSlice = createSlice({
     editSlideContent: (state, action) => {
       const content = action.payload.content;
       const tmpContents = { ...state[content.parentPane]!.contents, [content.id]: { ...content } };
-      const tmpContentPane = { ...state[content.parentPane], contents: tmpContents } as Content;
+      const tmpContentPane = { ...state[content.parentPane], contents: tmpContents } as ContentPane;
 
       const parentPane = content!.parentPane;
 
@@ -513,16 +513,18 @@ export const contentPaneSlice = createSlice({
       const value = action.payload.value;
 
       const tmpContent = state[content.parentPane]?.contents[content.id];
+      if (tmpContent?.properties == null) return;
+
       const tmpProperties = {
         ...tmpContent.properties,
-        [property]: { ...tmpContent.properties[property], value: value },
+        [property]: { ...tmpContent.properties[property]!, value: value },
       };
       const tmpContents = {
         ...state[tmpContent.parentPane]!.contents,
         [tmpContent.id]: { ...tmpContent, properties: { ...tmpProperties } },
       };
 
-      const tmpContentPane = { ...state[tmpContent.parentPane], contents: tmpContents };
+      const tmpContentPane = { ...state[tmpContent.parentPane]!, contents: tmpContents };
 
       return { ...state, [tmpContent.parentPane]: tmpContentPane };
     },

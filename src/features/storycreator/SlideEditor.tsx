@@ -29,6 +29,7 @@ import {
 } from '@/features/storycreator/storycreator.slice';
 import type { PanelLayout } from '@/features/ui/analyse-page-toolbar/layout-popover';
 import VisualizationGroup, {
+  type LayoutTemplateItem,
   layoutTemplates,
 } from '@/features/visualization-layouts/visualization-group';
 
@@ -36,7 +37,7 @@ interface SlideEditorProps {
   width?: number | undefined;
   height?: number | undefined; // FIXME: unused
   targetRef?: RefObject<HTMLDivElement>;
-  imageRef: RefObject<HTMLDivElement>;
+  imageRef: RefObject<HTMLDivElement | null>;
   slide: Slide;
   takeScreenshot?: () => void;
   numberOfVisPanes?: number;
@@ -46,7 +47,13 @@ interface SlideEditorProps {
   desktop?: boolean;
   timescale?: boolean;
   layout: PanelLayout;
-  addContent: (type: string, i_layoutItem: any, i_targetPane: string | undefined) => void;
+  addContent: (
+    type: string,
+    i_layoutItem: any,
+    i_targetPane: string | undefined,
+    entityId?: Entity['id'],
+  ) => void;
+  checkForEmptyContentPaneSlots: (layoutTemplate: LayoutTemplateItem) => void;
 }
 
 interface DropProps {
@@ -114,7 +121,7 @@ export function SlideEditor(props: SlideEditorProps) {
     try {
       const data = event.dataTransfer.getData(mediaType);
       const payload: DataTransferData = JSON.parse(data);
-      if (payload.contentType != null) {
+      if (payload.type === 'contentType') {
         addContent(payload.contentType, i_layoutItem, i_targetPane);
       } else {
         if (payload.type === 'data') {

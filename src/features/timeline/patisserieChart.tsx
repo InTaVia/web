@@ -1,4 +1,4 @@
-import type { Event } from '@intavia/api-client';
+import type { Entity, Event } from '@intavia/api-client';
 import type { JSX } from 'react';
 import { forwardRef } from 'react';
 
@@ -9,6 +9,7 @@ import {
   getEventKindPropertiesById,
   getEventKindPropertiesByType,
 } from '@/features/common/visualization.config';
+import type { TimelineColor } from '@/features/timeline/timeline';
 import { getTranslatedLabel } from '@/lib/get-translated-label';
 
 interface PatisserieChartProperties {
@@ -21,7 +22,7 @@ interface PatisserieChartProperties {
   ) => void;
   highlightedByVis: never | { entities: Array<Entity['id']>; events: Array<Event['id']> };
   hover?: boolean;
-  color?: Record<string, string>;
+  color?: TimelineColor | null;
 }
 
 const groupBy = (items: Array<any>, key: string) => {
@@ -89,10 +90,11 @@ const PatisserieChart = forwardRef((props: PatisserieChartProperties, ref): JSX.
             );
           });
 
+          const eventKind = item[0]!.kind;
           const translatedEventKind =
-            item[0].kind in vocabularies
-              ? getTranslatedLabel(vocabularies[item[0].kind].label)
-              : item[0].kind;
+            eventKind in vocabularies
+              ? getTranslatedLabel(vocabularies[eventKind]!.label)
+              : eventKind;
           const type = getEventKindPropertiesById(translatedEventKind).type;
 
           const color = i_color != null ? i_color : getEventKindPropertiesByType(type).color;
@@ -103,8 +105,6 @@ const PatisserieChart = forwardRef((props: PatisserieChartProperties, ref): JSX.
             (offset + item.length) / total,
             r - 1,
             r0 - 1,
-            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-            //@ts-ignore
             color,
             patisserieType,
             `${index}${JSON.stringify(events)}segment`,
@@ -122,7 +122,7 @@ function donutSegment(
   i_end: number,
   r: number,
   r0: number,
-  color: { foreground: string; background: string },
+  color: TimelineColor,
   patisserieType: 'donut' | 'pie',
   key: string,
   allHighlighted: boolean,

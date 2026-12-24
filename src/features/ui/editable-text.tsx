@@ -1,3 +1,4 @@
+import type { FocusEvent } from 'react';
 import { useCallback, useState } from 'react';
 import ContentEditable from 'react-contenteditable';
 import sanitizeHtml from 'sanitize-html';
@@ -14,7 +15,7 @@ export function EditableText(props: EditableTextProps) {
   /* const [grayed, setGrayed] = useState(i_grayed); */
 
   const onContentChange = useCallback(
-    (evt) => {
+    (evt: FocusEvent<HTMLDivElement>) => {
       const sanitizeConf = {
         allowedTags: ['b', 'i', 'a', 'p'],
         allowedAttributes: { a: ['href'] },

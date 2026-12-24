@@ -43,6 +43,7 @@ export default function AnalysePage(): JSX.Element {
           </Allotment.Pane>
           <Allotment.Pane visible={rightPaneOpen} {...rightPaneProps}>
             {/* <DetailsPanel /> */}
+            {null}
           </Allotment.Pane>
         </Allotment>
       </main>

@@ -2,7 +2,7 @@ import type { EntityKind, EventKind } from '@intavia/api-client';
 
 import type { IntaviaIconTypes } from '@/features/common/icons/intavia-icon';
 
-interface KindColor {
+export interface KindColor {
   foreground: string;
   background: string;
   main?: string;
@@ -16,7 +16,7 @@ interface EventKindProperties {
   shape: 'dot' | 'ellipse' | 'rectangle' | 'triangle';
   icon: IntaviaIconTypes;
   iconStyle: string;
-  color: KindColor;
+  color: Required<KindColor>;
   strokeWidth: number;
 }
 
@@ -25,7 +25,7 @@ interface EntityKindProperties {
   label: string;
   shape: 'dot' | 'ellipse' | 'rectangle' | 'triangle';
   icon: IntaviaIconTypes;
-  iconStyle: string;
+  iconStyle?: string;
   color: KindColor;
 }
 
@@ -186,7 +186,7 @@ export function getColorById(id: string): string {
   }
 }
 
-export function getColorsById(id: string): KindColor {
+export function getColorsById(id: string): Required<KindColor> {
   const eventKind = eventKindByEventId[id];
   if (eventKind != null) {
     return eventKindPropertiesByType[eventKind]!.color;

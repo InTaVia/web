@@ -1,5 +1,6 @@
 import type { Entity } from '@intavia/api-client';
 import { cn } from '@intavia/ui';
+import type { Point } from 'geojson';
 import type { JSX } from 'react';
 import { useRef } from 'react';
 import { Marker } from 'react-map-gl/maplibre';
@@ -125,19 +126,21 @@ export function EntityDetails(props: EntityDetailsProps): JSX.Element {
     }
 
     if (hasPlaceGeometry) {
+      const [longitude, latitude] = (entity.geometry as Point).coordinates as [number, number];
+
       return (
         <GeoMap
           initialViewState={{
-            latitude: entity.geometry!.coordinates[1],
-            longitude: entity.geometry!.coordinates[0],
+            latitude,
+            longitude,
             zoom: 8,
           }}
           mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
         >
           <Marker
             key={`marker-${entity.id}`}
-            longitude={entity.geometry!.coordinates[0]}
-            latitude={entity.geometry!.coordinates[1]}
+            longitude={longitude}
+            latitude={latitude}
             anchor="bottom"
           ></Marker>
         </GeoMap>

@@ -22,7 +22,7 @@ import {
 
 interface VisualisationContainerProps {
   visualizationSlot: SlotId;
-  highlighted: Record<
+  highlighted?: Record<
     Visualization['id'],
     { entities: Array<Entity['id']>; events: Array<Event['id']> }
   >;
@@ -150,7 +150,7 @@ export default function VisualisationContainer(props: VisualisationContainerProp
           const data: DataTransferData = {
             type: 'visualization',
             sourceSlot: visualizationSlot,
-            sourceVis: visualization.id,
+            sourceVis: visualization?.id ?? null,
           };
           event.dataTransfer.setData(mediaType, JSON.stringify(data));
           // return event.dataTransfer.setData(
@@ -195,16 +195,12 @@ export default function VisualisationContainer(props: VisualisationContainerProp
           {
             <VisualisationComponent
               visualization={visualization}
-              highlightedByVis={
-                highlighted != null && visualization.id in highlighted
-                  ? highlighted[visualization.id]
-                  : { events: [], entities: [] }
-              }
+              highlightedByVis={highlighted?.[visualization.id] ?? { events: [], entities: [] }}
               onToggleHighlight={(
                 entities: Array<Entity['id'] | null>,
                 events: Array<Event['id'] | null>,
               ) => {
-                onToggleHighlight(entities, events, visualization.id);
+                onToggleHighlight?.(entities, events, visualization.id);
               }}
             />
           }

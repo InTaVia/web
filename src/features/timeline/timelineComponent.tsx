@@ -77,7 +77,6 @@ export function TimelineComponent(props: TimelineProps): JSX.Element {
         setZoom={setZoom}
         onToggleHighlight={onToggleHighlight}
         highlightedByVis={highlightedByVis}
-        entitySorting={entitySorting}
       />
       <div className="absolute right-1 top-1 flex gap-1">
         <IconButton

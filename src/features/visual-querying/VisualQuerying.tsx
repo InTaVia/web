@@ -123,8 +123,7 @@ function ConstraintDialogContent(props: ConstraintDialogContentProps): JSX.Eleme
 
   switch (constraint.kind.id) {
     case 'date-range': {
-      // eslint-disable-next-line no-inner-declarations
-      function onClear() {
+      const onClear = () => {
         dispatch(setConstraintValue({ ...constraint, value: null }));
 
         search({
@@ -137,10 +136,9 @@ function ConstraintDialogContent(props: ConstraintDialogContentProps): JSX.Eleme
         });
 
         onClose();
-      }
+      };
 
-      // eslint-disable-next-line no-inner-declarations
-      function onSubmit() {
+      const onSubmit = () => {
         const [bornAfter, bornBefore] = constraints['person-birth-date'].value?.map((d) => {
           return new Date(d).toISOString();
         }) ?? [undefined, undefined];
@@ -158,7 +156,7 @@ function ConstraintDialogContent(props: ConstraintDialogContentProps): JSX.Eleme
         });
 
         onClose();
-      }
+      };
 
       const range =
         constraint.value != null
@@ -181,23 +179,21 @@ function ConstraintDialogContent(props: ConstraintDialogContentProps): JSX.Eleme
     }
 
     case 'label': {
-      // eslint-disable-next-line no-inner-declarations
-      function onClear() {
+      const onClear = () => {
         dispatch(setConstraintValue({ ...constraint, value: null }));
 
         search({ ...searchFilters, page: 1, q: undefined });
 
         onClose();
-      }
+      };
 
-      // eslint-disable-next-line no-inner-declarations
-      function onSubmit() {
+      const onSubmit = () => {
         const q = constraints['person-name'].value ?? undefined;
 
         search({ ...searchFilters, page: 1, q });
 
         onClose();
-      }
+      };
 
       return (
         <DialogContent>
@@ -219,23 +215,21 @@ function ConstraintDialogContent(props: ConstraintDialogContentProps): JSX.Eleme
     // }
 
     case 'vocabulary': {
-      // eslint-disable-next-line no-inner-declarations
-      function onClear() {
+      const onClear = () => {
         dispatch(setConstraintValue({ ...constraint, value: null }));
 
         search({ ...searchFilters, page: 1, occupations_id: undefined });
 
         onClose();
-      }
+      };
 
-      // eslint-disable-next-line no-inner-declarations
-      function onSubmit() {
+      const onSubmit = () => {
         const occupations_id = constraints['person-occupation'].value ?? undefined;
 
         search({ ...searchFilters, page: 1, occupations_id });
 
         onClose();
-      }
+      };
 
       return (
         <DialogContent>

@@ -46,7 +46,7 @@ export function EntityRelations(props: RelationsProps): JSX.Element | null {
 
   const eventKinds = useEventKinds(
     unique(
-      Array.from(events.data!.values(), (event) => {
+      Array.from(events.data.values(), (event) => {
         return event.kind;
       }),
     ),
@@ -92,16 +92,16 @@ export function EntityRelations(props: RelationsProps): JSX.Element | null {
       <table role="table" className="border">
         <tbody className="divide-y">
           {eventsAsc.map((event, index) => {
-            const relation = relations.filter((relation) => {
+            const relation = relations.find((relation) => {
               return relation.event === event.id;
-            });
+            })!;
 
             const isHovered = hovered?.events.includes(event.id) ?? false;
 
-            const key = createKey(relation[0].event, relation[0].role);
+            const key = createKey(relation.event, relation.role);
             // FIXME: temporary workaround
-            const role = roles.data ? roles.data.get(relation[0].role) : null;
-            // const event = events.data.get(relation[0].event);
+            const role = roles.data ? roles.data.get(relation.role) : null;
+            // const event = events.data.get(relation.event);
 
             const eventKind = eventKinds.data ? eventKinds.data.get(event.kind) : null;
 

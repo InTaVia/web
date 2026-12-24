@@ -6,10 +6,11 @@ import { Button, CheckBox, IconButton, Input } from '@intavia/ui';
 import type { JSX } from 'react';
 import { useState } from 'react';
 
-import type { StoryAnswerList, StoryQuizAnswer } from '@/features/storycreator/contentPane.slice';
+import type { QuizAnswer } from '@/features/common/component-property';
+import type { AnswerList } from '@/features/storycreator/contentPane.slice';
 
 interface StoryQuizAnswerListProps {
-  answerList: StoryAnswerList;
+  answerList: AnswerList;
   setAnswerListForQuiz: (answers: any) => void;
 }
 
@@ -20,7 +21,7 @@ export function StoryQuizAnswerList(props: StoryQuizAnswerListProps): JSX.Elemen
 
   const onChangeCheckbox = (checked: boolean, index: number) => {
     const newAnswers = [...answers];
-    const newAnswer = { ...newAnswers[index] } as StoryQuizAnswer;
+    const newAnswer = { ...newAnswers[index] } as QuizAnswer;
 
     newAnswer.correct = checked;
 
@@ -31,7 +32,7 @@ export function StoryQuizAnswerList(props: StoryQuizAnswerListProps): JSX.Elemen
 
   const onChangeAnswer = (event: any, index: number) => {
     const newAnswers = [...answers];
-    const newAnswer = { ...newAnswers[index] } as StoryQuizAnswer;
+    const newAnswer = { ...newAnswers[index] } as QuizAnswer;
 
     newAnswer.text = event.target.value;
 
@@ -71,7 +72,7 @@ export function StoryQuizAnswerList(props: StoryQuizAnswerListProps): JSX.Elemen
               name={`${index}`}
               checked={answer.correct}
               onCheckedChange={(checked) => {
-                onChangeCheckbox(checked, index);
+                onChangeCheckbox(checked === true, index);
               }}
             />
             <Input

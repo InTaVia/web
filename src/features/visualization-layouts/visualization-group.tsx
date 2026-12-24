@@ -18,7 +18,7 @@ import VisualizationWizard from '@/features/visualization-wizard/visualization-w
 interface VisualisationGroupProps {
   visualizationSlots: Record<SlotId, string | null>;
   contentPaneSlots?: Record<ContentSlotId, string | null>;
-  hightlighted:
+  hightlighted?:
     | Record<Visualization['id'], { entities: Array<Entity['id']>; events: Array<Event['id']> }>
     | never;
   layout?: PanelLayout;
@@ -40,7 +40,7 @@ interface VisualisationGroupProps {
     events: Array<Event['id'] | null>,
     visId: string,
   ) => void;
-  handleSaveComponent: (element: SlideContent | Visualization) => void;
+  handleSaveComponent?: (element: SlideContent | Visualization) => void;
 }
 
 export interface LayoutPaneContent {
@@ -60,7 +60,10 @@ export interface LayoutCol {
 export type LayoutTemplateItem = LayoutCol | LayoutPaneContent | LayoutRow;
 export class LayoutPaneContent {}
 
-export const layoutTemplates: Record<PanelLayout, LayoutTemplateItem> = {
+export const layoutTemplates: Record<
+  PanelLayout | 'title' | 'two-cols-content' | 'two-rows-content',
+  LayoutTemplateItem
+> = {
   'single-vis': { rows: [{ type: 'visualization', id: 'vis-1' }] },
   'single-vis-content': {
     cols: [
@@ -235,7 +238,7 @@ export default function VisualisationGroup(props: VisualisationGroupProps): JSX.
     layout = 'single-vis',
     handleSaveComponent,
   } = props;
-  const selectedLayout = layoutTemplates[layout] as LayoutTemplateItem;
+  const selectedLayout = layoutTemplates[layout];
 
   const generateLayout = (layoutTemplate: LayoutTemplateItem) => {
     for (const [key, value] of Object.entries(layoutTemplate)) {

@@ -69,25 +69,29 @@ export function StoryFlow(props: StoryFlowProps) {
   }
 
   function onCopy(slideID: Slide['id']) {
-    const visReplacements = {};
-    const newVis = {};
-    const contentReplacements = {};
-    const newContents = {};
     const slide = slides[slideID];
+    if (slide == null) return;
 
-    for (const slotId of Object.keys(slide.visualizationSlots)) {
-      if (slide.visualizationSlots[slotId] != null) {
-        visReplacements[slide.visualizationSlots[slotId]] = `visualization-${nanoid(5)}`;
-        newVis[slotId] = visReplacements[slide.visualizationSlots[slotId]];
+    const visReplacements: Record<string, string> = {};
+    const newVis: Record<string, string | null> = {};
+    const contentReplacements: Record<string, string> = {};
+    const newContents: Record<string, string | null> = {};
+
+    for (const [slotId, visId] of Object.entries(slide.visualizationSlots)) {
+      if (visId != null) {
+        const newVisId = `visualization-${nanoid(5)}`;
+        visReplacements[visId] = newVisId;
+        newVis[slotId] = newVisId;
       } else {
         newVis[slotId] = null;
       }
     }
 
-    for (const slotId of Object.keys(slide?.contentPaneSlots)) {
-      if (slide?.contentPaneSlots[slotId] != null) {
-        contentReplacements[slide.contentPaneSlots[slotId]] = `contentPane-${nanoid(5)}`;
-        newContents[slotId] = contentReplacements[slide.contentPaneSlots[slotId]];
+    for (const [slotId, contentPaneId] of Object.entries(slide.contentPaneSlots)) {
+      if (contentPaneId != null) {
+        const newContentPaneId = `contentPane-${nanoid(5)}`;
+        contentReplacements[contentPaneId] = newContentPaneId;
+        newContents[slotId] = newContentPaneId;
       } else {
         newContents[slotId] = null;
       }
@@ -102,12 +106,12 @@ export function StoryFlow(props: StoryFlowProps) {
       }),
     );
 
-    for (const oldId of Object.keys(visReplacements)) {
-      dispatch(copyVisualization({ visID: oldId, newVisID: visReplacements[oldId] }));
+    for (const [oldId, newId] of Object.entries(visReplacements)) {
+      dispatch(copyVisualization({ visID: oldId, newVisID: newId }));
     }
 
-    for (const oldId of Object.keys(contentReplacements)) {
-      dispatch(copyContentPane({ id: oldId, newId: contentReplacements[oldId] }));
+    for (const [oldId, newId] of Object.entries(contentReplacements)) {
+      dispatch(copyContentPane({ id: oldId, newId }));
     }
   }
 

@@ -48,8 +48,8 @@ export function TimelineEntityLabel(props: TimelineEntityLabelProps): JSX.Elemen
         paddingTop: vertical ? '5px' : 0,
         lineHeight: `${lineHeight}px`,
         fontSize: `${lineHeight}px`,
-        writingMode: vertical ? 'vertical-rl' : '',
-        textOrientation: vertical ? 'mixed' : '',
+        writingMode: vertical ? 'vertical-rl' : undefined,
+        textOrientation: vertical ? 'mixed' : undefined,
         marginTop: `${marginTop}px`,
         marginLeft: `${marginLeft}px`,
       }}

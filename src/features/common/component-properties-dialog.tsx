@@ -40,14 +40,23 @@ interface ComponentPropertiesDialogProps {
   onSave: (element: SlideContent | Visualization) => void;
 }
 
+/** Slide contents don't have a name, entities, events, or visibilities. */
+type EditableElement = Partial<
+  Pick<Visualization, 'entityIds' | 'eventIds' | 'name' | 'properties' | 'visibilities'>
+>;
+
 export function ComponentPropertiesDialog(props: ComponentPropertiesDialogProps): JSX.Element {
   const { element, onClose, onSave } = props;
 
   const [tmpProperties, setTmpProperties] = useState({ ...element.properties });
-  const [tmpElement, setTmpElement] = useState({
+  const [tmpElement, setTmpElement] = useState<EditableElement>({
     ...element,
-    visibilities: element.visibilities !== undefined ? element.visibilities : {},
+    visibilities:
+      'visibilities' in element && element.visibilities !== undefined ? element.visibilities : {},
   });
+
+  const entityIds = tmpElement.entityIds ?? [];
+  const eventIds = tmpElement.eventIds ?? [];
 
   const setAnswerListForQuiz = (answers: Array<QuizAnswer>) => {
     const newVal = { ...tmpProperties.answerlist, answers: answers } as AnswerList;
@@ -197,13 +206,13 @@ export function ComponentPropertiesDialog(props: ComponentPropertiesDialogProps)
               case 'entitiesAndEvents':
                 return (
                   <Fragment>
-                    {tmpElement.entityIds.length > 0 && [
+                    {entityIds.length > 0 && [
                       <div key={`${property.label}ListLabel`}>{property.label}</div>,
                       <div
                         key={`${property.label}List`}
                         className="grid auto-rows-min grid-cols-[10px,auto,auto] gap-2"
                       >
-                        {tmpElement.entityIds.map((e) => {
+                        {entityIds.map((e) => {
                           const entity = entitiesByID[e];
                           if (entity == null) {
                             return null;
@@ -321,7 +330,7 @@ export function ComponentPropertiesDialog(props: ComponentPropertiesDialogProps)
                               <IconButton
                                 label="Remove"
                                 onClick={() => {
-                                  const newEntityIds = tmpElement.entityIds.filter((id) => {
+                                  const newEntityIds = entityIds.filter((id) => {
                                     return id !== e;
                                   });
                                   const newVis = { ...newVisibilities };
@@ -343,11 +352,11 @@ export function ComponentPropertiesDialog(props: ComponentPropertiesDialogProps)
                         })}
                       </div>,
                     ]}
-                    {element.eventIds.length > 0 && (
+                    {eventIds.length > 0 && (
                       <>
                         <div>Events</div>
                         <div>
-                          {element.eventIds.map((e) => {
+                          {eventIds.map((e) => {
                             return <div key={e}>{e}</div>;
                           })}
                         </div>

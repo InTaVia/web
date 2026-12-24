@@ -5,6 +5,7 @@ import {
   DocumentTextIcon,
   PhotographIcon,
 } from '@heroicons/react/outline';
+import type { EntityKind } from '@intavia/api-client';
 import type { ImportData as ImportedData } from '@intavia/data-import';
 import {
   Button,
@@ -85,14 +86,16 @@ export function DataImport(): JSX.Element {
     //TODO UPDATE SOME STATE THAT RENDERS Feedback
   }
 
-  const entityKinds = ['person', 'cultural-heritage-object', 'group', 'place'];
+  const entityKinds: Array<EntityKind> = ['person', 'cultural-heritage-object', 'group', 'place'];
 
-  function getEntityCount(entityKind: string): number {
+  function getEntityCount(entityKind: EntityKind): number {
     if (data == null || data.entities == null) return 0;
     return data.entities.filter((entity) => {
       return entity.kind === entityKind;
     }).length;
   }
+
+  const unmappedEntriesCount = data?.unmappedEntries?.length ?? 0;
 
   return (
     <>
@@ -114,10 +117,10 @@ export function DataImport(): JSX.Element {
       <LoadData data={data} onLoadData={setData} />
       {data != null ? (
         <div className="flex flex-col gap-y-2">
-          {data.entities?.length +
-            data.events?.length +
-            data.media?.length +
-            data.biographies?.length >
+          {(data.entities?.length ?? 0) +
+            (data.events?.length ?? 0) +
+            (data.media?.length ?? 0) +
+            (data.biographies?.length ?? 0) >
             0 && (
             <>
               {entityKinds.map((entityKind) => {
@@ -126,13 +129,7 @@ export function DataImport(): JSX.Element {
                     <IntaviaIcon icon={entityKind} fill="none" strokeWidth="1.5" />
                     <span>{getEntityCount(entityKind)}</span>
                     <span className="text-sm font-medium text-neutral-900">
-                      {t([
-                        'common',
-                        'entity',
-                        'kinds',
-                        `${entityKind}`,
-                        plural(getEntityCount(entityKind)),
-                      ])}
+                      {t(`common.entity.kinds.${entityKind}.${plural(getEntityCount(entityKind))}`)}
                     </span>
                   </div>
                 );
@@ -154,10 +151,10 @@ export function DataImport(): JSX.Element {
               </div>
             </>
           )}
-          {data.unmappedEntries?.length > 0 && (
+          {unmappedEntriesCount > 0 && (
             <Collapsible defaultOpen={errorsOpen} open={errorsOpen} onOpenChange={setErrorsOpen}>
               <div className="flex h-9 items-center justify-between bg-red-100 px-2">
-                <span className="text-sm">{data.unmappedEntries?.length} Errors</span>
+                <span className="text-sm">{unmappedEntriesCount} Errors</span>
                 <CollapsibleTrigger asChild>
                   <IconButton className="h-6 w-6" variant="outline" label="settings">
                     {errorsOpen ? (
@@ -211,7 +208,7 @@ export function DataImport(): JSX.Element {
       ) : null}
       <Button
         className={'w-fit'}
-        disabled={data == null || data.unmappedEntries?.length > 0}
+        disabled={data == null || unmappedEntriesCount > 0}
         onClick={onSubmit}
       >
         <ArrowUpIcon className="h-5 w-5" />

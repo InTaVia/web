@@ -47,7 +47,7 @@ export function ProjectImport(): JSX.Element {
 
     for (const [key, value] of Object.entries(projectObj)) {
       if (key in replaceWith) {
-        dispatch(replaceWith[key](value));
+        dispatch(replaceWith[key as keyof typeof replaceWith](value));
       }
     }
   };

@@ -37,13 +37,12 @@ export function VisualizationSelect(props: VisualizationSelectProps): JSX.Elemen
   const visTypes = isStoryCreator ? visualizationTypesStoryCreator : visualizationTypes;
   const _visualizations = useAppSelector(selectAllVisualizations);
   const visualizationTypeGroups = useMemo(() => {
-    const groups = Object.values(_visualizations).reduce((acc, visualization) => {
+    const groups = Object.values(_visualizations).reduce<
+      Partial<Record<Visualization['type'], Array<Visualization['id']>>>
+    >((acc, visualization) => {
       const { id, type } = visualization;
       if (visTypes.includes(type)) {
-        if (!acc[type]) {
-          acc[type] = [];
-        }
-        acc[type].push(id);
+        (acc[type] ??= []).push(id);
       }
       return acc;
     }, {});
@@ -93,9 +92,12 @@ export function VisualizationSelect(props: VisualizationSelectProps): JSX.Elemen
     // }
   }, [_visualizations, onValueChange, selectedVisualizationId, visTypes]);
 
+  const selectedVisualization =
+    selectedVisualizationId != null ? _visualizations[selectedVisualizationId] : null;
+
   return (
     <Select
-      value={selectedVisualizationId}
+      value={selectedVisualizationId ?? ''}
       onValueChange={(visId: Visualization['id']) => {
         onValueChange(visId);
         setSelectedVisualizationId(visId);
@@ -103,17 +105,15 @@ export function VisualizationSelect(props: VisualizationSelectProps): JSX.Elemen
     >
       <SelectTrigger>
         <SelectValue>
-          {selectedVisualizationId != null &&
-          Object.keys(_visualizations).includes(selectedVisualizationId) ? (
+          {selectedVisualization != null ? (
             <span className="block truncate">{`${t([
               'common',
               'visualizations',
-              `${_visualizations[selectedVisualizationId].type}`,
+              selectedVisualization.type,
               'label',
               plural(1),
             ])}: ${
-              _visualizations[selectedVisualizationId].properties.name.value ||
-              _visualizations[selectedVisualizationId].id
+              selectedVisualization.properties?.name?.value || selectedVisualization.id
             }`}</span>
           ) : (
             // TODO Move into dictionary
@@ -128,7 +128,7 @@ export function VisualizationSelect(props: VisualizationSelectProps): JSX.Elemen
             return visType in visualizationTypeGroups;
           })
           .map((visTypeKey) => {
-            const visIds: Array<Visualization['id']> = visualizationTypeGroups[visTypeKey];
+            const visIds = visualizationTypeGroups[visTypeKey] ?? [];
             return (
               <SelectGroup key={`vis-select-label-${visTypeKey}`}>
                 <SelectLabel className="bg-neutral-200 pl-1">
@@ -150,7 +150,7 @@ export function VisualizationSelect(props: VisualizationSelectProps): JSX.Elemen
                 {visIds.map((visId) => {
                   return (
                     <SelectItem key={`vis-select-item-${visId}`} value={visId}>
-                      <span>{`${_visualizations[visId].properties.name.value || visId}`}</span>
+                      <span>{`${_visualizations[visId]?.properties?.name?.value || visId}`}</span>
                       {_visualizations[visId]?.entityIds.length === 0 &&
                         _visualizations[visId]?.eventIds.length === 0 && (
                           <span> ({t(['common', 'visualizations', 'empty'])})</span>
