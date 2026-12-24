@@ -18,8 +18,8 @@ import storage from 'redux-persist/lib/storage';
 
 import { service as intaviaApiService } from '@/api/intavia.service';
 import errorMiddleware from '@/app/store/error.middleware';
-import { slice as intaviaDataSlice } from '@/app/store/intavia.slice';
 import { slice as intaviaCollectionsSlice } from '@/app/store/intavia-collections.slice';
+import { slice as intaviaDataSlice } from '@/app/store/intavia.slice';
 import { visualizationSlice } from '@/features/common/visualization.slice';
 import { networkSlice } from '@/features/ego-network/network.slice';
 import { contentPaneSlice } from '@/features/storycreator/contentPane.slice';

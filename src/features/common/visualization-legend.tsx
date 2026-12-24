@@ -139,7 +139,7 @@ export function VisualizationLegend(props: VisualizationLegendProps): JSX.Elemen
                 >
                   <IntaviaIcon
                     icon={entityKindProperties.icon}
-                    className={cn('w-4 h-4')}
+                    className={cn('h-4 w-4')}
                     fill={index < 10 ? schemePaired[index] : 'gray'}
                     stroke={index < 10 ? schemePaired[index] : 'gray'}
                   />
@@ -244,7 +244,7 @@ export function VisualizationLegend(props: VisualizationLegendProps): JSX.Elemen
               >
                 <IntaviaIcon
                   icon={entityKindProperties.icon}
-                  className={cn('w-4 h-4', entityKindProperties.iconStyle)}
+                  className={cn('h-4 w-4', entityKindProperties.iconStyle)}
                 />
                 <span>{getEntityKindPropertiesByKind(entityKind).label}</span>
               </div>

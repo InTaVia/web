@@ -15,10 +15,10 @@ export function EntityQualityIndicator(props: EntityQualityIndicatorProps): JSX.
     relationsCount >= 10
       ? 'high'
       : relationsCount >= 3 && relationsCount < 10
-      ? 'medium'
-      : relationsCount >= 1 && relationsCount < 3
-      ? 'low'
-      : 'no';
+        ? 'medium'
+        : relationsCount >= 1 && relationsCount < 3
+          ? 'low'
+          : 'no';
 
   const relationsScale = {
     no: {
@@ -56,19 +56,19 @@ export function EntityQualityIndicator(props: EntityQualityIndicatorProps): JSX.
         <span>{relationsScale[relationLevel].text}</span>
       </div>
       {linkedIdsCount > 0 && (
-        <div className="flex flex-row gap-x-1 align-middle ">
+        <div className="flex flex-row gap-x-1 align-middle">
           <CheckIcon className="h-4 w-4 shrink-0 group-hover:text-[#1a9641]" />
           <span className="whitespace-nowrap">linked ids</span>
         </div>
       )}
       {hasMedia && (
-        <div className="flex flex-row gap-x-1 align-middle ">
+        <div className="flex flex-row gap-x-1 align-middle">
           <CheckIcon className="h-4 w-4 shrink-0 group-hover:text-[#1a9641]" />
           <span>media</span>
         </div>
       )}
       {hasBiography && (
-        <div className="flex flex-row gap-x-1 align-middle ">
+        <div className="flex flex-row gap-x-1 align-middle">
           <CheckIcon className="h-4 w-4 shrink-0 group-hover:text-[#1a9641]" />
           <span>biography</span>
         </div>

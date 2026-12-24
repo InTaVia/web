@@ -8,19 +8,19 @@ import type { ViewState, ViewStateChangeEvent } from 'react-map-gl/maplibre';
 import { useAppDispatch } from '@/app/store';
 import type { ComponentProperty } from '@/features/common/component-property';
 import { useDataFromVisualization } from '@/features/common/data/use-data-from-visualization';
+import { VisualizationLegend } from '@/features/common/visualization-legend';
 import { getColorsById } from '@/features/common/visualization.config';
 import {
   type Visualization,
   defaultMapState,
   setMapViewState,
 } from '@/features/common/visualization.slice';
-import { VisualizationLegend } from '@/features/common/visualization-legend';
 import { GeoMap } from '@/features/geo-map/geo-map';
-import { base } from '@/features/geo-map/geo-map.config';
 import { GeoMapClusterMarkerLayer } from '@/features/geo-map/geo-map-cluster-marker-layer';
 import { GeoMapDotMarkerLayer } from '@/features/geo-map/geo-map-dot-marker-layer';
 import { GeoMapLineLayer } from '@/features/geo-map/geo-map-line-layer';
 import { GeoMapSpaceTimeCubeLayer } from '@/features/geo-map/geo-map-space-time-cube-layer';
+import { base } from '@/features/geo-map/geo-map.config';
 import { useLineStringFeatureCollection } from '@/features/geo-map/lib/use-line-string-feature-collection';
 import { useMarkerCluster } from '@/features/geo-map/lib/use-marker-cluster';
 import { usePointFeatureCollection } from '@/features/geo-map/lib/use-point-feature-collection';

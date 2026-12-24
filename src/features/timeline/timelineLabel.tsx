@@ -1,5 +1,4 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
-
 import type { JSX } from 'react';
 
 import type { TimelineType } from '@/features/timeline/timeline';

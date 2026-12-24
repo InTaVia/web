@@ -1,5 +1,6 @@
-import type { GetServerSideProps, GetStaticProps, PreviewData } from 'next';
 import type { ParsedUrlQuery } from 'querystring';
+
+import type { GetServerSideProps, GetStaticProps, PreviewData } from 'next';
 
 import type { Dictionaries } from '@/app/i18n/dictionaries';
 import { loadDictionaries } from '@/app/i18n/load-dictionaries';

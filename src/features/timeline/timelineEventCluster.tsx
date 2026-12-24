@@ -1,5 +1,4 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
-
 import type { Entity, Event } from '@intavia/api-client';
 import type { JSX, LegacyRef, MouseEvent } from 'react';
 import { forwardRef, useRef, useState } from 'react';
@@ -82,8 +81,8 @@ const TimelineEventCluster = forwardRef((props: TimelineEventClusterProps, ref):
     i_color != null
       ? i_color
       : colorBy === 'time' && timeColorScale != null
-      ? timeColorScale(eventMidDate)
-      : null;
+        ? timeColorScale(eventMidDate)
+        : null;
 
   const bbox: ClusterBoundingBox = { x: 0, y: 0, width: 0, height: 0 };
   if (vertical) {

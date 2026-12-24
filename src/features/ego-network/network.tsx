@@ -46,7 +46,7 @@ export function Network(props: NetworkProps): JSX.Element {
   const isPartOfStory = usePathname().includes('storycreator');
 
   const showAllLabels: boolean = visProperties
-    ? visProperties['showAllLabels']?.value ?? false
+    ? (visProperties['showAllLabels']?.value ?? false)
     : false;
 
   const [isSimulationRunning, setSimulationRunning] = useState(true);

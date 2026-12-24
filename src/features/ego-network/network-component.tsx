@@ -5,8 +5,8 @@ import type { JSX } from 'react';
 import { useEffect } from 'react';
 
 import { useAppDispatch } from '@/app/store';
-import { type Visualization } from '@/features/common/visualization.slice';
 import { VisualizationLegend } from '@/features/common/visualization-legend';
+import { type Visualization } from '@/features/common/visualization.slice';
 import { Network } from '@/features/ego-network/network';
 import { addNetwork } from '@/features/ego-network/network.slice';
 import { useNodesAndLinks } from '@/features/ego-network/use-nodes-and-links';

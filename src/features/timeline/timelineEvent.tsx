@@ -1,5 +1,4 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
-
 import type { Entity, EntityRelationRole, Event } from '@intavia/api-client';
 import type { JSX, MouseEvent } from 'react';
 import { forwardRef, useMemo, useState } from 'react';

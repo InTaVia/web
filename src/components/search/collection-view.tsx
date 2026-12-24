@@ -8,11 +8,11 @@ import { useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 import { useAppDispatch, useAppSelector } from '@/app/store';
-import { selectEntities, selectLocalEntities } from '@/app/store/intavia.slice';
 import {
   removeEntitiesFromCollection,
   selectCollections,
 } from '@/app/store/intavia-collections.slice';
+import { selectEntities, selectLocalEntities } from '@/app/store/intavia.slice';
 import { NothingFoundMessage } from '@/components/nothing-found-message';
 import { useCollection } from '@/components/search/collection.context';
 import { CreateCollectionDialog } from '@/components/search/create-collection-dialog';
@@ -72,7 +72,7 @@ export function CollectionView(): JSX.Element {
           })}
         </ul>
       </div>
-      <footer className="border-t border-neutral-200 py-4 px-8">
+      <footer className="border-t border-neutral-200 px-8 py-4">
         {collection?.entities.length} Entities
       </footer>
     </div>

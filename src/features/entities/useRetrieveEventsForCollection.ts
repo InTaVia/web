@@ -3,8 +3,8 @@ import { useMemo } from 'react';
 
 import { useRetrieveEventsByIdsQuery } from '@/api/intavia.service';
 import { useAppSelector } from '@/app/store';
-import { selectEntities, selectEvents } from '@/app/store/intavia.slice';
 import { selectCollections } from '@/app/store/intavia-collections.slice';
+import { selectEntities, selectEvents } from '@/app/store/intavia.slice';
 
 export function useRetrieveEventsForCollection(collectionId: string) {
   const selectedCollectionId = collectionId;

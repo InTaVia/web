@@ -15,14 +15,14 @@ import { useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 import { useAppDispatch, useAppSelector } from '@/app/store';
-import { addLocalEntity } from '@/app/store/intavia.slice';
 import {
   addEntitiesToCollection,
   removeCollection,
   selectCollections,
 } from '@/app/store/intavia-collections.slice';
-import { useCollection } from '@/components/search/collection.context';
+import { addLocalEntity } from '@/app/store/intavia.slice';
 import { CollectionSelect } from '@/components/search/collection-select';
+import { useCollection } from '@/components/search/collection.context';
 import { CreateCollectionDialog } from '@/components/search/create-collection-dialog';
 import { DeleteCollectionAlertDialog } from '@/components/search/delete-collection-alert';
 import { CreateEntityDialog } from '@/features/entities/entity-edit-form-fields';

@@ -152,7 +152,7 @@ export function StoryFlow(props: StoryFlowProps) {
                 onClick(slide.id);
               }}
               className={`cursor-pointer overflow-hidden rounded-md border ${
-                slide.selected ?? true
+                (slide.selected ?? true)
                   ? 'border-[3px] border-intavia-blue-900'
                   : 'border-intavia-neutral-400'
               }`}

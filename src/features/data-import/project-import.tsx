@@ -5,8 +5,8 @@ import { Fragment, useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 import { useAppDispatch } from '@/app/store';
-import { replaceWith as intaviaDataReplaceWith } from '@/app/store/intavia.slice';
 import { replaceWith as collectionsReplaceWith } from '@/app/store/intavia-collections.slice';
+import { replaceWith as intaviaDataReplaceWith } from '@/app/store/intavia.slice';
 import { replaceWith as visualizationReplaceWith } from '@/features/common/visualization.slice';
 import { isIntaviaProjectFile } from '@/features/data-import/intavia-formats.config';
 import { replaceWith as networkReplaceWith } from '@/features/ego-network/network.slice';

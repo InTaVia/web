@@ -35,7 +35,7 @@ export function PaneToggle(props: PaneToggleProps): JSX.Element {
           );
         }}
       >
-        <ChevronFirstIcon className={`${!isOpen ? 'rotate-180' : ''} h-5 w-5 `} />
+        <ChevronFirstIcon className={`${!isOpen ? 'rotate-180' : ''} h-5 w-5`} />
       </Button>
     );
   } else {

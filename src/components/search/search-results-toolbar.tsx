@@ -37,7 +37,7 @@ export function SearchResultsToolbar(): JSX.Element {
                 dispatch(setSearchResultTab('result-list'));
               }}
               value="result-list"
-              className="flex gap-2 py-2 px-4"
+              className="flex gap-2 px-4 py-2"
             >
               <ListIcon className="h-4 w-4 shrink-0" />
               Result list
@@ -47,7 +47,7 @@ export function SearchResultsToolbar(): JSX.Element {
                 dispatch(setSearchResultTab('result-overview'));
               }}
               value="result-overview"
-              className="flex gap-2 py-2 px-4"
+              className="flex gap-2 px-4 py-2"
             >
               <PieChartIcon className="h-4 w-4 shrink-0" />
               Result overview

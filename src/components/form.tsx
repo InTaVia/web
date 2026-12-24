@@ -10,7 +10,8 @@ const decorators = [focusOnFirstError()];
 const mutators = { ...arrayMutators };
 
 export interface FormProps<T>
-  extends Pick<
+  extends
+    Pick<
       ComponentPropsWithoutRef<'form'>,
       'action' | 'className' | 'id' | 'method' | 'name' | 'role'
     >,

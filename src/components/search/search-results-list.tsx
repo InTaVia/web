@@ -22,7 +22,7 @@ export function SearchResultsList(): JSX.Element {
       <ul
         role="list"
         className={cn('divide-y-200 divide-y transition-all', {
-          'opacity-50 neutralscale': searchResults.isFetching,
+          'neutralscale opacity-50': searchResults.isFetching,
         })}
       >
         {entities.map((entity) => {
