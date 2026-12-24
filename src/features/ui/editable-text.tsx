@@ -1,7 +1,9 @@
 import type { FocusEvent } from 'react';
 import { useCallback, useState } from 'react';
 import ContentEditable from 'react-contenteditable';
-import sanitizeHtml from 'sanitize-html';
+import sanitize from 'sanitize-html';
+
+import { sanitizeHtml } from '@/lib/sanitize-html';
 
 interface EditableTextProps {
   content: string;
@@ -21,7 +23,7 @@ export function EditableText(props: EditableTextProps) {
         allowedAttributes: { a: ['href'] },
       };
 
-      setContent(sanitizeHtml(evt.currentTarget.innerHTML, sanitizeConf));
+      setContent(sanitize(evt.currentTarget.innerHTML, sanitizeConf));
     },
     [setContent],
   );
@@ -39,7 +41,7 @@ export function EditableText(props: EditableTextProps) {
       placeholder={dataPlaceholder}
       onBlur={onContentChange}
       /* className={`${grayed === true ? 'text-slate-300' : ''}`} */
-      html={content}
+      html={sanitizeHtml(content)}
     />
   );
 }

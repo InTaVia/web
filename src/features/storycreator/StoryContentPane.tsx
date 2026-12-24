@@ -29,6 +29,7 @@ import { StoryContentText } from '@/features/storycreator/StoryContentText';
 import { selectStoryByID } from '@/features/storycreator/storycreator.slice';
 import { StoryVideoAudio } from '@/features/storycreator/StoryVideoAudio';
 import { EditableText } from '@/features/ui/editable-text';
+import { sanitizeHtml } from '@/lib/sanitize-html';
 
 const margin: [number, number] = [0, 0];
 
@@ -103,7 +104,7 @@ export function StoryContentPane(props: StoryContentPaneProps) {
                 </div>
               )} */}
               {Boolean(element!.properties!.text!.value) && (
-                <div>{parse(element!.properties!.text!.value)}</div>
+                <div>{parse(sanitizeHtml(element!.properties!.text!.value))}</div>
               )}
             </div>
           </div>
@@ -131,9 +132,11 @@ export function StoryContentPane(props: StoryContentPaneProps) {
                       <div
                         key={`answer${index}`}
                         className={`p-1 ${
-                          answer.correct === true ? 'bg-intavia-green-200' : 'bg-intavia-red-200'
+                          answer.correct ? 'bg-intavia-green-200' : 'bg-intavia-red-200'
                         }`}
-                      >{`${answer.text}`}</div>
+                      >
+                        {answer.text}
+                      </div>
                     );
                   },
                 )}

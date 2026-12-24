@@ -5,6 +5,7 @@ import type { JSX } from 'react';
 import { useId } from 'react';
 
 import { useBiographies } from '@/features/biography/use-biographies';
+import { sanitizeHtml } from '@/lib/sanitize-html';
 
 interface BiographyViewerProps {
   biographyIds: Array<Biography['id']>;
@@ -33,7 +34,7 @@ export function BiographyViewer(props: BiographyViewerProps): JSX.Element {
                 </p>
                 {Boolean(biography.text) && (
                   //<div>{parse(element!.properties!.text!.value)}</div>
-                  <p className={'whitespace-pre-line'}>{parse(biography.text)}</p>
+                  <p className={'whitespace-pre-line'}>{parse(sanitizeHtml(biography.text))}</p>
                 )}
                 <p className={'text-xs font-light'}>
                   {biography.citation != null && `Citation: ${biography.citation}`}
