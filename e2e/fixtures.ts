@@ -23,6 +23,9 @@ export const searchResults = dataset.entities
   })
   .slice(0, 10);
 
+/** Map tiles are replaced with a color which is not used anywhere else. */
+const mapColor = '#ff00ff';
+
 const corsHeaders = {
   'access-control-allow-origin': '*',
   'access-control-allow-headers': '*',
@@ -47,7 +50,13 @@ async function stubNetwork(page: Page, baseURL: string) {
 
       if (url.pathname.endsWith('/style.json')) {
         return route.fulfill({
-          json: { version: 8, sources: {}, layers: [] },
+          json: {
+            version: 8,
+            sources: {},
+            layers: [
+              { id: 'background', type: 'background', paint: { 'background-color': mapColor } },
+            ],
+          },
           headers: corsHeaders,
         });
       }
@@ -116,4 +125,24 @@ export async function importDataset(page: Page) {
     });
   await page.getByRole('button', { name: 'Import Data' }).click();
   await expect(page.getByText('Data was imported successfully.').first()).toBeVisible();
+}
+
+/** Share of the map canvas on which the (stubbed) map is visible, between 0 and 1. */
+export async function getVisibleMapShare(page: Page) {
+  const screenshot = await page.locator('.maplibregl-canvas').screenshot();
+
+  return page.evaluate(async (data) => {
+    const response = await fetch(`data:image/png;base64,${data}`);
+    const image = await createImageBitmap(await response.blob());
+    const canvas = new OffscreenCanvas(image.width, image.height);
+    const context = canvas.getContext('2d')!;
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(0, 0, image.width, image.height).data;
+
+    let count = 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i]! > 200 && pixels[i + 1]! < 60 && pixels[i + 2]! > 200) count += 1;
+    }
+    return count / (image.width * image.height);
+  }, screenshot.toString('base64'));
 }

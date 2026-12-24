@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { expect, importDataset, test } from './fixtures';
+import { expect, getVisibleMapShare, importDataset, test } from './fixtures';
 
 async function createVisualization(page: Page, name: RegExp) {
   await importDataset(page);
@@ -35,6 +35,28 @@ test('renders map and space-time cube', async ({ page }) => {
   await dialog.getByRole('switch').first().click();
   await dialog.getByRole('button', { name: 'Save' }).click();
 
-  await expect(page.getByText('clip map')).toBeVisible();
-  await expect(page.locator('.maplibregl-canvas')).toBeVisible();
+  /** Webgl content is not in the dom, so check how much of the map is covered by the clip planes. */
+  const clip = page.getByRole('checkbox', { name: 'clip map' });
+  const canvas = page.locator('.maplibregl-canvas');
+  const visibleMapShare = expect.poll(
+    async () => {
+      /** FIXME: changes to the clip planes are sometimes only drawn after the map has been moved. */
+      const box = (await canvas.boundingBox())!;
+      const [x, y] = [box.x + box.width / 2, box.y + box.height - 150];
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 10, y, { steps: 4 });
+      await page.mouse.up();
+      await page.waitForTimeout(500);
+      return getVisibleMapShare(page);
+    },
+    { timeout: 15_000 },
+  );
+
+  await expect(clip).toBeChecked();
+  await visibleMapShare.toBeLessThan(0.1);
+  await clip.click();
+  await visibleMapShare.toBeGreaterThan(0.5);
+  await clip.click();
+  await visibleMapShare.toBeLessThan(0.1);
 });
