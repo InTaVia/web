@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "proseWrap": "always",
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "sortImports": true,
+  "sortTailwindcss": {
+    "config": "./tailwind.config.cjs",
+    "functions": ["cn"]
+  },
+  "ignorePatterns": ["package-lock.json", "public"]
+}

@@ -6,9 +6,9 @@ import type {
   VocabularyEntry,
 } from '@intavia/api-client';
 import { nanoid } from '@reduxjs/toolkit';
-import data from 'public/ErnestAdamicDataset.json';
 
 import type { Collection } from '@/app/store/intavia-collections.slice';
+import data from '~/public/ErnestAdamicDataset.json';
 
 interface Dataset {
   entities: Array<Entity>;
@@ -62,7 +62,7 @@ export function importErnestAdamicData() {
         vocabulariesById[id] = {};
       }
       // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-      vocabulariesById[id]![entry.id] = entry;
+      vocabulariesById[id][entry.id] = entry;
     });
   }
 
@@ -80,7 +80,7 @@ export function importAdamicCollections() {
   const collectionsById: Record<string, Collection> = {};
   for (const collectionCandidate in adamicData.collections) {
     if (adamicData.collections[collectionCandidate] != null) {
-      const collection = createCollection(adamicData.collections[collectionCandidate]!);
+      const collection = createCollection(adamicData.collections[collectionCandidate]);
       collectionsById[collection.id] = collection;
     }
   }

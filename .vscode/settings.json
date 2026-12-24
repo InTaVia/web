@@ -3,11 +3,9 @@
   "editor.codeActionsOnSave": {
     "source.fixAll": "explicit"
   },
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
   "editor.rulers": [100],
-  "eslint.enable": true,
-  "eslint.validate": ["javascript", "typescript", "typescriptreact"],
   "files.exclude": {
     "**/coverage": true,
     "**/node_modules": true,
@@ -28,7 +26,6 @@
   },
   "stylelint.enable": true,
   "typescript.preferences.importModuleSpecifier": "non-relative",
-  "typescript.tsdk": "node_modules/typescript/lib",
   "[markdown]": {
     "editor.wordWrap": "on"
   }

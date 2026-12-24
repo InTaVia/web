@@ -4,6 +4,7 @@ const preset = require('@intavia/ui/dist/tailwind-preset.config.cjs');
 module.exports = {
   content: ['./src/**/*.@(css|ts|tsx)', './node_modules/@intavia/ui/dist/**/*.js'],
   /** Disable dark mode. */
+  // @ts-expect-error Not included in the types, but `false` would fall back to the default `media`.
   darkMode: '',
   preset: [preset],
   theme: {
