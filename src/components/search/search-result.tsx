@@ -87,7 +87,7 @@ export function SearchResult<T extends Entity>(props: SearchResultProps<T>): JSX
         <IconButton
           className="h-7 w-7 p-1"
           variant="outline"
-          label="t(['common', 'search', 'edit-item'])"
+          label={t(['common', 'search', 'edit-item'])}
           onClick={onEditItem}
           title={t(['common', 'search', 'edit-item'])}
         >
@@ -96,7 +96,7 @@ export function SearchResult<T extends Entity>(props: SearchResultProps<T>): JSX
         <IconButton
           className="h-7 w-7 p-1 aria-disabled:cursor-default aria-disabled:text-neutral-200 aria-disabled:focus:ring-0"
           variant="outline"
-          label="t(['common', 'search', 'add-to-collection'])"
+          label={t(['common', 'search', 'add-to-collection'])}
           aria-disabled={isAddToCollectionDisabled()}
           onClick={onAddToCollection}
           title={t(['common', 'search', 'add-to-collection'])}

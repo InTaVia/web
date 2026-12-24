@@ -78,3 +78,39 @@ test('filters search results by entity kind', async ({ page }) => {
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page).not.toHaveURL(/kind=person/);
 });
+
+/** Searching without filters is very slow on the backend. */
+test('only sends search requests for the current filters', async ({ page }) => {
+  const queries: Array<string | null> = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.endsWith('/entities/search')) queries.push(url.searchParams.get('q'));
+  });
+
+  await page.goto(searchUrl);
+  await expect(page.getByRole('article')).toHaveCount(searchResults.length);
+  expect(queries).toEqual(['adamic']);
+
+  await page.goto('/search');
+  await expect(page.getByRole('article')).toHaveCount(searchResults.length);
+  expect(queries).toEqual(['adamic', null]);
+});
+
+test('labels buttons of search results, collections, and entities', async ({ page }) => {
+  await page.goto(searchUrl);
+  const results = page.getByRole('article');
+  await expect(results).toHaveCount(searchResults.length);
+  await expect(page.getByRole('button', { name: "t(['" })).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Create collection' }).last().click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('textbox').fill('My collection');
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(dialog).toBeHidden();
+  await results.first().getByRole('button', { name: 'Add to collection' }).click();
+  await expect(page.getByRole('button', { name: 'Remove from collection' })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: "t(['" })).toHaveCount(0);
+
+  await page.goto(`/entities/${encodeURIComponent(searchResults[0]!.id)}`);
+  await expect(page.getByRole('button', { name: 'Edit item' })).toBeVisible();
+});
