@@ -1,4 +1,5 @@
 import { Button } from '@intavia/ui';
+import type { JSX } from 'react';
 import { useState } from 'react';
 
 import { SlideContentTypes } from '@/features/storycreator/contentPane.slice';

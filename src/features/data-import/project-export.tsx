@@ -1,5 +1,6 @@
 import { ArrowDownIcon } from '@heroicons/react/outline';
 import { Button } from '@intavia/ui';
+import type { JSX } from 'react';
 import { useStore } from 'react-redux';
 
 import { useI18n } from '@/app/i18n/use-i18n';

@@ -6,6 +6,9 @@
 .pnp.js
 
 # testing
+e2e/
+playwright-report/
+test-results/
 /coverage
 
 # next.js
@@ -36,6 +39,7 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+next-env.d.ts
 
 # storybook
 storybook-static/

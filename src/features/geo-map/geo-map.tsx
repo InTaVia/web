@@ -1,5 +1,6 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 
+import type { JSX } from 'react';
 import { forwardRef, useState } from 'react';
 import type { MapProps, MapRef } from 'react-map-gl/maplibre';
 import { Map, NavigationControl, ScaleControl, useMap } from 'react-map-gl/maplibre';

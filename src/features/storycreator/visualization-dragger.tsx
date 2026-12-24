@@ -2,6 +2,7 @@ import '~/node_modules/react-grid-layout/css/styles.css';
 import '~/node_modules/react-resizable/css/styles.css';
 
 import type { Place } from '@intavia/api-client';
+import type { JSX } from 'react';
 
 import type { ContentTypeTransferData } from '@/features/common/data-transfer.types';
 import { type as mediaType } from '@/features/common/data-transfer.types';

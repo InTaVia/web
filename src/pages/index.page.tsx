@@ -8,7 +8,7 @@ import { Button, Input } from '@intavia/ui';
 import { PageMetadata } from '@stefanprobst/next-page-metadata';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { FormEvent } from 'react';
+import type { FormEvent, JSX } from 'react';
 import { Fragment } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
@@ -62,9 +62,7 @@ export default function HomePage(): JSX.Element {
             <div className="flex flex-row items-center gap-8">
               <div className="relative h-28 w-32">
                 <Link href="/">
-                  <a>
-                    <Image src={IntaviaLogo} layout="fill" objectFit="contain" />
-                  </a>
+                  <Image alt="" src={IntaviaLogo} fill className="object-contain" />
                 </Link>
               </div>
               <div>
@@ -88,21 +86,23 @@ export default function HomePage(): JSX.Element {
                   key={card.title}
                   className="dark:border-neutral-700 dark:bg-neutral-800 flex w-96 max-w-sm flex-col flex-nowrap rounded-lg border border-neutral-200 bg-white shadow-md"
                 >
-                  <Link href={card.href.pathname}>
-                    <a className="flex place-content-center items-center gap-2 pt-3 text-intavia-green-900">
-                      <div>{card.icon}</div>
-                      <div className="dark:text-white text-lg font-medium">{card.title}</div>
-                    </a>
+                  <Link
+                    href={card.href.pathname}
+                    className="flex place-content-center items-center gap-2 pt-3 text-intavia-green-900"
+                  >
+                    <div>{card.icon}</div>
+                    <div className="dark:text-white text-lg font-medium">{card.title}</div>
                   </Link>
 
                   <p className="dark:text-neutral-400 h-full px-5 py-2 text-justify font-normal text-neutral-700">
                     {card.text}
                   </p>
-                  <Link href={card.href.pathname} className="">
-                    <a className="flex w-full place-content-end items-center gap-2 rounded-b-lg bg-intavia-green-50 px-5 py-3 font-medium">
-                      {card.button}
-                      <ChevronRightIcon className="h-5 w-5" />
-                    </a>
+                  <Link
+                    href={card.href.pathname}
+                    className="flex w-full place-content-end items-center gap-2 rounded-b-lg bg-intavia-green-50 px-5 py-3 font-medium"
+                  >
+                    {card.button}
+                    <ChevronRightIcon className="h-5 w-5" />
                   </Link>
                 </div>
               );

@@ -1,5 +1,6 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 
+import type { JSX } from 'react';
 import { forwardRef } from 'react';
 
 import { useAppSelector } from '@/app/store';

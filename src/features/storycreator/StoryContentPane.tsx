@@ -3,10 +3,10 @@ import { Button, IconButton } from '@intavia/ui';
 import parse from 'html-react-parser';
 import { Settings2Icon } from 'lucide-react';
 import ReactGridLayout from 'react-grid-layout';
-import ReactResizeDetector from 'react-resize-detector';
 
 import { useParams } from '@/app/route/use-params';
 import { useAppDispatch, useAppSelector } from '@/app/store';
+import { ResizeDetector } from '@/components/resize-detector';
 import type { QuizAnswer } from '@/features/common/component-property';
 import type { Visualization } from '@/features/common/visualization.slice';
 import ContentPaneWizard from '@/features/storycreator/content-pane-wizard';
@@ -304,10 +304,11 @@ export function StoryContentPane(props: StoryContentPaneProps) {
 
   return (
     <div className="grid h-full w-full bg-intavia-blue-200">
-      <ReactResizeDetector handleWidth handleHeight>
-        {({ width, height }) => {
+      <ResizeDetector handleWidth handleHeight>
+        {({ width, height, targetRef }) => {
           return (
             <ReactGridLayout
+              innerRef={targetRef}
               className="layout"
               layout={layout}
               rowHeight={height !== undefined ? height / 8 : 60}
@@ -370,7 +371,7 @@ export function StoryContentPane(props: StoryContentPaneProps) {
             </ReactGridLayout>
           );
         }}
-      </ReactResizeDetector>
+      </ResizeDetector>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import type { Entity, EntityEventRelation, Event, EventEntityRelation } from '@intavia/api-client';
 import { assert } from '@stefanprobst/assert';
-import type { ReactNode } from 'react';
+import type { JSX,ReactNode } from 'react';
 import { createContext, useContext, useMemo, useState } from 'react';
 
 import { useAppSelector } from '@/app/store';

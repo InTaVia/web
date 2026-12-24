@@ -1,5 +1,6 @@
 import type { Entity, Event } from '@intavia/api-client';
 import type { Feature, Position } from 'geojson';
+import type { JSX } from 'react';
 import { useMemo } from 'react';
 import { Marker } from 'react-map-gl/maplibre';
 

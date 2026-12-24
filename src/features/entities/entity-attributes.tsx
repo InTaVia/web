@@ -1,4 +1,5 @@
 import type { Entity, Person } from '@intavia/api-client';
+import type { JSX } from 'react';
 
 import { EntityAlternativeLabels } from '@/features/entities/entity-alternative-labels';
 import { EntityDescription } from '@/features/entities/entity-description';

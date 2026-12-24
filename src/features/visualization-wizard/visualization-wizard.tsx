@@ -1,6 +1,7 @@
 import { AlertDialog, AlertDialogTrigger, Button, IconButton, Separator } from '@intavia/ui';
 import { nanoid } from '@reduxjs/toolkit';
 import { ChevronRightIcon, Trash2Icon } from 'lucide-react';
+import type { JSX } from 'react';
 import { Fragment, useContext, useState } from 'react';
 
 import { PageContext } from '@/app/context/page.context';

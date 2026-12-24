@@ -1,5 +1,5 @@
 import type { Entity, Event } from '@intavia/api-client';
-import type { LegacyRef } from 'react';
+import type { JSX, LegacyRef } from 'react';
 import { forwardRef, Fragment } from 'react';
 
 import { useLocale } from '@/app/route/use-locale';

@@ -3,7 +3,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Entity, Event, EventEntityRelation } from '@intavia/api-client';
 import { type ScaleBand, color } from 'd3';
 import { useRouter } from 'next/router';
-import type { MouseEvent } from 'react';
+import type { JSX, MouseEvent } from 'react';
 import { useContext, useMemo, useRef, useState } from 'react';
 import { StringMappingType } from 'typescript';
 
@@ -73,7 +73,7 @@ export function TimelineEntity(props: TimelineEntityProps): JSX.Element {
   } = props;
 
   // const itemsRef = useRef([]);
-  const ref = useRef();
+  const ref = useRef(undefined);
 
   const thickness = colorBy === 'time' ? diameter : i_thickness;
 

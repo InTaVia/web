@@ -1,4 +1,5 @@
 import type { Entity } from '@intavia/api-client';
+import type { JSX } from 'react';
 
 interface EntityLinkedIdsProps {
   links: Entity['linkedIds'];

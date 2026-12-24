@@ -1,4 +1,5 @@
 import { LoadingIndicator } from '@intavia/ui';
+import type { JSX } from 'react';
 
 import { SearchPageFooter } from '@/components/search/search-page-footer';
 import { SearchResultsList } from '@/components/search/search-results-list';

@@ -1,4 +1,5 @@
 import { LoadingIndicator } from '@intavia/ui';
+import type { JSX } from 'react';
 
 import {
   useSearchBirthStatisticsQuery,

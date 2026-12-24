@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from '@intavia/ui';
 import { keyBy } from '@stefanprobst/key-by';
-import type { ChangeEvent } from 'react';
+import type { ChangeEvent, JSX } from 'react';
 import { useId, useMemo, useState } from 'react';
 import { useField } from 'react-final-form';
 

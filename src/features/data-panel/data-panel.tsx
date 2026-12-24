@@ -1,4 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@intavia/ui';
+import type { JSX } from 'react';
 import { useContext, useMemo } from 'react';
 
 import { PageContext } from '@/app/context/page.context';

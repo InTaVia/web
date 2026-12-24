@@ -1,6 +1,6 @@
 import arrayMutators from 'final-form-arrays';
 import focusOnFirstError from 'final-form-focus';
-import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import type { ComponentPropsWithoutRef, JSX, ReactNode } from 'react';
 import type { FormProps as FinalFormProps } from 'react-final-form';
 import { Form as FinalForm } from 'react-final-form';
 

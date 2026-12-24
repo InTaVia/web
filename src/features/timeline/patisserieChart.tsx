@@ -1,4 +1,5 @@
-import type { Event } from '@intavia/api-client/dist/models';
+import type { Event } from '@intavia/api-client';
+import type { JSX } from 'react';
 import { forwardRef } from 'react';
 
 import { useHoverState } from '@/app/context/hover.context';

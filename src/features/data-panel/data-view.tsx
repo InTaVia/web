@@ -1,5 +1,6 @@
 import type { Entity, EntityKind, Event } from '@intavia/api-client';
 import { ScrollArea } from '@intavia/ui';
+import type { JSX } from 'react';
 import { useMemo } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';

@@ -1,4 +1,5 @@
 import { Allotment } from 'allotment';
+import type { JSX } from 'react';
 
 import { PageContext } from '@/app/context/page.context';
 import { withDictionaries } from '@/app/i18n/with-dictionaries';

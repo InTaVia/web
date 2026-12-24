@@ -3,6 +3,7 @@ import { lineString as turfLineString } from '@turf/helpers';
 import turfLength from '@turf/length';
 import { scaleLinear } from 'd3-scale';
 import type { Feature, FeatureCollection, LineString } from 'geojson';
+import type { JSX } from 'react';
 import { type LayerProps, Layer, Source } from 'react-map-gl/maplibre';
 
 import type { SpaceTime } from '@/features/geo-map/lib/use-line-string-feature-collection';

@@ -1,4 +1,5 @@
 import type { Entity } from '@intavia/api-client';
+import type { JSX } from 'react';
 
 import { EntityDetails } from '@/features/entities/entity-details';
 import { useEntity } from '@/lib/use-entity';

@@ -1,3 +1,5 @@
+import type { JSX } from 'react';
+
 import { useSearchOccupationStatisticsQuery } from '@/api/intavia.service';
 import { useSearchEntitiesFilters } from '@/components/search/use-search-entities-filters';
 import type { PersonOccupationConstraint } from '@/features/visual-querying/constraints.types';

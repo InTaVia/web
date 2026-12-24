@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ElementRef } from 'react';
+import type { ComponentPropsWithoutRef, ElementRef, JSX } from 'react';
 import { forwardRef } from 'react';
 
 export const PersonSvgGroup = forwardRef<ElementRef<'g'>, ComponentPropsWithoutRef<'g'>>(

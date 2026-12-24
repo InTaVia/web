@@ -1,4 +1,5 @@
 import { UserIcon as PersonIcon } from '@heroicons/react/outline';
+import type { JSX } from 'react';
 
 import { constraintKindIds } from '@/features/visual-querying/constraints.types';
 import { InnerRingSegment } from '@/features/visual-querying/InnerRingSegment';

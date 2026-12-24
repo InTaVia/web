@@ -4,6 +4,7 @@ import { Billboard, Edges, Line, Plane, Text, useCursor } from '@react-three/dre
 import { extent } from 'd3';
 import type { FeatureCollection, LineString } from 'geojson';
 import rangeInclusive from 'range-inclusive';
+import type { JSX } from 'react';
 import { Fragment, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useMap } from 'react-map-gl/maplibre';
 import { Canvas } from 'react-three-map/maplibre';
@@ -12,6 +13,12 @@ import { BoxGeometry, CatmullRomCurve3, Euler, Shape, ShapeGeometry, Vector3 } f
 import { getEventKindPropertiesById } from '@/features/common/visualization.config';
 import { convertToMercator } from '@/features/geo-map/lib/convert-to-mercator';
 import { timeScale } from '@/lib/temporal-coloring';
+
+/** Self-hosted, because by default fonts are loaded from a cdn, and the cube is not rendered when that fails. */
+const labelFont = new URL(
+  '@fontsource/source-sans-pro/files/source-sans-pro-latin-400-normal.woff',
+  import.meta.url,
+).toString();
 
 export interface GeoMapSpaceTimeCubeLayerProps<T extends EmptyObject = EmptyObject> {
   id: string;
@@ -383,12 +390,15 @@ export function GeoMapSpaceTimeCubeLayer<T extends EmptyObject = EmptyObject>(
             return (
               <Plane
                 key={`clip-${index}`}
+                /** Draw on top of the map, but below everything else. */
+                renderOrder={-1}
                 position={[0, 0, 0]}
                 scale={1}
                 geometry={geom}
                 rotation={[-Math.PI / 2, 0, 0]}
               >
-                <meshBasicMaterial color="white" />
+                {/* The planes are at the same height as the map, so depth testing would be unpredictable. */}
+                <meshBasicMaterial color="white" depthTest={false} depthWrite={false} />
               </Plane>
             );
           })}
@@ -444,7 +454,13 @@ function STCPosition(props: STCPositionProps) {
             <meshStandardMaterial color={'gray'} />
           </mesh>
           <Billboard position={[position.x, position.y + scale * 5, position.z]} scale={scale / 3}>
-            <Text fontSize={12} color="#333" strokeWidth={'0.01%'} strokeColor={'hotpink'}>
+            <Text
+              font={labelFont}
+              fontSize={12}
+              color="#333"
+              strokeWidth={'0.01%'}
+              strokeColor={'hotpink'}
+            >
               {eventLabel}
             </Text>
           </Billboard>
@@ -457,7 +473,13 @@ function STCPosition(props: STCPositionProps) {
             lineWidth={2}
           />
           <Billboard position={[position.x, -scale * 3, position.z]} scale={scale / 4}>
-            <Text fontSize={12} color="#333" strokeWidth={'0.01%'} strokeColor={'hotpink'}>
+            <Text
+              font={labelFont}
+              fontSize={12}
+              color="#333"
+              strokeWidth={'0.01%'}
+              strokeColor={'hotpink'}
+            >
               {placeName}
             </Text>
           </Billboard>
@@ -484,6 +506,7 @@ function TimeScale(props: TimeScaleProps) {
         return (
           <>
             <Text
+              font={labelFont}
               key={`scale-label-${index}`}
               anchorX={labelAtPos === '1' ? 'left' : 'right'}
               anchorY="bottom"

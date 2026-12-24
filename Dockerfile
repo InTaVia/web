@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # build
-FROM node:18-slim AS build
+FROM node:26-slim AS build
 
 RUN mkdir /app && chown -R node:node /app
 WORKDIR /app
@@ -9,7 +9,7 @@ WORKDIR /app
 USER node
 
 COPY --chown=node:node package.json package-lock.json .npmrc ./
-COPY --chown=node:node next.config.mjs tsconfig.json app.d.ts next-env.d.ts tailwind.config.cjs ./
+COPY --chown=node:node next.config.mjs tsconfig.json app.d.ts tailwind.config.cjs ./
 COPY --chown=node:node scripts ./scripts
 COPY --chown=node:node config ./config
 COPY --chown=node:node public ./public
@@ -27,7 +27,7 @@ ARG NEXT_PUBLIC_API_MOCKING
 RUN npm run build
 
 # serve
-FROM node:18-slim AS serve
+FROM node:26-slim AS serve
 
 RUN mkdir /app && chown -R node:node /app
 WORKDIR /app

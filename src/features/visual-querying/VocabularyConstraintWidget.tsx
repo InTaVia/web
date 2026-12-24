@@ -1,5 +1,6 @@
 import type { Node, RootNode } from '@intavia/api-client';
 import { LoadingIndicator } from '@intavia/ui';
+import type { JSX } from 'react';
 
 import { useAppDispatch } from '@/app/store';
 import type { Constraint } from '@/features/visual-querying/constraints.types';

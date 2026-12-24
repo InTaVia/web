@@ -2,6 +2,7 @@ import type { Entity } from '@intavia/api-client';
 import { Button, Tabs, TabsContent, TabsList, TabsTrigger, useToast } from '@intavia/ui';
 import { compareAsc } from 'date-fns';
 import { useRouter } from 'next/router';
+import type { JSX } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 import { useAppDispatch } from '@/app/store';

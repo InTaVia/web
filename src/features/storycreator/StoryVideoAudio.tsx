@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useMemo } from 'react';
 import ReactPlayer from 'react-player';
 

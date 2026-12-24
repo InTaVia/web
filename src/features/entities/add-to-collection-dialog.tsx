@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@intavia/ui';
+import type { JSX } from 'react';
 import { useId } from 'react';
 import { useField } from 'react-final-form';
 

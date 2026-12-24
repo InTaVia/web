@@ -1,3 +1,5 @@
+import type { JSX } from 'react';
+
 import { SearchForm } from '@/components/search/search-form';
 
 export function SearchPanel(): JSX.Element {

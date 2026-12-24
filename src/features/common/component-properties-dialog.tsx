@@ -23,6 +23,7 @@ import {
   Switch,
   Textarea,
 } from '@intavia/ui';
+import type { JSX } from 'react';
 import { Fragment, useState } from 'react';
 
 import { useAppSelector } from '@/app/store';

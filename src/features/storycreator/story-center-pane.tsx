@@ -1,7 +1,7 @@
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
 
-import type { Biography, Entity, Event } from '@intavia/api-client/dist/models';
+import type { Biography, Entity, Event } from '@intavia/api-client';
 import {
   Button,
   Dialog,
@@ -11,8 +11,8 @@ import {
   DialogTitle,
 } from '@intavia/ui';
 import { toJpeg } from 'html-to-image';
+import type { JSX } from 'react';
 import { useRef, useState } from 'react';
-import ReactResizeDetector from 'react-resize-detector';
 import type { StringLiteral } from 'typescript';
 
 import { useI18n } from '@/app/i18n/use-i18n';
@@ -26,6 +26,7 @@ import {
 } from '@/app/store/intavia.slice';
 import type { Collection } from '@/app/store/intavia-collections.slice';
 import { selectCollections } from '@/app/store/intavia-collections.slice';
+import { ResizeDetector } from '@/components/resize-detector';
 import type { ComponentProperty } from '@/features/common/component-property';
 import { PropertiesDialog } from '@/features/common/properties-dialog';
 import { getEventKindPropertiesById } from '@/features/common/visualization.config';
@@ -692,8 +693,8 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
         }}
         previewStatus={previewStatus}
       />
-      <ReactResizeDetector key="test" handleWidth handleHeight>
-        {({ width, height }) => {
+      <ResizeDetector key="test" handleWidth handleHeight>
+        {({ width, height, targetRef }) => {
           const aspectRatio = 3 / 4;
           let newWidth;
           if (height !== undefined) {
@@ -703,7 +704,7 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
           }
 
           return (
-            <div className="grid h-full w-full grid-cols-1 justify-items-center">
+            <div ref={targetRef} className="grid h-full w-full grid-cols-1 justify-items-center">
               <div className="h-full border border-intavia-neutral-300" style={{ width: newWidth }}>
                 {selectedSlide ? (
                   <SlideEditor
@@ -723,7 +724,7 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
             </div>
           );
         }}
-      </ReactResizeDetector>
+      </ResizeDetector>
 
       {propertiesEditElement != null && (
         <Dialog open={propertiesEditElement != null} onOpenChange={handleCloseEditDialog}>

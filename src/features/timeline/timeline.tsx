@@ -1,15 +1,11 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-import type {
-  Entity,
-  EntityEventRelation,
-  Event,
-  VocabularyEntry,
-} from '@intavia/api-client/dist/models';
+import type { Entity, EntityEventRelation, Event, VocabularyEntry } from '@intavia/api-client';
 import { groupBy } from '@stefanprobst/group-by';
 import { extent, scaleBand, scaleTime } from 'd3';
 import { schemePaired } from 'd3-scale-chromatic';
+import type { JSX } from 'react';
 import { useMemo, useRef, useState } from 'react';
 
 import { usePathname } from '@/app/route/use-pathname';

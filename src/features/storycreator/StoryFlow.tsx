@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 import { nanoid } from '@reduxjs/toolkit';
-import type { RefObject } from 'react';
+import type { Ref } from 'react';
 import ReactGridLayout from 'react-grid-layout';
 
 import { useAppDispatch } from '@/app/store';
@@ -18,7 +18,7 @@ import { Window } from '@/features/ui/Window';
 interface StoryFlowProps {
   width: number | undefined;
   height: number | undefined;
-  targetRef: RefObject<HTMLElement> | undefined;
+  targetRef: Ref<HTMLDivElement> | undefined;
   story: Story;
   slides: Record<string, Slide>;
   vertical?: boolean;
@@ -129,7 +129,7 @@ export function StoryFlow(props: StoryFlowProps) {
     >
       <ReactGridLayout
         onLayoutChange={onLayoutChange}
-        innerRef={targetRef as RefObject<HTMLDivElement>}
+        innerRef={targetRef}
         className="layout"
         layout={layout}
         rowHeight={130}

@@ -1,4 +1,4 @@
-import type { ForwardedRef, ReactNode } from 'react';
+import type { ForwardedRef, JSX, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
 import type { VisualizationDimensions } from '@/features/visualizations/use-visualization-dimensions';

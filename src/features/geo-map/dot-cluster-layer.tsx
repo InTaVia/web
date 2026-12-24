@@ -1,4 +1,5 @@
 import type { Entity, Event } from '@intavia/api-client';
+import type { JSX } from 'react';
 import { Fragment, useEffect, useState } from 'react';
 import { Marker, useMap } from 'react-map-gl/maplibre';
 

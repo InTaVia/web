@@ -2,6 +2,7 @@ import 'react-image-gallery/styles/css/image-gallery.css';
 
 import type { MediaResource } from '@intavia/api-client';
 import { LoadingIndicator } from '@intavia/ui';
+import type { JSX } from 'react';
 import ImageGallery from 'react-image-gallery';
 
 import { useMediaResources } from '@/features/media/use-media-resources';
