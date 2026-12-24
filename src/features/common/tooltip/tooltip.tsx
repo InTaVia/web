@@ -105,7 +105,7 @@ export function Tooltip(): JSX.Element {
             border: '1px solid gray',
             visibility: 'visible',
           }}
-          className="absolute z-50 rounded-sm bg-white p-1 drop-shadow-md"
+          className="pointer-events-none absolute z-50 rounded-sm bg-white p-1 drop-shadow-md"
         >
           {content}
         </div>
