@@ -2,15 +2,17 @@ import type { FeatureCollection, Point } from 'geojson';
 import get from 'lodash.get';
 import { useMemo } from 'react';
 
+import type { KindColor } from '@/features/common/visualization.config';
+
 interface UseMarkerClusterParams<T> {
   /** Dotted path to feature property by which to cluster. */
   clusterByProperty: string;
-  getColors: (id: string) => any;
+  getColors: (id: string) => KindColor;
   data: FeatureCollection<Point, T>;
 }
 
 interface UseMarkerClusterResult<T> {
-  colors: Record<string, Record<string, string>>;
+  colors: Record<string, KindColor>;
   data: FeatureCollection<Point, T>;
   isCluster: true;
   clusterProperties: Record<string, unknown>;
@@ -21,7 +23,7 @@ export function useMarkerCluster<T>(params: UseMarkerClusterParams<T>): UseMarke
   const { clusterByProperty, getColors, data } = params;
 
   const options = useMemo(() => {
-    const colors = {} as Record<string, Record<string, string>>;
+    const colors = {} as Record<string, KindColor>;
     const values = new Set();
     data.features.forEach((feature) => {
       const value: string = get(feature.properties, clusterByProperty);
@@ -30,7 +32,7 @@ export function useMarkerCluster<T>(params: UseMarkerClusterParams<T>): UseMarke
 
     const clusterProperties: Record<string, unknown> = {};
 
-    const expression = clusterByProperty.split('.').reduce((acc, segment) => {
+    const expression = clusterByProperty.split('.').reduce<Array<unknown>>((acc, segment) => {
       return acc.length > 0 ? ['get', segment, acc] : ['get', segment];
     }, []);
 

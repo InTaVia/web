@@ -79,7 +79,7 @@ function StoryScreen(): JSX.Element | null {
   }
 
   return (
-    <PageContext.Provider value={{ page: 'story-creator', storyId: id }}>
+    <PageContext.Provider value={{ page: 'story-creator', storyId: id ?? undefined }}>
       <Allotment>
         <Allotment.Pane
           // className="grid overflow-hidden overflow-y-scroll"

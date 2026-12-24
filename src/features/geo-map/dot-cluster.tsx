@@ -1,19 +1,25 @@
-import type { Entity, Event } from '@intavia/api-client';
+import type { Entity, Event, Place } from '@intavia/api-client';
 import type { Feature, Point } from 'geojson';
 import get from 'lodash.get';
+import type { GeoJSONSource } from 'maplibre-gl';
 import type { JSX } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { useMap } from 'react-map-gl/maplibre';
 
 import { useHoverState } from '@/app/context/hover.context';
-import { getEventKindPropertiesById, highlight } from '@/features/common/visualization.config';
+import {
+  type KindColor,
+  getEventKindPropertiesById,
+  highlight,
+} from '@/features/common/visualization.config';
 import { DotGElement } from '@/features/geo-map/dot-g-element';
+import type { ClusterProperties } from '@/features/geo-map/geo-map-cluster-marker-layer';
 
-interface DotClusterProps<T> {
+interface DotClusterProps {
   clusterByProperty: string;
-  clusterColors: Record<string, string>;
+  clusterColors: Record<string, KindColor>;
   clusterId: number;
-  clusterProperties: any;
+  clusterProperties: ClusterProperties;
   sourceId: string;
   onToggleSelection?: (ids: Array<string>) => void;
   highlightedByVis: never | { entities: Array<Entity['id']>; events: Array<Event['id']> };
@@ -22,15 +28,13 @@ interface DotClusterProps<T> {
 interface Dot {
   cx: number;
   cy: number;
-  color: Record<string, string>;
-  backgroundColor: string;
-  foregroundColor: string;
+  color: KindColor;
   value: any;
-  feature: Feature<Point, T>;
+  feature: Feature<Point, { event: Event; place: Place }>;
   shape: 'dot' | 'ellipse' | 'rectangle' | 'triangle';
 }
 
-export function DotCluster<T>(props: DotClusterProps<T>): JSX.Element {
+export function DotCluster(props: DotClusterProps): JSX.Element {
   const {
     clusterByProperty,
     clusterColors,
@@ -83,9 +87,9 @@ export function DotCluster<T>(props: DotClusterProps<T>): JSX.Element {
     //   return !internal.includes(key);
     // });
 
-    if (source.type === 'geojson') {
-      source.getClusterLeaves(clusterId, Infinity, 0, (error, features) => {
-        if (error != null) {
+    if (source?.type === 'geojson') {
+      (source as GeoJSONSource).getClusterLeaves(clusterId, Infinity, 0, (error, features) => {
+        if (error != null || features == null) {
           // console.log('getClusterLeaves', error);
           return;
         }
@@ -103,18 +107,16 @@ export function DotCluster<T>(props: DotClusterProps<T>): JSX.Element {
         //     );
         //   });
         // });
-        features.forEach((feature) => {
+        (features as Array<Dot['feature']>).forEach((feature) => {
           const { cx, cy } = calculateDotPosition(totalCount + 0.5, circleRadius);
           const clusterKey = get(feature.properties, clusterByProperty.split('.'));
-          const colors = clusterColors[clusterKey] as unknown as Record<string, string>;
+          const colors = clusterColors[clusterKey]!;
           _dots.push({
             cx: cx,
             cy: cy,
             color: colors,
-            backgroundColor: clusterColors[clusterKey]!.background as string,
-            foregroundColor: clusterColors[clusterKey]!.foreground as string,
             value: clusterKey,
-            feature: feature as Feature<Point, T>,
+            feature,
             shape: getEventKindPropertiesById(feature.properties.event.kind).shape,
           });
           totalCount += 1;
@@ -180,10 +182,10 @@ export function DotCluster<T>(props: DotClusterProps<T>): JSX.Element {
           // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
           highlightedByVis == null || highlightedByVis.events == null
             ? false
-            : highlightedByVis.events.includes(feature.properties!.event.id);
+            : highlightedByVis.events.includes(feature.properties.event.id);
 
         const isHovered =
-          hovered?.relatedEvents!.includes(feature.id as string) === true ||
+          hovered?.relatedEvents.includes(feature.id as string) === true ||
           hovered?.events.includes(feature.id as string) === true;
 
         const shapePropsBase = {
@@ -193,40 +195,33 @@ export function DotCluster<T>(props: DotClusterProps<T>): JSX.Element {
           strokeWidth: selected ? selectedStrokeWidth : isHovered ? hoverStrokeWidth : strokeWidth,
         };
 
+        const centerX = clusterWidth * cx + offset;
+        const centerY = clusterWidth * cy + offset;
+
         const shapeProperties =
           shape === 'rectangle'
             ? {
-                x: clusterWidth * cx + offset - circleRadius * 0.886,
-                y: clusterWidth * cy + offset - circleRadius * 0.886,
+                x: centerX - circleRadius * 0.886,
+                y: centerY - circleRadius * 0.886,
                 width: circleRadius * 2 * 0.886,
                 height: circleRadius * 2 * 0.886,
                 ...shapePropsBase,
               }
             : {
-                cx: clusterWidth * cx + offset,
-                cy: clusterWidth * cy + offset,
+                cx: centerX,
+                cy: centerY,
                 r: circleRadius,
                 ...shapePropsBase,
               };
-
-        const deltaX =
-          shape === 'rectangle'
-            ? shapeProperties.x + shapeProperties.width / 2
-            : shapeProperties.cx;
-
-        const deltaY =
-          shape === 'rectangle'
-            ? shapeProperties.y + shapeProperties.height / 2
-            : shapeProperties.cy;
 
         return (
           <g
             key={`g-${feature.id}`}
             transform={
               selected
-                ? `translate(${deltaX}, ${deltaY}) scale(${
+                ? `translate(${centerX}, ${centerY}) scale(${
                     highlight.scale
-                  }) translate(${-deltaX}, ${-deltaY})`
+                  }) translate(${-centerX}, ${-centerY})`
                 : 'scale(1)'
             }
           >

@@ -12,24 +12,22 @@ export const earthRadius = 6371008.8;
  * (from https://github.com/mapbox/sphericalmercator)
  *
  * @private
- * @param {Array<number>} lonLat WGS84 point
- * @returns {Array<number>} Mercator [x, y] point
+ * @param {[number, number]} lonLat WGS84 point
+ * @returns {[number, number]} Mercator [x, y] point
  */
-export function convertToMercator(lonLat: Array<number>) {
-  if (lonLat.length < 2 || lonLat[0] == null || lonLat[1] == null) return;
+export function convertToMercator(lonLat: [number, number]): [number, number] {
   const D2R = Math.PI / 180;
   const MAXEXTENT = 20037508.342789244;
 
   // compensate longitudes passing the 180th meridian
   // from https://github.com/proj4js/proj4js/blob/master/lib/common/adjust_lon.js
   const adjusted = Math.abs(lonLat[0]) <= 180 ? lonLat[0] : lonLat[0] - sign(lonLat[0]) * 360;
-  const xy = [
+  const xy: [number, number] = [
     earthRadius * adjusted * D2R,
     earthRadius * Math.log(Math.tan(Math.PI * 0.25 + 0.5 * lonLat[1] * D2R)),
   ];
 
   // if xy value is beyond maxextent (e.g. poles), return maxextent
-  if (xy[0] == null || xy[1] == null) return;
   if (xy[0] > MAXEXTENT) xy[0] = MAXEXTENT;
   if (xy[0] < -MAXEXTENT) xy[0] = -MAXEXTENT;
   if (xy[1] > MAXEXTENT) xy[1] = MAXEXTENT;

@@ -7,7 +7,7 @@ import { getData } from '@/lib/get-data';
 
 type UseEventsResult =
   | {
-      data: Map<Event['id'], Event> | undefined;
+      data: Map<Event['id'], Event>;
       status: 'error' | 'pending';
     }
   | {

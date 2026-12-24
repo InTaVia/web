@@ -194,7 +194,7 @@ export default function VisualizationWizard(props: VisualizationWizardProps): JS
                   <DeleteVisualizationAlertDialog
                     onDelete={onDeleteVisualization}
                     visualizationId={
-                      visualizations[selectedVisualizationId]!.properties.name.value ||
+                      visualizations[selectedVisualizationId]!.properties?.name?.value ||
                       selectedVisualizationId
                     }
                     visualizationType={t([

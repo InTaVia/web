@@ -9,7 +9,7 @@ import { useCollectionById } from '@/features/common/data/use-collection-by-id';
 import { unique } from '@/lib/unique';
 
 interface UseDataFromCollectionParams {
-  collectionId: Collection['id'];
+  collectionId: Collection['id'] | null;
 }
 
 interface UseDataFromCollectionResult {

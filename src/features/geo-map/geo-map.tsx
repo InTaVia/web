@@ -20,10 +20,10 @@ export const GeoMap = forwardRef<MapRef, GeoMapProps>(function GeoMap(props, ref
 
   const [element, setElement] = useElementRef();
 
-  const [viewState, setViewState] = useState(initialViewState ?? defaultMapState);
-  const [zoomLevel, setZoomlevel] = useState(
-    initialViewState != null ? initialViewState.zoom : 2.0,
+  const [viewState, setViewState] = useState<{ longitude?: number; latitude?: number }>(
+    initialViewState ?? defaultMapState.viewState,
   );
+  const [zoomLevel, setZoomlevel] = useState(initialViewState?.zoom ?? 2.0);
 
   return (
     <div ref={setElement} className="h-full w-full bg-neutral-50">

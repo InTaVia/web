@@ -4,6 +4,7 @@ import type { JSX } from 'react';
 export interface LayoutOptionData {
   key: string;
   symbol?: string;
+  contentSymbol?: string;
   title: string;
   description?: string;
 }
@@ -40,10 +41,9 @@ export type PanelLayout = StoryLayout | VisLayout;
 
 export interface StoryVisOptionData extends LayoutOptionData {
   key: StoryLayout;
-  contentSymbol?: string;
 }
 
-export const layoutOptions: Record<PanelLayout, LayoutOptionData> = {
+export const layoutOptions: Record<PanelLayout | 'title', LayoutOptionData> = {
   'single-vis': {
     key: 'single-vis',
     symbol: 'M0 0H1V1H0z',

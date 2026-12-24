@@ -162,7 +162,7 @@ export function EventItem(props: EventItemProps): JSX.Element {
                     : [event.startDate, event.endDate].filter(Boolean).join(' - ')}{' '}
                   |{' '}
                   {event.kind != null && vocabularies[event.kind] != null
-                    ? getTranslatedLabel(vocabularies[event.kind].label)
+                    ? getTranslatedLabel(vocabularies[event.kind]!.label)
                     : event.kind}
                   {/* {getTranslatedLabel(vocabularies[event.kind].label)} */}
                 </p>
@@ -216,6 +216,7 @@ export function EventItem(props: EventItemProps): JSX.Element {
                     type: 'data',
                     entities: [entityId],
                     events: [],
+                    targetEntities: [],
                   };
                   event.dataTransfer.setData(mediaType, JSON.stringify(data));
                 }
@@ -236,7 +237,7 @@ export function EventItem(props: EventItemProps): JSX.Element {
                           {[
                             `(${
                               vocabularies[relation.role] != null
-                                ? getTranslatedLabel(vocabularies[relation.role].label)
+                                ? getTranslatedLabel(vocabularies[relation.role]!.label)
                                 : null
                             })`,
                             // [event.startDate, event.endDate].filter(Boolean).join(' - '),

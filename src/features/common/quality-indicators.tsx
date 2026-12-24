@@ -44,7 +44,9 @@ export function EntityQualityIndicator(props: EntityQualityIndicatorProps): JSX.
 
   const hasMedia = entity.media != null && entity.media.length > 0 ? true : false;
   const hasBiography = entity.biographies != null && entity.biographies.length > 0 ? true : false;
-  const hasBackendErrors = entity.errors != null && entity.errors.length > 0 ? true : false;
+  /** Not included in the api client types. */
+  const errors = (entity as Entity & { errors?: Array<string> }).errors ?? [];
+  const hasBackendErrors = errors.length > 0;
 
   return (
     <div className="flex flex-row gap-x-2 text-neutral-400 group-hover:text-neutral-500">
@@ -81,8 +83,8 @@ export function EntityQualityIndicator(props: EntityQualityIndicatorProps): JSX.
               </div>
             </TooltipTrigger>
             <TooltipContent>
-              {entity.errors.map((error) => {
-                return <p>{error}</p>;
+              {errors.map((error, index) => {
+                return <p key={index}>{error}</p>;
               })}
             </TooltipContent>
           </Tooltip>

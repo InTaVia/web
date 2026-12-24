@@ -1,33 +1,42 @@
-import type { EmptyObject, Entity, Event } from '@intavia/api-client';
-import type { Feature, FeatureCollection, Point } from 'geojson';
+import type { Entity, Event, Place } from '@intavia/api-client';
+import type { Feature, FeatureCollection, Point, Position } from 'geojson';
 import type { JSX } from 'react';
 import { useEffect, useMemo } from 'react';
 import { type LayerProps, Layer, Source, useMap } from 'react-map-gl/maplibre';
 
+import type { KindColor } from '@/features/common/visualization.config';
 import { DonutChartLayer } from '@/features/geo-map/donut-chart-layer';
 import { DotClusterLayer } from '@/features/geo-map/dot-cluster-layer';
 import { createKey } from '@/lib/create-key';
 
-export interface DotMarker<T> {
-  id: string;
-  coordinates: { longitude: number; latitude: number };
-  properties: T;
-  feature: Feature<Point, T>;
+/** Nested properties are stringified by `maplibre-gl` when querying source features. */
+export interface SerializedPointProperties {
+  event: string;
+  place: string;
 }
 
-export interface ClusterMarker<T> {
+export interface DotMarker {
+  id: string;
+  coordinates: Position;
+  feature: Feature<Point, SerializedPointProperties>;
+}
+
+/** Includes one count per value of the property used for clustering. */
+export type ClusterProperties = Record<string, number>;
+
+export interface ClusterMarker {
   id: number;
   coordinates: { longitude: number; latitude: number };
-  properties: T;
+  properties: ClusterProperties;
 }
 
-export interface GeoMapClusterLayerProps<T extends EmptyObject = EmptyObject> {
+export interface GeoMapClusterLayerProps {
   id: string;
   clusterProperties?: Record<string, unknown>;
   clusterByProperty?: string;
   clusterType?: 'donut' | 'dot';
-  colors?: Record<string, Record<string, string>>;
-  data: FeatureCollection<Point, T>;
+  colors: Record<string, KindColor>;
+  data: FeatureCollection<Point, { event: Event; place: Place }>;
   /** @default false */
   isCluster?: boolean;
   onToggleSelection?: (ids: Array<string>) => void;
@@ -37,9 +46,7 @@ export interface GeoMapClusterLayerProps<T extends EmptyObject = EmptyObject> {
 /**
  * GeoJSON marker layer for geo-visualisation.
  */
-export function GeoMapClusterMarkerLayer<T extends EmptyObject = EmptyObject>(
-  props: GeoMapClusterLayerProps<T>,
-): JSX.Element {
+export function GeoMapClusterMarkerLayer(props: GeoMapClusterLayerProps): JSX.Element {
   const {
     id,
     clusterProperties,

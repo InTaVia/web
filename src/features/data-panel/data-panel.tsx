@@ -21,12 +21,12 @@ export function DataPanel(): JSX.Element {
   const { currentVisualizationIds, targetHasVisualizations } = useMemo(() => {
     const currentWorkspace = workspaces.workspaces[workspaces.currentWorkspace];
 
+    const currentStory = pageContext.storyId != null ? stories[pageContext.storyId] : null;
     const currentSlide =
-      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-      pageContext.page === 'story-creator' && stories != null
-        ? Object.values(stories[pageContext.storyId].slides).filter((slide) => {
+      pageContext.page === 'story-creator' && currentStory != null
+        ? Object.values(currentStory.slides).find((slide) => {
             return slide.selected;
-          })[0]
+          })
         : null;
 
     let currentVisualizationIds: Array<Visualization['id'] | null> | null = null;
@@ -37,7 +37,7 @@ export function DataPanel(): JSX.Element {
         break;
       case 'story-creator':
         currentVisualizationIds =
-          currentSlide != null ? Object.values(currentSlide!.visualizationSlots) : null;
+          currentSlide != null ? Object.values(currentSlide.visualizationSlots) : null;
         break;
     }
 

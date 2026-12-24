@@ -10,6 +10,7 @@ import type {
   GetOccupationById,
   GetRelationRoleById,
   OccupationStatisticsSearch,
+  PaginatedRequest,
   RetrieveBiographiesByIds,
   RetrieveEntitiesByIds,
   RetrieveEventsByIds,
@@ -56,6 +57,12 @@ import { baseUrl } from '~/config/intavia.config';
 
 configureApiBaseUrl(baseUrl);
 
+/**
+ * The `Params` types in the api client resolve to `Record<string, never> & { page?: number }`,
+ * which does not accept any params.
+ */
+type PaginationParams = PaginatedRequest<unknown>;
+
 export const service = createApi({
   reducerPath: 'intavia-api',
   async baseQuery(args: { url: URL; options: RequestOptions }) {
@@ -79,11 +86,11 @@ export const service = createApi({
       }),
       retrieveEntitiesByIds: builder.query<
         RetrieveEntitiesByIds.Response,
-        { params: RetrieveEntitiesByIds.Params; body: RetrieveEntitiesByIds.RequestBody }
+        { params: PaginationParams; body: RetrieveEntitiesByIds.RequestBody }
       >({
         query(params) {
           return {
-            url: retrieveEntitiesByIds.url(params.params),
+            url: retrieveEntitiesByIds.url(params.params as RetrieveEntitiesByIds.Params),
             options: retrieveEntitiesByIds.options(params.body),
           };
         },
@@ -156,11 +163,11 @@ export const service = createApi({
       }),
       retrieveEventsByIds: builder.query<
         RetrieveEventsByIds.Response,
-        { params: RetrieveEventsByIds.Params; body: RetrieveEventsByIds.RequestBody }
+        { params: PaginationParams; body: RetrieveEventsByIds.RequestBody }
       >({
         query(params) {
           return {
-            url: retrieveEventsByIds.url(params.params),
+            url: retrieveEventsByIds.url(params.params as RetrieveEventsByIds.Params),
             options: retrieveEventsByIds.options(params.body),
           };
         },

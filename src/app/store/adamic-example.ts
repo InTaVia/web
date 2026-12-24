@@ -6,9 +6,19 @@ import type {
   VocabularyEntry,
 } from '@intavia/api-client';
 import { nanoid } from '@reduxjs/toolkit';
-import adamicData from 'public/ErnestAdamicDataset.json';
+import data from 'public/ErnestAdamicDataset.json';
 
 import type { Collection } from '@/app/store/intavia-collections.slice';
+
+interface Dataset {
+  entities: Array<Entity>;
+  events: Array<Event>;
+  media: Array<MediaResource>;
+  vocabularies: Record<string, Array<VocabularyEntry>>;
+  collections: Record<string, Pick<Collection, 'entities' | 'events' | 'label'>>;
+}
+
+const adamicData = data as unknown as Dataset;
 
 export function importErnestAdamicData() {
   // load entities
@@ -25,7 +35,7 @@ export function importErnestAdamicData() {
 
   adamicData.entities.forEach((entity: Entity) => {
     entitiesById[entity.id] = entity;
-    entitiesByKind[entity.kind][entity.id] = entity;
+    (entitiesByKind[entity.kind] as Record<Entity['id'], Entity>)[entity.id] = entity;
   });
 
   // load events
@@ -45,8 +55,8 @@ export function importErnestAdamicData() {
   const vocabulariesById: Record<string, Record<string, VocabularyEntry>> = {};
 
   for (const id in adamicData.vocabularies) {
-    const data = adamicData.vocabularies[id];
-    data.forEach((entry: VocabularyEntry) => {
+    const entries = adamicData.vocabularies[id]!;
+    entries.forEach((entry: VocabularyEntry) => {
       vocabulariesByEntryId[entry.id] = entry;
       if (vocabulariesById[id] == null) {
         vocabulariesById[id] = {};

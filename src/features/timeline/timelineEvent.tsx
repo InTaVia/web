@@ -1,6 +1,6 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-import type { EntityRelationRole, Event } from '@intavia/api-client';
+import type { Entity, EntityRelationRole, Event } from '@intavia/api-client';
 import type { JSX, MouseEvent } from 'react';
 import { forwardRef, useMemo, useState } from 'react';
 
@@ -8,12 +8,11 @@ import { useHoverState } from '@/app/context/hover.context';
 import { PageContext } from '@/app/context/page.context';
 import { useAppSelector } from '@/app/store';
 import { selectVocabularyEntries } from '@/app/store/intavia.slice';
+import { getEventKindPropertiesById } from '@/features/common/visualization.config';
 import {
-  getEventKindById,
-  getEventKindPropertiesById,
-} from '@/features/common/visualization.config';
-import {
+  type TimelineColor,
   type TimelineType,
+  getMidDate,
   getTemporalExtent,
   translateEventType,
 } from '@/features/timeline/timeline';
@@ -39,10 +38,10 @@ interface TimelineEventProps {
   diameter?: number;
   fontSize?: number;
   colorBy: 'entity-identity' | 'event-kind' | 'time';
-  color?: string;
+  color?: TimelineColor | null;
   onClick: () => void;
   highlightedByVis: never | { entities: Array<Entity['id']>; events: Array<Event['id']> };
-  timeColorScale: (date: Date) => string;
+  timeColorScale: ((date: Date) => TimelineColor) | null;
 }
 
 const TimelineEvent = forwardRef((props: TimelineEventProps, ref): JSX.Element => {
@@ -76,7 +75,7 @@ const TimelineEvent = forwardRef((props: TimelineEventProps, ref): JSX.Element =
   const eventExtent = getTemporalExtent([[event]]);
   const extentDiffInYears = eventExtent[1].getUTCFullYear() - eventExtent[0].getUTCFullYear();
 
-  const eventMidDate = new Date(eventExtent[0].getTime() + eventExtent[1].getTime()) / 2;
+  const eventMidDate = getMidDate(eventExtent);
 
   const {
     color: eventKindColor,
@@ -118,19 +117,9 @@ const TimelineEvent = forwardRef((props: TimelineEventProps, ref): JSX.Element =
 
   if (vertical) {
     posX = midOffset - overlapOffset;
-    posY =
-      timeScale(
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        //@ts-ignore
-        new Date(eventExtent[0].getTime() + eventExtent[1].getTime()) / 2,
-      ) - timeScaleOffset;
+    posY = timeScale(eventMidDate) - timeScaleOffset;
   } else {
-    posX =
-      timeScale(
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        //@ts-ignore
-        new Date(eventExtent[0].getTime() + eventExtent[1].getTime()) / 2,
-      ) - timeScaleOffset;
+    posX = timeScale(eventMidDate) - timeScaleOffset;
     posY = midOffset - overlapOffset;
   }
 

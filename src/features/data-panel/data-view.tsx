@@ -46,7 +46,7 @@ export function DataView(props: DataViewProps): JSX.Element {
   }, [entities]);
 
   const eventsAsc = useMemo(() => {
-    const now = Date.now();
+    const now = new Date();
     return events.sort((eventA: Event, eventB: Event) => {
       const sortDateA =
         'startDate' in eventA
@@ -60,7 +60,7 @@ export function DataView(props: DataViewProps): JSX.Element {
           : 'endDate' in eventB
           ? new Date(eventB.endDate as string)
           : now;
-      return sortDateA - sortDateB;
+      return sortDateA.getTime() - sortDateB.getTime();
     });
   }, [events]);
 
@@ -108,7 +108,9 @@ export function DataView(props: DataViewProps): JSX.Element {
                   <GroupItem
                     group={{
                       ...item,
-                      label: t(['common', 'entity', 'kinds', item.label, plural(item.count)]),
+                      label: t(
+                        `common.entity.kinds.${item.label as EntityKind}.${plural(item.count)}`,
+                      ),
                     }}
                     icon={
                       <IntaviaIcon icon={item.label as EntityKind} fill="none" strokeWidth="1.5" />

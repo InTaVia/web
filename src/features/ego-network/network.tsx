@@ -107,11 +107,10 @@ export function Network(props: NetworkProps): JSX.Element {
   useEffect(() => {
     // Zoom
     let transform = zoomIdentity;
-    const svg = select(svgRef.current);
+    const svg = select<SVGSVGElement, unknown>(svgRef.current!);
     const myZoom = zoom<SVGSVGElement, unknown>()
       .scaleExtent([1 / 10, 8])
       .on('zoom', zoomed);
-    // FIXME: Fix zoomBehavior type error
     svg.call(myZoom).call(myZoom.translateTo, width / 2, height / 2);
 
     function zoomed(event: any) {

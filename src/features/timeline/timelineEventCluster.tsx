@@ -5,7 +5,12 @@ import type { JSX, LegacyRef, MouseEvent } from 'react';
 import { forwardRef, useRef, useState } from 'react';
 
 import { useHoverState } from '@/app/context/hover.context';
-import { type TimelineType, getTemporalExtent } from '@/features/timeline/timeline';
+import {
+  type TimelineColor,
+  type TimelineType,
+  getMidDate,
+  getTemporalExtent,
+} from '@/features/timeline/timeline';
 
 import BeeSwarm from './beeSwarmTimeCluster';
 import PatisserieChart from './patisserieChart';
@@ -33,8 +38,8 @@ type TimelineEventClusterProps = {
   fontSize?: number;
   onClickEvent?: (eventID: Event['id']) => void;
   highlightedByVis: never | { entities: Array<Entity['id']>; events: Array<Event['id']> };
-  color?: Record<string, string>;
-  timeColorScale: (date: Date) => string;
+  color?: TimelineColor | null;
+  timeColorScale: ((date: Date) => TimelineColor) | null;
   colorBy: 'entity-identity' | 'event-kind' | 'time';
 };
 
@@ -71,7 +76,7 @@ const TimelineEventCluster = forwardRef((props: TimelineEventClusterProps, ref):
 
   const eventsExtent = getTemporalExtent([events]);
 
-  const eventMidDate = new Date(eventsExtent[0].getTime() + eventsExtent[1].getTime()) / 2;
+  const eventMidDate = getMidDate(eventsExtent);
 
   const color =
     i_color != null

@@ -7,7 +7,7 @@ import { PageContext } from '@/app/context/page.context';
 interface DotGElementProps {
   id: string;
   shape: 'dot' | 'ellipse' | 'rectangle' | 'triangle';
-  shapeProperties: Record<string, number | string>;
+  shapeProperties: Record<string, number | string | undefined>;
   onToggleSelection?: (ids: Array<string>) => void;
 }
 

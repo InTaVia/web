@@ -19,10 +19,10 @@ export function VisualizationSelect(props: VisualizationSelectProps): JSX.Elemen
     .map((visualizationId) => {
       const visualization = _visualizations[visualizationId];
       if (visualization == null) return null;
-      return [
-        visualizationId,
-        `${visualization.type}: ${visualization.properties.name.value || visualization.id}`,
-      ];
+      const label = `${visualization.type}: ${
+        visualization.properties?.name?.value || visualization.id
+      }`;
+      return [visualizationId, label] as [string, string];
     })
     .filter(Boolean);
 

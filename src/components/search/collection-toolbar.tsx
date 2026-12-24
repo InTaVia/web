@@ -7,6 +7,7 @@ import {
   DialogTrigger,
   IconButton,
 } from '@intavia/ui';
+import type { Point } from 'geojson';
 import { FilePlus2Icon, Trash2Icon } from 'lucide-react';
 import { nanoid } from 'nanoid';
 import type { JSX } from 'react';
@@ -69,8 +70,9 @@ export function CollectionToolbar(): JSX.Element {
             // Adds geomtype and converts coordinates strings to number
             if (entity.kind === 'place') {
               if (entity.geometry != null) {
-                entity.geometry.type = 'Point';
-                entity.geometry.coordinates = entity.geometry.coordinates.map((coordinate) => {
+                const geometry = entity.geometry as Point;
+                geometry.type = 'Point';
+                geometry.coordinates = geometry.coordinates.map((coordinate) => {
                   return Number(coordinate);
                 });
               }

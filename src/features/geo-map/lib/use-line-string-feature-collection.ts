@@ -17,10 +17,14 @@ interface UseLineStringFeatureCollectionParams {
   groupByEntities: Array<Entity['id']>;
 }
 
-type LineFeatureCollection = FeatureCollection<
-  LineString,
-  { entity: Entity; events: Array<Event>; places: Array<Place> }
->;
+export interface LineFeatureProperties {
+  entity: Entity;
+  events: Array<Event>;
+  places: Array<Place>;
+  spaceTime: Array<SpaceTime>;
+}
+
+type LineFeatureCollection = FeatureCollection<LineString, LineFeatureProperties>;
 
 interface UseLineStringFeatureCollectionResult {
   lines: LineFeatureCollection;
@@ -105,9 +109,7 @@ export function useLineStringFeatureCollection(
       return spaceTime;
     }
 
-    const features: Array<
-      Feature<LineString, { entity: Entity; events: Array<Event>; places: Array<Place> }>
-    > = [];
+    const features: Array<Feature<LineString, LineFeatureProperties>> = [];
 
     // TODO : also return "unmappable" events
     const spatioTemporalEvents: Array<Event> = [];

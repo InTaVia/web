@@ -49,7 +49,7 @@ const EventTooltipContent = forwardRef(
           return key in _entities;
         })
         .map((key) => {
-          if (_entities[key].media != null && _entities[key].media.length > 0) {
+          if ((_entities[key]?.media?.length ?? 0) > 0) {
             relatedEntitiesWithMedia.push(key);
           }
           return [key, _entities[key]];
@@ -91,7 +91,7 @@ const EventTooltipContent = forwardRef(
                 {/* {relatedEntitiesWithMedia.includes(entity.id) && <img className="h-10" src={"TEST"} />} */}
                 {relatedEntitiesWithMedia.includes(entity.id) && (
                   <div className="ml-3 h-40">
-                    <MediaThumbnail mediaResourceId={entity!.media[0]} />
+                    <MediaThumbnail mediaResourceId={entity.media![0]!} />
                   </div>
                 )}
               </Fragment>

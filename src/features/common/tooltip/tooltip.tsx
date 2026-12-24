@@ -71,24 +71,24 @@ export function Tooltip(): JSX.Element {
 
   let content = null;
 
-  if (hovered?.events.length > 0 && hovered.entities.length === 0) {
+  if (hovered != null && hovered.events.length > 0 && hovered.entities.length === 0) {
     //HOVERED EVENT
     content = (
       <EventTooltipContent
-        eventIDs={hovered!.events as Array<string>}
-        relatedEntitiesIDs={hovered!.relatedEntities}
+        eventIDs={hovered.events as Array<string>}
+        relatedEntitiesIDs={hovered.relatedEntities}
         ref={setElement}
       />
     );
   }
 
-  if (hovered?.events.length === 0 && hovered.entities.length > 0) {
+  if (hovered != null && hovered.events.length === 0 && hovered.entities.length > 0) {
     //HOVERED ENTITY
 
     content = (
       <EntityTooltipContent
-        entityIDs={hovered!.entities as Array<string>}
-        relatedEventIDs={hovered!.relatedEvents}
+        entityIDs={hovered.entities as Array<string>}
+        relatedEventIDs={hovered.relatedEvents}
         ref={setElement}
       />
     );

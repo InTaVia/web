@@ -1,4 +1,4 @@
-import type { Entity, Event, EventEntityRelation } from '@intavia/api-client';
+import type { Entity, Event, Place } from '@intavia/api-client';
 import type { FeatureCollection, Point, Position } from 'geojson';
 import type { JSX } from 'react';
 import { Fragment, useEffect } from 'react';
@@ -9,16 +9,16 @@ import { DotMarker } from '@/features/geo-map/dot-marker';
 import { colorScale } from '@/lib/temporal-coloring';
 import { unique } from '@/lib/unique';
 
-interface GeoMapMarkersLayerProps<T> {
+interface GeoMapMarkersLayerProps {
   autoFitBounds?: boolean;
   highlightedByVis: never | { entities: Array<Entity['id']>; events: Array<Event['id']> };
   onToggleSelection?: (ids: Array<string>) => void;
-  data: FeatureCollection<Point, T>;
+  data: FeatureCollection<Point, { event: Event; place: Place }>;
   colorBy: 'entity-identity' | 'event-kind' | 'time';
   entityIdentities: Record<string, any>;
 }
 
-export function GeoMapDotMarkerLayer<T>(props: GeoMapMarkersLayerProps<T>): JSX.Element {
+export function GeoMapDotMarkerLayer(props: GeoMapMarkersLayerProps): JSX.Element {
   const {
     autoFitBounds = false,
     onToggleSelection,
@@ -68,7 +68,7 @@ export function GeoMapDotMarkerLayer<T>(props: GeoMapMarkersLayerProps<T>): JSX.
         // Define entity Colors! using targetEntities
 
         const candidateEntities = unique(
-          feature.properties.event.relations.map((relation: EventEntityRelation) => {
+          feature.properties.event.relations.map((relation) => {
             return relation.entity;
           }),
         );
@@ -76,11 +76,13 @@ export function GeoMapDotMarkerLayer<T>(props: GeoMapMarkersLayerProps<T>): JSX.
         const targetEntities = candidateEntities.filter((x: Entity['id']) => {
           return Object.keys(entityIdentities).includes(x);
         });
+        const targetEntity =
+          targetEntities[0] != null ? entityIdentities[targetEntities[0]] : undefined;
 
         const entityColor =
-          targetEntities.length > 1 || entityIdentities[targetEntities[0]] == null
+          targetEntities.length > 1 || targetEntity == null
             ? { main: '#cccccc', dark: '#666666' }
-            : { main: entityIdentities[targetEntities[0]].color, dark: '#666666' };
+            : { main: targetEntity.color, dark: '#666666' };
 
         if (targetEntities.length > 1) {
           console.log(candidateEntities, Object.keys(entityIdentities));
@@ -88,14 +90,12 @@ export function GeoMapDotMarkerLayer<T>(props: GeoMapMarkersLayerProps<T>): JSX.
 
         const tempColor =
           targetEntities.length > 1 ||
-          entityIdentities[targetEntities[0]] == null ||
+          targetEntity == null ||
           dateString == null ||
-          entityIdentities[targetEntities[0]].timeScaleNormalized == null
+          targetEntity.timeScaleNormalized == null
             ? { main: '#cccccc', dark: '#666666' }
             : {
-                main: colorScale(
-                  entityIdentities[targetEntities[0]].timeScaleNormalized(new Date(dateString)),
-                ),
+                main: colorScale(targetEntity.timeScaleNormalized(new Date(dateString))),
                 dark: '#FFF',
               };
 

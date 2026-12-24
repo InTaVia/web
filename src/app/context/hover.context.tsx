@@ -1,24 +1,29 @@
 import type { Entity, EntityEventRelation, Event, EventEntityRelation } from '@intavia/api-client';
 import { assert } from '@stefanprobst/assert';
-import type { JSX,ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 import { createContext, useContext, useMemo, useState } from 'react';
 
 import { useAppSelector } from '@/app/store';
 import { selectEntities, selectEvents } from '@/app/store/intavia.slice';
 import { unique } from '@/lib/unique';
 
-interface Hover {
+interface HoverInput {
   entities: Array<Entity['id']>;
-  relatedEntities?: Array<Entity['id']>;
   events: Array<Event['id']>;
-  relatedEvents?: Array<Event['id']>;
   clientRect: DOMRect | null;
   pageRect: DOMRect | null;
 }
 
+interface Hover extends HoverInput {
+  /** Derived from `events`. */
+  relatedEntities: Array<Entity['id']>;
+  /** Derived from `entities`. */
+  relatedEvents: Array<Event['id']>;
+}
+
 interface HoverContextType {
   hovered: Hover | null;
-  updateHover: (ids: Hover | null) => void;
+  updateHover: (ids: HoverInput | null) => void;
 }
 
 interface HoverProviderProps {
@@ -35,7 +40,7 @@ export function HoverProvider(props: HoverProviderProps): JSX.Element {
   const _events = useAppSelector(selectEvents);
 
   const value = useMemo(() => {
-    const updateHover = (hover: Hover | null) => {
+    const updateHover = (hover: HoverInput | null) => {
       if (hover == null) {
         setHovered(null);
         return;
@@ -82,7 +87,7 @@ export function HoverProvider(props: HoverProviderProps): JSX.Element {
         events: unique([...hover.events]),
         relatedEvents: unique([...relatedEvents]),
         clientRect,
-        pageRect
+        pageRect,
       });
     };
     return { hovered, updateHover };

@@ -1,6 +1,7 @@
 import type { Entity } from '@intavia/api-client';
 import { Button, Tabs, TabsContent, TabsList, TabsTrigger, useToast } from '@intavia/ui';
 import { compareAsc } from 'date-fns';
+import type { Point } from 'geojson';
 import { useRouter } from 'next/router';
 import type { JSX } from 'react';
 
@@ -74,13 +75,12 @@ function EntityEditForm(props: EntityEditFormProps): JSX.Element {
       });
     }
 
-    if (
-      sanitized.kind === 'place' &&
-      sanitized.geometry != null &&
-      Array.isArray(sanitized.geometry.coordinates)
-    ) {
-      sanitized.geometry.coordinates[0] = Number(sanitized.geometry.coordinates[0]);
-      sanitized.geometry.coordinates[1] = Number(sanitized.geometry.coordinates[1]);
+    if (sanitized.kind === 'place' && sanitized.geometry != null) {
+      const { coordinates } = sanitized.geometry as Point;
+      if (Array.isArray(coordinates)) {
+        coordinates[0] = Number(coordinates[0]);
+        coordinates[1] = Number(coordinates[1]);
+      }
     }
 
     dispatch(addLocalEntity(sanitized));

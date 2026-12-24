@@ -22,19 +22,22 @@ import type { ComponentProperty } from '@/features/common/component-property';
 import type { Visualization } from '@/features/common/visualization.slice';
 import type { Story } from '@/features/storycreator/storycreator.slice';
 
-interface PropertiesDialogProps {
-  element: Story | Visualization;
+interface PropertiesDialogProps<T extends Story | Visualization> {
+  element: T;
   onClose: () => void;
-  onSave: ((element: Story) => void) | ((element: Visualization) => void);
+  onSave: (element: T) => void;
 }
 
-export function PropertiesDialog(props: PropertiesDialogProps): JSX.Element {
+export function PropertiesDialog<T extends Story | Visualization>(
+  props: PropertiesDialogProps<T>,
+): JSX.Element {
   const { element, onClose, onSave } = props;
 
   const [tmpProperties, setTmpProperties] = useState({ ...element.properties });
   const [tmpElement, setTmpElement] = useState({
     ...element,
-    visibilities: element.visibilities !== undefined ? element.visibilities : {},
+    visibilities:
+      'visibilities' in element && element.visibilities !== undefined ? element.visibilities : {},
   });
 
   const onChange = (event: any) => {
@@ -166,7 +169,7 @@ export function PropertiesDialog(props: PropertiesDialogProps): JSX.Element {
 
         <Button
           onClick={() => {
-            const newElement = { ...tmpElement, properties: tmpProperties };
+            const newElement = { ...tmpElement, properties: tmpProperties } as T;
             onSave(newElement);
             onClose();
           }}

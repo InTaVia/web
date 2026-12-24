@@ -1,4 +1,3 @@
-import type { EmptyObject, Event, Place } from '@intavia/api-client';
 import { CheckBox, Label, Slider } from '@intavia/ui';
 import { Billboard, Edges, Line, Plane, Text, useCursor } from '@react-three/drei';
 import { extent } from 'd3';
@@ -12,6 +11,7 @@ import { BoxGeometry, CatmullRomCurve3, Euler, Shape, ShapeGeometry, Vector3 } f
 
 import { getEventKindPropertiesById } from '@/features/common/visualization.config';
 import { convertToMercator } from '@/features/geo-map/lib/convert-to-mercator';
+import type { LineFeatureProperties } from '@/features/geo-map/lib/use-line-string-feature-collection';
 import { timeScale } from '@/lib/temporal-coloring';
 
 /** Self-hosted, because by default fonts are loaded from a cdn, and the cube is not rendered when that fails. */
@@ -20,22 +20,20 @@ const labelFont = new URL(
   import.meta.url,
 ).toString();
 
-export interface GeoMapSpaceTimeCubeLayerProps<T extends EmptyObject = EmptyObject> {
+export interface GeoMapSpaceTimeCubeLayerProps {
   id: string;
-  data: FeatureCollection<LineString, T>;
+  data: FeatureCollection<LineString, LineFeatureProperties>;
   renderLines: boolean;
 }
 
 /**
  * GeoJSON line layer for geo-visualisation.
  */
-export function GeoMapSpaceTimeCubeLayer<T extends EmptyObject = EmptyObject>(
-  props: GeoMapSpaceTimeCubeLayerProps<T>,
-): JSX.Element {
+export function GeoMapSpaceTimeCubeLayer(props: GeoMapSpaceTimeCubeLayerProps): JSX.Element {
   const { id, data, renderLines = false } = props;
   const [currentEvent, setCurrentEvent] = useState<number>(0);
   const [useLabels, setUseLabels] = useState<boolean>(false);
-  const [scale, setScale] = useState<number>();
+  const [scale, setScale] = useState<number>(0);
   const [mapRotation, setMapRotation] = useState<number>(0);
   const { current: map } = useMap();
   const MAXHIGHT = 6000000;
@@ -100,7 +98,7 @@ export function GeoMapSpaceTimeCubeLayer<T extends EmptyObject = EmptyObject>(
 
     const properties = data.features[0].properties;
 
-    const feat = properties.spaceTime as Array<any>;
+    const feat = properties.spaceTime;
 
     const allDates = feat.map((spaceTime) => {
       return spaceTime.date;
@@ -128,23 +126,21 @@ export function GeoMapSpaceTimeCubeLayer<T extends EmptyObject = EmptyObject>(
     const locations: Array<{ position: Vector3; color: string; label: string; place: string }> = [];
 
     for (const f of feat) {
-      const longitude = f.position[0];
-      const latitude = f.position[1];
-      const xy = convertToMercator([longitude, latitude]);
+      const xy = convertToMercator(f.position as [number, number]);
 
-      const event = properties.events.filter((event: Event) => {
+      const event = properties.events.find((event) => {
         return event.id === f.id;
-      });
-      const place = properties.places.filter((place: Place) => {
+      })!;
+      const place = properties.places.find((place) => {
         return place.id === f.place;
-      });
+      })!;
 
-      const eventProps = getEventKindPropertiesById(event[0].kind);
+      const eventProps = getEventKindPropertiesById(event.kind);
       locations.push({
         position: new Vector3(xy[0], cubeHight * temporalScale(f.date), -xy[1]),
         color: eventProps.color.main,
-        label: `${event[0].startDate || event[0].endDate} | ${event[0].label.default}`,
-        place: place[0].label.default,
+        label: `${event.startDate || event.endDate} | ${event.label.default}`,
+        place: place.label.default,
       });
     }
 
@@ -162,7 +158,10 @@ export function GeoMapSpaceTimeCubeLayer<T extends EmptyObject = EmptyObject>(
     if (extentX[0] == null || extentX[1] == null || extentY[0] == null || extentY[1] == null)
       return {};
 
-    const boxMidPoint = [(extentX[0] + extentX[1]) / 2, (extentY[0] + extentY[1]) / 2];
+    const boxMidPoint: [number, number] = [
+      (extentX[0] + extentX[1]) / 2,
+      (extentY[0] + extentY[1]) / 2,
+    ];
 
     const boxGeometry = new BoxGeometry(
       extentX[1] - extentX[0] + boxOffset * 2,

@@ -3,7 +3,7 @@ import type { JSX } from 'react';
 import { Fragment, useEffect, useState } from 'react';
 import { Marker, useMap } from 'react-map-gl/maplibre';
 
-import { getEventKindPropertiesById } from '@/features/common/visualization.config';
+import { type KindColor, getEventKindPropertiesById } from '@/features/common/visualization.config';
 import { DonutChart } from '@/features/geo-map/donut-chart';
 import { DotMarker } from '@/features/geo-map/dot-marker';
 import type {
@@ -12,27 +12,28 @@ import type {
 } from '@/features/geo-map/geo-map-cluster-marker-layer';
 import { createClusterMarkers } from '@/features/geo-map/lib/create-cluster-markers';
 
-interface DonutChartLayerProps<T> {
-  colors: Record<string, Record<string, string>>;
+interface DonutChartLayerProps {
+  colors: Record<string, KindColor>;
   clusterByProperty: string;
   id: string;
   onToggleSelection?: (ids: Array<string>) => void;
   highlightedByVis: never | { entities: Array<Entity['id']>; events: Array<Event['id']> };
 }
 
-export function DonutChartLayer<T>(props: DonutChartLayerProps<T>): JSX.Element {
+export function DonutChartLayer(props: DonutChartLayerProps): JSX.Element {
   const { colors, clusterByProperty, id, onToggleSelection, highlightedByVis } = props;
 
   const { current: map } = useMap();
 
-  const [clusterMarkers, setClusterMarkers] = useState<Array<ClusterMarker<T>>>([]);
-  const [dotMarkers, setDotMarkers] = useState<Array<DotMarkerType<T>>>([]);
+  const [clusterMarkers, setClusterMarkers] = useState<Array<ClusterMarker>>([]);
+  const [dotMarkers, setDotMarkers] = useState<Array<DotMarkerType>>([]);
 
   useEffect(() => {
     if (map == null) return;
+    const currentMap = map;
     function updateClusterMarkers() {
       const { _clusterMarkers, _dotMarkers } = createClusterMarkers({
-        features: map?.querySourceFeatures(id),
+        features: currentMap.querySourceFeatures(id),
       });
       setClusterMarkers(_clusterMarkers);
       setDotMarkers(_dotMarkers);

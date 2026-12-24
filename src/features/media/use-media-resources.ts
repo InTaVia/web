@@ -7,7 +7,7 @@ import { getData } from '@/lib/get-data';
 
 type useMediaResourcesResult =
   | {
-      data: Map<MediaResource['id'], MediaResource> | undefined;
+      data: Map<MediaResource['id'], MediaResource>;
       status: 'error' | 'pending';
     }
   | {

@@ -3,7 +3,7 @@ import type { JSX } from 'react';
 import { Fragment, useEffect, useState } from 'react';
 import { Marker, useMap } from 'react-map-gl/maplibre';
 
-import { getEventKindPropertiesById } from '@/features/common/visualization.config';
+import { type KindColor, getEventKindPropertiesById } from '@/features/common/visualization.config';
 import { DotCluster } from '@/features/geo-map/dot-cluster';
 import { DotMarker } from '@/features/geo-map/dot-marker';
 import type {
@@ -12,28 +12,29 @@ import type {
 } from '@/features/geo-map/geo-map-cluster-marker-layer';
 import { createClusterMarkers } from '@/features/geo-map/lib/create-cluster-markers';
 
-interface DotClusterLayerProps<T> {
-  colors: Record<string, string>;
+interface DotClusterLayerProps {
+  colors: Record<string, KindColor>;
   id: string;
   clusterByProperty: string;
   onToggleSelection?: (ids: Array<string>) => void;
   highlightedByVis: never | { entities: Array<Entity['id']>; events: Array<Event['id']> };
 }
 
-export function DotClusterLayer<T>(props: DotClusterLayerProps<T>): JSX.Element {
+export function DotClusterLayer(props: DotClusterLayerProps): JSX.Element {
   const { colors, id, clusterByProperty, onToggleSelection, highlightedByVis } = props;
 
   const { current: map } = useMap();
 
-  const [clusterMarkers, setClusterMarkers] = useState<Array<ClusterMarker<T>>>([]);
-  const [dotMarkers, setDotMarkers] = useState<Array<DotMarkerType<T>>>([]);
+  const [clusterMarkers, setClusterMarkers] = useState<Array<ClusterMarker>>([]);
+  const [dotMarkers, setDotMarkers] = useState<Array<DotMarkerType>>([]);
 
   useEffect(() => {
     if (map == null) return;
+    const currentMap = map;
 
     function updateClusterMarkers() {
       const { _clusterMarkers, _dotMarkers } = createClusterMarkers({
-        features: map?.querySourceFeatures(id),
+        features: currentMap.querySourceFeatures(id),
       });
       setClusterMarkers(_clusterMarkers);
       setDotMarkers(_dotMarkers);

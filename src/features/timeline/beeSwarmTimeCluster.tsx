@@ -1,4 +1,4 @@
-import type { Event } from '@intavia/api-client';
+import type { Entity, Event } from '@intavia/api-client';
 import { extent, scaleTime } from 'd3';
 // @ts-expect-error Missing types
 import { beeswarm } from 'd3-beeswarm';
@@ -9,16 +9,14 @@ import { useHoverState } from '@/app/context/hover.context';
 import { useAppSelector } from '@/app/store';
 import { selectVocabularyEntries } from '@/app/store/intavia.slice';
 import { getEventKindPropertiesById } from '@/features/common/visualization.config';
-import { getTemporalExtent } from '@/features/timeline/timeline';
+import { type TimelineColor, getTemporalExtent } from '@/features/timeline/timeline';
 
 import TimelineEventMarker from './timelineEventMarker';
 
 interface Bee {
   x: number;
   y: number;
-  datum: {
-    type: string;
-  };
+  datum: Event;
 }
 
 interface BeeSwarmProperties {
@@ -29,7 +27,7 @@ interface BeeSwarmProperties {
   dotRadius?: number;
   onClickEvent?: (eventID: Event['id']) => void;
   highlightedByVis: never | { entities: Array<Entity['id']>; events: Array<Event['id']> };
-  color?: Record<string, string>;
+  color?: TimelineColor | null;
 }
 
 const BeeSwarm = forwardRef((props: BeeSwarmProperties, ref): JSX.Element => {
@@ -131,14 +129,12 @@ const BeeSwarm = forwardRef((props: BeeSwarmProperties, ref): JSX.Element => {
               setHover(false);
             }}
             onClick={() => {
-              onClickEvent(dot.datum.id);
+              onClickEvent?.(dot.datum.id);
             }}
           >
             <TimelineEventMarker
               width={dotRadius * 2}
               height={dotRadius * 2}
-              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-              //@ts-ignore
               color={i_color ? i_color : eventKindColor}
               shape={shape}
               thickness={highlightedEvents.includes(dot.datum.id) ? 3 : 1}

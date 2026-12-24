@@ -142,7 +142,7 @@ export default function VisualisationComponent(props: VisualizationProps): JSX.E
         return id in allEvents;
       })
       .map((id) => {
-        return [id, allEvents[id]];
+        return [id, allEvents[id]!];
       }),
   );
 

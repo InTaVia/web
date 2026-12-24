@@ -51,6 +51,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Check types
+        run: npm run types:check
+
       - name: Install browser
         run: npx playwright install --with-deps chromium
 
