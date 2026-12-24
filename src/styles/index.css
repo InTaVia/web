@@ -51,3 +51,11 @@ body,
   display: block;
   color: #aaa;
 }
+
+/**
+ * The placeholder is rendered on top of a grid item as soon as the mouse is pressed, and would
+ * swallow clicks on the item, and on buttons in it.
+ */
+.react-grid-item.react-grid-placeholder {
+  pointer-events: none;
+}

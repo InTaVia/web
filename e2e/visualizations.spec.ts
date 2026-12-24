@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
 import { expect, getVisibleMapShare, importDataset, test } from './fixtures';
 
@@ -60,3 +60,32 @@ test('renders map and space-time cube', async ({ page }) => {
   await clip.click();
   await visibleMapShare.toBeLessThan(0.1);
 });
+
+/** Clusters show the number of events as text, or one shape per event. Single markers show neither. */
+const clusters = {
+  Donut: (marker: Locator) => {
+    return marker.locator('text').filter({ hasText: /^\d+$/ });
+  },
+  Dot: (marker: Locator) => {
+    return marker.locator('svg:has(g + g)');
+  },
+};
+
+for (const [mode, getClusters] of Object.entries(clusters)) {
+  test(`renders map clusters as ${mode.toLowerCase()}`, async ({ page }) => {
+    await createVisualization(page, /new map/i);
+    const markers = page.locator('.maplibregl-marker');
+    await expect(markers).not.toHaveCount(0);
+    await expect(getClusters(markers)).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Edit', exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    /** The second switch toggles clustering. Switches have no accessible name. */
+    await dialog.getByRole('switch').nth(1).click();
+    await dialog.getByRole('combobox').filter({ hasText: 'Donut' }).click();
+    await page.getByRole('option', { name: mode, exact: true }).click();
+    await dialog.getByRole('button', { name: 'Save' }).click();
+
+    await expect(getClusters(markers)).not.toHaveCount(0);
+  });
+}
