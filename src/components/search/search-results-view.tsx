@@ -6,9 +6,9 @@ import { SearchResultsList } from '@/components/search/search-results-list';
 import { useSearchEntitiesResults } from '@/components/search/use-search-entities-results';
 
 export function SearchResultsView(): JSX.Element {
-  const isLoading = useSearchEntitiesResults().isLoading;
+  const { isLoading, isUninitialized } = useSearchEntitiesResults();
 
-  if (isLoading) {
+  if (isLoading || isUninitialized) {
     return (
       <div className="grid h-full w-full place-items-center bg-neutral-50">
         <LoadingIndicator />
