@@ -60,3 +60,17 @@ test('renders map and space-time cube', async ({ page }) => {
   await clip.click();
   await visibleMapShare.toBeLessThan(0.1);
 });
+
+for (const mode of ['Donut', 'Dot']) {
+  test(`renders map clusters as ${mode.toLowerCase()}`, async ({ page }) => {
+    await createVisualization(page, /new map/i);
+    await page.getByRole('button', { name: 'Edit', exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('combobox').filter({ hasText: 'Donut' }).click();
+    await page.getByRole('option', { name: mode, exact: true }).click();
+    await dialog.getByRole('button', { name: 'Save' }).click();
+
+    const shape = page.locator('.maplibregl-marker').locator('path, circle, rect').first();
+    await expect(shape).toBeAttached();
+  });
+}
