@@ -5,13 +5,13 @@ import type { Entity, Event } from '@intavia/api-client';
 import type { Page } from '@playwright/test';
 import { expect, test as base } from '@playwright/test';
 
-interface Dataset {
+export interface Dataset {
   entities: Array<Entity>;
   events: Array<Event>;
   unmappedEntries: Array<unknown>;
 }
 
-const dataset = JSON.parse(
+export const dataset = JSON.parse(
   readFileSync(join(process.cwd(), 'public', 'ErnestAdamicDataset.json'), 'utf-8'),
 ) as Dataset;
 
@@ -114,7 +114,7 @@ export const test = base.extend({
 
 export { expect };
 
-export async function importDataset(page: Page) {
+export async function importDataset(page: Page, data: Partial<Dataset> = dataset) {
   await page.goto('/io');
   await page
     .locator('input[type=file]')
@@ -122,7 +122,7 @@ export async function importDataset(page: Page) {
     .setInputFiles({
       name: 'dataset.json',
       mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(dataset)),
+      buffer: Buffer.from(JSON.stringify(data)),
     });
   await page.getByRole('button', { name: 'Import Data' }).click();
   await expect(page.getByText('Data was imported successfully.').first()).toBeVisible();
