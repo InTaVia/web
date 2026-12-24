@@ -61,6 +61,7 @@ const config = {
     root: import.meta.dirname,
     resolveAlias: {
       'mapbox-gl': 'maplibre-gl',
+      'react-three-map/maplibre': 'react-three-map/dist/maplibre/es/main.mjs',
     },
   },
   /**
@@ -74,6 +75,8 @@ const config = {
     config.resolve.alias = {
       ...config.resolve.alias,
       'mapbox-gl': 'maplibre-gl',
+      /** Use the esm build on the server as well, because the commonjs build cannot `require` the esm-only `maplibre-gl`. */
+      'react-three-map/maplibre': 'react-three-map/dist/maplibre/es/main.mjs',
     };
 
     /* eslint-enable no-param-reassign */

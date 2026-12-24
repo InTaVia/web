@@ -14,6 +14,7 @@ import {
 } from '@/features/common/visualization.config';
 import { DotGElement } from '@/features/geo-map/dot-g-element';
 import type { ClusterProperties } from '@/features/geo-map/geo-map-cluster-marker-layer';
+import { noop } from '@/lib/noop';
 
 interface DotClusterProps {
   clusterByProperty: string;
@@ -88,12 +89,7 @@ export function DotCluster(props: DotClusterProps): JSX.Element {
     // });
 
     if (source?.type === 'geojson') {
-      (source as GeoJSONSource).getClusterLeaves(clusterId, Infinity, 0, (error, features) => {
-        if (error != null || features == null) {
-          // console.log('getClusterLeaves', error);
-          return;
-        }
-
+      const onLeaves = (features: Array<Feature>) => {
         //FIXME: This orders events by clusterByProperty; will be different if ordered by date for example
         //TODO: sort features by startDate (if not available endDate; if no date available at the beginning?)
 
@@ -157,7 +153,13 @@ export function DotCluster(props: DotClusterProps): JSX.Element {
         );
 
         setClusterWidth(800 * Math.max(cxMax - cxMin, cyMax - cyMin));
-      });
+      };
+
+      (source as GeoJSONSource)
+        .getClusterLeaves(clusterId, Infinity, 0)
+        .then(onLeaves)
+        /** The cluster may no longer exist, e.g. after the data has changed. */
+        .catch(noop);
     }
 
     return [total];

@@ -4,7 +4,7 @@ import type {
   ClusterMarker,
   ClusterProperties,
   DotMarker,
-  SerializedPointProperties,
+  PointProperties,
 } from '@/features/geo-map/geo-map-cluster-marker-layer';
 
 interface CreateClusterMarkersParams {
@@ -32,11 +32,11 @@ export function createClusterMarkers(
     const coordinates = (feature.geometry as Point).coordinates;
 
     if (properties['cluster'] == null) {
-      const dotMarkerId = JSON.parse(properties.event).id;
+      const dotMarkerId = properties.event.id;
       _dotMarkers[dotMarkerId] = {
         id: dotMarkerId,
         coordinates,
-        feature: feature as Feature<Point, SerializedPointProperties>,
+        feature: feature as Feature<Point, PointProperties>,
       };
       return;
     }

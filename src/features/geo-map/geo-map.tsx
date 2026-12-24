@@ -1,4 +1,5 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { getVersion } from 'maplibre-gl';
 import type { JSX } from 'react';
 import { forwardRef, useState } from 'react';
 import type { MapProps, MapRef } from 'react-map-gl/maplibre';
@@ -8,6 +9,9 @@ import { defaultMapState } from '@/features/common/visualization.slice';
 import { useElementDimensions } from '@/lib/use-element-dimensions';
 import type { ElementRef } from '@/lib/use-element-ref';
 import { useElementRef } from '@/lib/use-element-ref';
+
+/** Copied from `node_modules` by `npm run generate:maplibre-worker`. */
+const workerUrl = `/maplibre-gl-worker.mjs?v=${getVersion()}`;
 
 export type GeoMapProps = Omit<MapProps, 'mapLib'>;
 
@@ -26,10 +30,12 @@ export const GeoMap = forwardRef<MapRef, GeoMapProps>(function GeoMap(props, ref
 
   return (
     <div ref={setElement} className="h-full w-full bg-neutral-50">
-      {/* @ts-expect-error Type mismatch between `maplibre-gl` and `mapbox-gl`. */}
       <Map
         ref={ref}
-        antialias
+        /** Only collapse on small maps. The default always uses the compact style, which overlaps the legend. */
+        attributionControl={{}}
+        canvasContextAttributes={{ antialias: true }}
+        workerUrl={workerUrl}
         {...props}
         minPitch={0}
         maxPitch={85}

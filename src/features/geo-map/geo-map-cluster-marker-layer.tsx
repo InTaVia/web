@@ -9,16 +9,15 @@ import { DonutChartLayer } from '@/features/geo-map/donut-chart-layer';
 import { DotClusterLayer } from '@/features/geo-map/dot-cluster-layer';
 import { createKey } from '@/lib/create-key';
 
-/** Nested properties are stringified by `maplibre-gl` when querying source features. */
-export interface SerializedPointProperties {
-  event: string;
-  place: string;
+export interface PointProperties {
+  event: Event;
+  place: Place;
 }
 
 export interface DotMarker {
   id: string;
   coordinates: Position;
-  feature: Feature<Point, SerializedPointProperties>;
+  feature: Feature<Point, PointProperties>;
 }
 
 /** Includes one count per value of the property used for clustering. */
@@ -36,7 +35,7 @@ export interface GeoMapClusterLayerProps {
   clusterByProperty?: string;
   clusterType?: 'donut' | 'dot';
   colors: Record<string, KindColor>;
-  data: FeatureCollection<Point, { event: Event; place: Place }>;
+  data: FeatureCollection<Point, PointProperties>;
   /** @default false */
   isCluster?: boolean;
   onToggleSelection?: (ids: Array<string>) => void;

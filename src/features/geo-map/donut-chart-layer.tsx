@@ -64,16 +64,8 @@ export function DonutChartLayer(props: DonutChartLayerProps): JSX.Element {
       })}
 
       {dotMarkers.map((marker) => {
-        const eventKind = JSON.parse(marker.feature.properties.event).kind;
+        const eventKind = marker.feature.properties.event.kind;
         const { color, shape, strokeWidth } = getEventKindPropertiesById(eventKind);
-        // workaround: if property key is object than stringified
-        const feature = {
-          ...marker.feature,
-          properties: {
-            event: JSON.parse(marker.feature.properties.event),
-            place: JSON.parse(marker.feature.properties.place),
-          },
-        };
 
         return (
           <DotMarker
@@ -83,7 +75,7 @@ export function DonutChartLayer(props: DonutChartLayerProps): JSX.Element {
             onToggleSelection={onToggleSelection}
             highlightedByVis={highlightedByVis}
             size={14.8}
-            feature={feature}
+            feature={marker.feature}
             shape={shape}
             strokeWidth={strokeWidth}
           />
