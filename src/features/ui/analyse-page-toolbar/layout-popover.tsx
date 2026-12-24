@@ -22,7 +22,7 @@ export const visLayout = [
   'grid-2x2',
 ] as const;
 
-type VisLayout = typeof visLayout[number];
+type VisLayout = (typeof visLayout)[number];
 
 export interface VisOptionData extends LayoutOptionData {
   key: VisLayout;
@@ -36,7 +36,7 @@ export const storyLayout = [
   'two-contents',
 ] as const;
 
-export type StoryLayout = typeof storyLayout[number];
+export type StoryLayout = (typeof storyLayout)[number];
 export type PanelLayout = StoryLayout | VisLayout;
 
 export interface StoryVisOptionData extends LayoutOptionData {

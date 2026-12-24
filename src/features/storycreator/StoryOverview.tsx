@@ -19,6 +19,8 @@ import { useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 import { useAppDispatch, useAppSelector } from '@/app/store';
+import type { Collection } from '@/app/store/intavia-collections.slice';
+import { importCollection } from '@/app/store/intavia-collections.slice';
 import {
   addLocalBiographies,
   addLocalEntity,
@@ -27,8 +29,6 @@ import {
   selectEntities,
   selectEvents,
 } from '@/app/store/intavia.slice';
-import type { Collection } from '@/app/store/intavia-collections.slice';
-import { importCollection } from '@/app/store/intavia-collections.slice';
 import { PropertiesDialog } from '@/features/common/properties-dialog';
 import type { Visualization } from '@/features/common/visualization.slice';
 import {

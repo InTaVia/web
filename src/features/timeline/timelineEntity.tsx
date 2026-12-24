@@ -1,5 +1,4 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
-
 import type { Entity, Event, EventEntityRelation } from '@intavia/api-client';
 import { type ScaleBand, color } from 'd3';
 import { useRouter } from 'next/router';

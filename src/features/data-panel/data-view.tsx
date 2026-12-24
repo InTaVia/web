@@ -52,14 +52,14 @@ export function DataView(props: DataViewProps): JSX.Element {
         'startDate' in eventA
           ? new Date(eventA.startDate as string)
           : 'endDate' in eventA
-          ? new Date(eventA.endDate as string)
-          : now;
+            ? new Date(eventA.endDate as string)
+            : now;
       const sortDateB =
         'startDate' in eventB
           ? new Date(eventB.startDate as string)
           : 'endDate' in eventB
-          ? new Date(eventB.endDate as string)
-          : now;
+            ? new Date(eventB.endDate as string)
+            : now;
       return sortDateA.getTime() - sortDateB.getTime();
     });
   }, [events]);

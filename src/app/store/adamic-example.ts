@@ -6,9 +6,9 @@ import type {
   VocabularyEntry,
 } from '@intavia/api-client';
 import { nanoid } from '@reduxjs/toolkit';
-import data from 'public/ErnestAdamicDataset.json';
 
 import type { Collection } from '@/app/store/intavia-collections.slice';
+import data from '~/public/ErnestAdamicDataset.json';
 
 interface Dataset {
   entities: Array<Entity>;

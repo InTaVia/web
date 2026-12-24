@@ -56,10 +56,10 @@ const PatisserieChart = forwardRef((props: PatisserieChartProperties, ref): JSX.
     total >= 75
       ? (3 * diameter) / 2
       : total >= 25
-      ? diameter
-      : total >= 5
-      ? (2 * diameter) / 3
-      : diameter / 2;
+        ? diameter
+        : total >= 5
+          ? (2 * diameter) / 3
+          : diameter / 2;
   const r0 = Math.round(r * 0.4);
   const w = r * 2;
 

@@ -14,7 +14,7 @@ export interface StoryMapMarker {
 export interface SlideContent {
   id: string;
   parentPane: string;
-  type: typeof SlideContentTypes[number];
+  type: (typeof SlideContentTypes)[number];
   layout: {
     x: number;
     y: number;

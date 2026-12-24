@@ -116,14 +116,14 @@ export function EntityItem(props: EntityItemProps): JSX.Element {
         'startDate' in eventA
           ? new Date(eventA.startDate as string).getTime()
           : 'endDate' in eventA
-          ? new Date(eventA.endDate as string).getTime()
-          : now;
+            ? new Date(eventA.endDate as string).getTime()
+            : now;
       const sortDateB =
         'startDate' in eventB
           ? new Date(eventB.startDate as string).getTime()
           : 'endDate' in eventB
-          ? new Date(eventB.endDate as string).getTime()
-          : now;
+            ? new Date(eventB.endDate as string).getTime()
+            : now;
       return sortDateA - sortDateB;
     });
     return temporallySortedRelatedEvents;
@@ -135,7 +135,7 @@ export function EntityItem(props: EntityItemProps): JSX.Element {
         <CollapsibleTrigger asChild>
           <div
             className={cn(
-              'flex w-full flex-row items-center justify-between px-2 py-1 text-left cursor-pointer',
+              'flex w-full cursor-pointer flex-row items-center justify-between px-2 py-1 text-left',
               (hovered?.relatedEntities.includes(entity.id) === true ||
                 hovered?.entities.includes(entity.id) === true) &&
                 'bg-slate-100',
@@ -150,7 +150,7 @@ export function EntityItem(props: EntityItemProps): JSX.Element {
               <div className="min-w-fit text-neutral-400">{icon}</div>
               {getTranslatedLabel(entity.label)}
             </div>
-            <div className=" itmes-center flex min-w-fit flex-row gap-1">
+            <div className="itmes-center flex min-w-fit flex-row gap-1">
               {isHovered && (
                 <IconButton
                   className="h-5 w-5"

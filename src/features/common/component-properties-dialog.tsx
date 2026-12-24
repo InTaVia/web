@@ -1,6 +1,5 @@
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
-
 import { TrashIcon } from '@heroicons/react/solid';
 import type { Event } from '@intavia/api-client';
 import {

@@ -1,14 +1,14 @@
 import '~/node_modules/react-grid-layout/css/styles.css';
 import '~/node_modules/react-resizable/css/styles.css';
-
-import { Button,  Textarea } from '@intavia/ui';
+import { Button, Textarea } from '@intavia/ui';
 import type { FormEvent, JSX } from 'react';
 import { createRef } from 'react';
 
 import { useAppDispatch } from '@/app/store';
-import styles from '@/features/storycreator/storycreator.module.css';
 import type { Story } from '@/features/storycreator/storycreator.slice';
 import { editStory } from '@/features/storycreator/storycreator.slice';
+
+import styles from '@/features/storycreator/storycreator.module.css';
 
 interface StoryTextCreatorProps {
   story: Story;

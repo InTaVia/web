@@ -1,5 +1,8 @@
 export class Origin {
-  constructor(private readonly _x: number = 0, private readonly _y: number = 0) {}
+  constructor(
+    private readonly _x: number = 0,
+    private readonly _y: number = 0,
+  ) {}
 
   clone(): Origin {
     return new Origin(this._x, this._y);

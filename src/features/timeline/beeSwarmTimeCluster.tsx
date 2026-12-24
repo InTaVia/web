@@ -46,7 +46,7 @@ const BeeSwarm = forwardRef((props: BeeSwarmProperties, ref): JSX.Element => {
   const { hovered, updateHover } = useHoverState();
 
   const total = events.length;
-  const dotRadius = total >= 100 ? 2 : total >= 50 ? 3 : i_dotRadius ?? 4;
+  const dotRadius = total >= 100 ? 2 : total >= 50 ? 3 : (i_dotRadius ?? 4);
 
   const eventsExtent = getTemporalExtent([events]);
 

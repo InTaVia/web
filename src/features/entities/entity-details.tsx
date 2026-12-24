@@ -88,7 +88,7 @@ export function EntityDetails(props: EntityDetailsProps): JSX.Element {
             )}
           </div>
           {hasRelations && entity.kind !== 'place' && (
-            <div className={cn('relative w-full border overflow-y-hidden', `h-[250px]`)}>
+            <div className={cn('relative w-full overflow-y-hidden border', `h-[250px]`)}>
               <VisualisationComponent
                 visualization={timelineVisualization}
                 highlightedByVis={{

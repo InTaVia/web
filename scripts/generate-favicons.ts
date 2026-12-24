@@ -1,7 +1,8 @@
-import generateFavicons from '@stefanprobst/favicons';
-import { log } from '@stefanprobst/log';
 import { promises as fs } from 'fs';
 import path from 'path';
+
+import generateFavicons from '@stefanprobst/favicons';
+import { log } from '@stefanprobst/log';
 import sharp from 'sharp';
 
 import { createFaviconLink } from '@/lib/create-favicon-link';

@@ -68,7 +68,7 @@ const EventTooltipContent = forwardRef(
               <>
                 <div key={`event${event!.id}`}>- {getTranslatedLabel(event!.label)}</div>
                 {event?.description != null && (
-                  <div className="ml-2 mb-1 max-w-xl text-sm text-neutral-500">
+                  <div className="mb-1 ml-2 max-w-xl text-sm text-neutral-500">
                     {event.description}
                   </div>
                 )}

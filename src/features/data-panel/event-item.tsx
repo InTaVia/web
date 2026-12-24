@@ -58,8 +58,8 @@ export function EventItem(props: EventItemProps): JSX.Element {
         targetEntities != null
           ? targetEntities
           : targetEntitiesFromRelations != null
-          ? targetEntitiesFromRelations
-          : [],
+            ? targetEntitiesFromRelations
+            : [],
     };
     dragEvent.dataTransfer.setData(mediaType, JSON.stringify(data));
   }
@@ -114,8 +114,8 @@ export function EventItem(props: EventItemProps): JSX.Element {
               targetEntities != null
                 ? targetEntities
                 : targetEntitiesFromRelations != null
-                ? targetEntitiesFromRelations
-                : [],
+                  ? targetEntitiesFromRelations
+                  : [],
           }),
         );
       }
@@ -142,7 +142,7 @@ export function EventItem(props: EventItemProps): JSX.Element {
         <CollapsibleTrigger asChild className="cursor-pointer">
           <div
             className={cn(
-              'flex w-full flex-row items-left justify-between px-2 py-1 text-left',
+              'items-left flex w-full flex-row justify-between px-2 py-1 text-left',
               (hovered?.relatedEvents.includes(event.id) === true ||
                 hovered?.events.includes(event.id) === true) &&
                 'bg-slate-100',
@@ -170,19 +170,22 @@ export function EventItem(props: EventItemProps): JSX.Element {
               <p>{getTranslatedLabel(event.label)}</p>
             </div>
             <div className="flex min-w-fit flex-row items-center gap-1">
-              {isHovered && targetHasVisualizations && mode === 'add' && context === 'collections' && (
-                <IconButton
-                  className="h-5 w-5"
-                  variant="outline"
-                  label="add"
-                  onClick={(e: MouseEvent<HTMLButtonElement>) => {
-                    addEventToVisualizations();
-                    e.preventDefault();
-                  }}
-                >
-                  <PlusSmIcon aria-hidden="true" className="h-3 w-3 shrink-0" />
-                </IconButton>
-              )}
+              {isHovered &&
+                targetHasVisualizations &&
+                mode === 'add' &&
+                context === 'collections' && (
+                  <IconButton
+                    className="h-5 w-5"
+                    variant="outline"
+                    label="add"
+                    onClick={(e: MouseEvent<HTMLButtonElement>) => {
+                      addEventToVisualizations();
+                      e.preventDefault();
+                    }}
+                  >
+                    <PlusSmIcon aria-hidden="true" className="h-3 w-3 shrink-0" />
+                  </IconButton>
+                )}
               {isHovered &&
                 targetHasVisualizations &&
                 mode === 'remove' &&

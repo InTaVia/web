@@ -106,11 +106,11 @@ export function GeoMapDotMarkerLayer(props: GeoMapMarkersLayerProps): JSX.Elemen
               colorBy === 'event-kind'
                 ? color
                 : colorBy === 'time'
-                ? tempColor
-                : // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-                colorBy === 'entity-identity'
-                ? entityColor
-                : { main: '#cccccc', dark: '#333333' }
+                  ? tempColor
+                  : // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+                    colorBy === 'entity-identity'
+                    ? entityColor
+                    : { main: '#cccccc', dark: '#333333' }
             }
             coordinates={coordinates}
             onToggleSelection={onToggleSelection}

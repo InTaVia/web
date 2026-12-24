@@ -22,6 +22,7 @@ import { useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 import { useAppDispatch } from '@/app/store';
+import { addCollection, createCollection } from '@/app/store/intavia-collections.slice';
 import {
   addLocalBiographies,
   addLocalEntities,
@@ -29,7 +30,6 @@ import {
   addLocalMediaResources,
   addLocalVocabulary,
 } from '@/app/store/intavia.slice';
-import { addCollection, createCollection } from '@/app/store/intavia-collections.slice';
 import { IntaviaIcon } from '@/features/common/icons/intavia-icon';
 import { LoadData } from '@/features/data-import/load-data';
 
@@ -166,7 +166,7 @@ export function DataImport(): JSX.Element {
                 </CollapsibleTrigger>
               </div>
               <CollapsibleContent>
-                <div className="mb-2 h-96 max-w-full ">
+                <div className="mb-2 h-96 max-w-full">
                   <ScrollArea className="h-full overflow-auto bg-red-100 p-2">
                     <ol className="list-decimal">
                       {data.unmappedEntries?.map((entry: any, index) => {

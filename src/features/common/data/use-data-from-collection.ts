@@ -3,8 +3,8 @@ import { useMemo } from 'react';
 
 import { useRetrieveEntitiesByIdsQuery, useRetrieveEventsByIdsQuery } from '@/api/intavia.service';
 import { useAppSelector } from '@/app/store';
-import { selectEntities, selectEvents } from '@/app/store/intavia.slice';
 import type { Collection } from '@/app/store/intavia-collections.slice';
+import { selectEntities, selectEvents } from '@/app/store/intavia.slice';
 import { useCollectionById } from '@/features/common/data/use-collection-by-id';
 import { unique } from '@/lib/unique';
 

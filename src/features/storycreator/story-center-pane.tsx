@@ -1,6 +1,5 @@
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
-
 import type { Biography, Entity, Event, MediaResource, Place } from '@intavia/api-client';
 import {
   Button,
@@ -16,6 +15,8 @@ import { useRef, useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 import { useAppDispatch, useAppSelector } from '@/app/store';
+import type { Collection } from '@/app/store/intavia-collections.slice';
+import { selectCollections } from '@/app/store/intavia-collections.slice';
 import {
   selectBiographies,
   selectEntities,
@@ -23,8 +24,6 @@ import {
   selectMediaResources,
   selectVocabularyEntries,
 } from '@/app/store/intavia.slice';
-import type { Collection } from '@/app/store/intavia-collections.slice';
-import { selectCollections } from '@/app/store/intavia-collections.slice';
 import { ResizeDetector } from '@/components/resize-detector';
 import type { ComponentProperty } from '@/features/common/component-property';
 import { PropertiesDialog } from '@/features/common/properties-dialog';
@@ -101,7 +100,7 @@ export function StoryCenterPane(props: StoryCenterPaneProps): JSX.Element {
   const filteredSlides = slides.filter((slide: Slide) => {
     return slide.selected;
   });
-  const selectedSlide = filteredSlides.length > 0 ? filteredSlides[0] : slides[0] ?? null;
+  const selectedSlide = filteredSlides.length > 0 ? filteredSlides[0] : (slides[0] ?? null);
 
   const ref = useRef<HTMLDivElement>(null);
 

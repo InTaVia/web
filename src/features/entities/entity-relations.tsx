@@ -60,14 +60,14 @@ export function EntityRelations(props: RelationsProps): JSX.Element | null {
         'startDate' in eventA
           ? new Date(eventA.startDate as string).getTime()
           : 'endDate' in eventA
-          ? new Date(eventA.endDate as string).getTime()
-          : now;
+            ? new Date(eventA.endDate as string).getTime()
+            : now;
       const sortDateB =
         'startDate' in eventB
           ? new Date(eventB.startDate as string).getTime()
           : 'endDate' in eventB
-          ? new Date(eventB.endDate as string).getTime()
-          : now;
+            ? new Date(eventB.endDate as string).getTime()
+            : now;
       return sortDateA - sortDateB;
     });
   }, [events]);
@@ -132,7 +132,7 @@ export function EntityRelations(props: RelationsProps): JSX.Element | null {
                 <td className="whitespace-nowrap p-2 text-right align-top text-xs">
                   <EventDate start={event.startDate} end={event.endDate} />
                 </td>
-                <td className=" py-2 align-top">
+                <td className="py-2 align-top">
                   <IntaviaIcon
                     icon={eventKindProperties.icon}
                     className={cn(

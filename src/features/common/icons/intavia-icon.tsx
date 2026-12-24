@@ -49,25 +49,24 @@ const icons: Record<IntaviaIconTypes, FC<ComponentPropsWithoutRef<'g'>>> = {
 type IntaviaIconProps = ComponentPropsWithoutRef<'svg'> & IntaviaIconVariant;
 type IntaviaIconElement = ElementRef<'svg'>;
 
-export const IntaviaIcon = forwardRef<IntaviaIconElement, IntaviaIconProps>(function IntaviaIcon(
-  props,
-  forwardedRef,
-): JSX.Element {
-  const { className, icon = 'person', ...rest } = props;
-  const Icon = icons[icon];
-  return (
-    <svg
-      ref={forwardedRef}
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={cn('h-6 w-6', className)}
-      {...rest}
-    >
-      <Icon />
-    </svg>
-  );
-});
+export const IntaviaIcon = forwardRef<IntaviaIconElement, IntaviaIconProps>(
+  function IntaviaIcon(props, forwardedRef): JSX.Element {
+    const { className, icon = 'person', ...rest } = props;
+    const Icon = icons[icon];
+    return (
+      <svg
+        ref={forwardedRef}
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={cn('h-6 w-6', className)}
+        {...rest}
+      >
+        <Icon />
+      </svg>
+    );
+  },
+);

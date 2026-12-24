@@ -1,9 +1,9 @@
 import type { JSX } from 'react';
 
 import { useAppSelector } from '@/app/store';
-import { CollectionProvider } from '@/components/search/collection.context';
 import { CollectionToolbar } from '@/components/search/collection-toolbar';
 import { CollectionView } from '@/components/search/collection-view';
+import { CollectionProvider } from '@/components/search/collection.context';
 import { SearchResultOverview } from '@/components/search/overview/search-result-overview';
 import { SearchResultsToolbar } from '@/components/search/search-results-toolbar';
 import { SearchResultsView } from '@/components/search/search-results-view';

@@ -1,6 +1,5 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 import 'maplibre-gl/dist/maplibre-gl.css';
-
 import type { Entity, EntityEventRelation, Event, VocabularyEntry } from '@intavia/api-client';
 import { groupBy } from '@stefanprobst/group-by';
 import { extent, scaleBand, scaleTime } from 'd3';
@@ -322,8 +321,8 @@ export function Timeline(props: TimelineProps): JSX.Element {
     i_showLabels !== undefined
       ? i_showLabels
       : Object.values(plotableEntities).length < 5
-      ? true
-      : false;
+        ? true
+        : false;
 
   const [isPaning, setIsPaning] = useState(false);
   const ref = useRef(null);

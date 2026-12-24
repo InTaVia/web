@@ -1,8 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import type { Entity, Event } from '@intavia/api-client';
 import type { Page } from '@playwright/test';
 import { expect, test as base } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 
 interface Dataset {
   entities: Array<Entity>;

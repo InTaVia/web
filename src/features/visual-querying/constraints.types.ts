@@ -81,8 +81,7 @@ export interface PersonNameConstraint extends ConstraintBase, LabelConstraintKin
 }
 
 export interface PersonOccupationConstraint
-  extends ConstraintBase,
-    VocabularyConstraintKind<VocabularyEntry> {
+  extends ConstraintBase, VocabularyConstraintKind<VocabularyEntry> {
   id: 'person-occupation';
   entityKinds: ['person'];
 }

@@ -1,0 +1,14 @@
+pre-commit:
+  piped: true
+  jobs:
+    - name: oxlint
+      glob: '*.{cjs,js,mjs,ts,tsx}'
+      run: npx oxlint --fix --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    - name: stylelint
+      glob: '*.css'
+      run: npx stylelint --cache --cache-location .next/cache/stylelint/ --fix {staged_files}
+      stage_fixed: true
+    - name: oxfmt
+      run: npx oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true

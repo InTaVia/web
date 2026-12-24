@@ -7,8 +7,8 @@ import type { JSX } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
 import { useAppDispatch, useAppSelector } from '@/app/store';
-import { selectLocalEntities } from '@/app/store/intavia.slice';
 import { addEntitiesToCollection, selectCollections } from '@/app/store/intavia-collections.slice';
+import { selectLocalEntities } from '@/app/store/intavia.slice';
 import { useCollection } from '@/components/search/collection.context';
 import { IntaviaIcon } from '@/features/common/icons/intavia-icon';
 import { EntityQualityIndicator } from '@/features/common/quality-indicators';
