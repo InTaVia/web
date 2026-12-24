@@ -17375,8 +17375,8 @@
       "source": {
         "citation": "https://www.geschichtewiki.wien.gv.at/Rudolf_von_Alt"
       },
-      "startDate": 1898,
-      "endDate": 1898,
+      "startDate": "1905-03-12",
+      "endDate": "1905-03-12",
       "relations": [
         {
           "entity": "hofburg-data-P38",
@@ -17393,8 +17393,8 @@
       "source": {
         "citation": "https://de.wikipedia.org/wiki/Geschichte_%C3%96sterreichs#Erste_Republik_und_Austrofaschismus_(1918%E2%80%931938)"
       },
-      "startDate": 6891,
-      "endDate": 6891,
+      "startDate": "1918-11-12",
+      "endDate": "1918-11-12",
       "relations": [
         {
           "entity": "hofburg-data-G01",
@@ -17411,8 +17411,8 @@
       "source": {
         "citation": "https://de.wikipedia.org/wiki/Geschichte_%C3%96sterreichs#Erste_Republik_und_Austrofaschismus_(1918%E2%80%931938)"
       },
-      "startDate": 12539,
-      "endDate": 12539,
+      "startDate": "1934-04-30",
+      "endDate": "1934-04-30",
       "relations": [
         {
           "entity": "hofburg-data-G01",
