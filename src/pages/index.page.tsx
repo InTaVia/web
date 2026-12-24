@@ -97,7 +97,10 @@ export default function HomePage(): JSX.Element {
                   <p className="dark:text-neutral-400 h-full px-5 py-2 text-justify font-normal text-neutral-700">
                     {card.text}
                   </p>
-                  <Link href={card.href.pathname} className="">
+                  <Link
+                    href={card.href.pathname}
+                    className="flex w-full place-content-end items-center gap-2 rounded-b-lg bg-intavia-green-50 px-5 py-3 font-medium"
+                  >
                     {card.button}
                     <ChevronRightIcon className="h-5 w-5" />
                   </Link>

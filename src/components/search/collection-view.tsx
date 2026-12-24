@@ -3,7 +3,7 @@ import { Button, Dialog, DialogTrigger, IconButton } from '@intavia/ui';
 import { Edit2Icon, XIcon } from 'lucide-react';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
-import type { JSX, MouseEvent } from 'react';
+import type { JSX } from 'react';
 import { useState } from 'react';
 
 import { useI18n } from '@/app/i18n/use-i18n';
@@ -104,62 +104,58 @@ function CollectionEntity(props: CollectionEntityProps): JSX.Element | null {
   const label = `${getTranslatedLabel(entity.label)} ${hasLocalEntity ? ' (edited locally)' : ''}`;
   const detailsUrl = { pathname: `/entities/${encodeURIComponent(entity.id)}` };
 
-  function onEditItem(e: MouseEvent) {
-    e.stopPropagation();
-
+  function onEditItem() {
     void router.push(`/entities/${id}/edit`);
   }
 
-  function onRemoveItem(e: MouseEvent) {
-    e.stopPropagation();
-
+  function onRemoveItem() {
     if (currentCollection == null) return;
     dispatch(removeEntitiesFromCollection({ id: currentCollection, entities: [id] }));
   }
 
+  /** The link is stretched over the whole row, because buttons must not be nested inside links. */
   return (
-    <NextLink href={detailsUrl}>
-      <article className="group flex cursor-pointer items-center justify-between gap-8 px-8 py-1 hover:bg-slate-100">
-        <div className="flex flex-row items-center justify-start gap-6">
-          <IntaviaIcon
-            className="h-5 w-5 shrink-0 fill-none group-hover:fill-intavia-neutral-200"
-            icon={entity.kind}
-          />
-          <div className="grid gap-0 leading-tight">
-            <a
-              className="overflow-hidden text-ellipsis whitespace-nowrap group-hover:underline"
-              title={label}
-            >
-              <span>{label}</span>
-            </a>
-            <div className="flex flex-row gap-x-2 text-xs text-neutral-500">
-              {t(['common', 'entity', 'kinds', entity.kind, 'one'])}
-              <EntityQualityIndicator entity={entity} />
-            </div>
+    <article className="group relative flex cursor-pointer items-center justify-between gap-8 px-8 py-1 hover:bg-slate-100">
+      <div className="flex flex-row items-center justify-start gap-6">
+        <IntaviaIcon
+          className="h-5 w-5 shrink-0 fill-none group-hover:fill-intavia-neutral-200"
+          icon={entity.kind}
+        />
+        <div className="grid gap-0 leading-tight">
+          <NextLink
+            href={detailsUrl}
+            className="overflow-hidden text-ellipsis whitespace-nowrap after:absolute after:inset-0 group-hover:underline"
+            title={label}
+          >
+            <span>{label}</span>
+          </NextLink>
+          <div className="flex flex-row gap-x-2 text-xs text-neutral-500">
+            {t(['common', 'entity', 'kinds', entity.kind, 'one'])}
+            <EntityQualityIndicator entity={entity} />
           </div>
         </div>
+      </div>
 
-        <div className="flex flex-row items-center justify-end gap-2">
-          <IconButton
-            className="h-7 w-7 p-1"
-            variant="outline"
-            label="t(['common', 'search', 'edit-item'])"
-            onClick={onEditItem}
-            title={t(['common', 'search', 'edit-item'])}
-          >
-            <Edit2Icon className="h-4 w-4 shrink-0" />
-          </IconButton>
-          <IconButton
-            className="h-7 w-7 p-1"
-            variant="outline"
-            label="t(['common', 'collections', 'remove-item'])"
-            onClick={onRemoveItem}
-            title={t(['common', 'collections', 'remove-item'])}
-          >
-            <XIcon className="h-4 w-4 shrink-0" />
-          </IconButton>
-        </div>
-      </article>
-    </NextLink>
+      <div className="relative z-10 flex flex-row items-center justify-end gap-2">
+        <IconButton
+          className="h-7 w-7 p-1"
+          variant="outline"
+          label="t(['common', 'search', 'edit-item'])"
+          onClick={onEditItem}
+          title={t(['common', 'search', 'edit-item'])}
+        >
+          <Edit2Icon className="h-4 w-4 shrink-0" />
+        </IconButton>
+        <IconButton
+          className="h-7 w-7 p-1"
+          variant="outline"
+          label="t(['common', 'collections', 'remove-item'])"
+          onClick={onRemoveItem}
+          title={t(['common', 'collections', 'remove-item'])}
+        >
+          <XIcon className="h-4 w-4 shrink-0" />
+        </IconButton>
+      </div>
+    </article>
   );
 }

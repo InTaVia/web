@@ -74,7 +74,7 @@ export function EntityQualityIndicator(props: EntityQualityIndicatorProps): JSX.
       {hasBackendErrors && (
         <TooltipProvider>
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger className="relative z-10">
               <div className="flex flex-row gap-x-1 align-middle">
                 <AlertTriangleIcon className="h-4 w-4 shrink-0 group-hover:text-[#d7191c]" />
                 <span>backend error</span>
