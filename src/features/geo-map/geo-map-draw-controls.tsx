@@ -2,7 +2,7 @@ import '@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css';
 import type { EmptyObject } from '@intavia/api-client';
 import MapboxDraw from '@mapbox/mapbox-gl-draw';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
-import type { ControlPosition } from 'maplibre-gl';
+import type { ControlPosition, IControl } from 'maplibre-gl';
 import { useEffect } from 'react';
 import { useControl } from 'react-map-gl/maplibre';
 
@@ -20,6 +20,12 @@ export type GeoMapDrawControlsProps<
   position?: ControlPosition;
 };
 
+/** The events of `@mapbox/mapbox-gl-draw` are not included in the types of `maplibre-gl`. */
+interface DrawEventTarget {
+  on: (type: string, listener: unknown) => void;
+  off: (type: string, listener: unknown) => void;
+}
+
 /**
  * Draw controls for geo-visualisation.
  */
@@ -29,16 +35,19 @@ export function GeoMapDrawControls<
 >(props: GeoMapDrawControlsProps<T, G>): null {
   const { initialData, onCreate = noop, onUpdate = noop, onDelete = noop, position } = props;
 
-  const draw: MapboxDraw = useControl(
+  const draw = useControl(
     () => {
-      return new MapboxDraw(props);
+      /** Typed for `mapbox-gl`. */
+      return new MapboxDraw(props) as unknown as IControl & MapboxDraw;
     },
-    ({ map }) => {
+    (context) => {
+      const map = context.map as unknown as DrawEventTarget;
       map.on('draw.create', onCreate);
       map.on('draw.update', onUpdate);
       map.on('draw.delete', onDelete);
     },
-    ({ map }) => {
+    (context) => {
+      const map = context.map as unknown as DrawEventTarget;
       map.off('draw.create', onCreate);
       map.off('draw.update', onUpdate);
       map.off('draw.delete', onDelete);

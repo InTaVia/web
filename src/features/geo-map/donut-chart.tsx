@@ -8,6 +8,7 @@ import { useMap } from 'react-map-gl/maplibre';
 import { useHoverState } from '@/app/context/hover.context';
 import type { KindColor } from '@/features/common/visualization.config';
 import type { ClusterProperties } from '@/features/geo-map/geo-map-cluster-marker-layer';
+import { noop } from '@/lib/noop';
 
 interface DonutChartProps {
   clusterByProperty: string;
@@ -28,14 +29,20 @@ export function DonutChart(props: DonutChartProps): JSX.Element {
   const { current: map } = useMap();
 
   useEffect(() => {
+    let isStale = false;
     const source = map?.getSource(sourceId);
     if (source?.type === 'geojson') {
-      (source as GeoJSONSource).getClusterLeaves(clusterId, Infinity, 0, (error, features) => {
-        setClusterFeatures(features ?? []);
-      });
+      (source as GeoJSONSource)
+        .getClusterLeaves(clusterId, Infinity, 0)
+        .then((features) => {
+          if (!isStale) setClusterFeatures(features);
+        })
+        /** The cluster may no longer exist, e.g. after the data has changed. */
+        .catch(noop);
     }
 
     return () => {
+      isStale = true;
       setClusterFeatures([]);
       setIsHoverd(false);
     };
