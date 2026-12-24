@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { Entity, Event } from '@intavia/api-client';
+import type { Biography, Entity, Event } from '@intavia/api-client';
 import type { Page } from '@playwright/test';
 import { expect, test as base } from '@playwright/test';
 
 export interface Dataset {
   entities: Array<Entity>;
   events: Array<Event>;
+  biographies?: Array<Biography>;
   unmappedEntries: Array<unknown>;
 }
 
