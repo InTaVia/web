@@ -6,6 +6,8 @@
 .pnp.js
 
 # testing
+playwright-report/
+test-results/
 /coverage
 
 # next.js

@@ -30,6 +30,18 @@ The optimized build is saved in the .next folder and can be hosted with Node.js 
 
 `npm run start`
 
+### Running End-to-End Tests
+
+End-to-end tests use [Playwright](https://playwright.dev/) and run against a production build. Requests to the backend and other external services are stubbed. To install a browser once, and run the tests:
+
+```bash
+npx playwright install chromium
+npm run build
+npm run test:e2e
+```
+
+To test an already running instance instead, set the `E2E_BASE_URL` environment variable.
+
 ### Configuring the Backend API URL
 
 By default, the application will access the InTaVia backend API hosted by the project consortium. The base URL of the backend is specified as an environment variable and can be configured to other backend instances, e.g., if you are running your own instance.
